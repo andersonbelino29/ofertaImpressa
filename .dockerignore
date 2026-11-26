@@ -1,25 +1,35 @@
 **/node_modules
 .git
-
-**/dist
-**/build
+.github
+.husky
+.vscode
+.cursor
+.agents
+.claude
+.evlog
+.local
+.turbo
+.docs
+**/.turbo
+**/.wrangler
+**/.alchemy
+**/.expo
+**/.vercel
 **/.next
 **/.nuxt
 **/.output
 **/.svelte-kit
 **/.astro
-**/.turbo
-.turbo
-
-**/.wrangler
-**/.alchemy
-**/.expo
-**/.vercel
+**/dist
+**/build
 *.log
+*.md
+!packages/**/README.md
 
 Dockerfile
 **/Dockerfile
 docker-compose.yml
+docker-compose*.yml
 
 # Env value files stay out of COPY layers; runtime env comes from compose env_file,
 # build-time configuration uses BuildKit secrets; public values use build args
@@ -31,3 +41,20 @@ docker-compose.yml
 local.db
 local.db-*
 .data
+coverage
+**/coverage
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+**/__tests__
+
+# Capacitor / Android — not part of homolog Docker images (~300MB+)
+apps/totem
+apps/docs
+
+# Agent / tooling noise
+AGENTS.md
+**/AGENTS.md
+**/CLAUDE.md
+tooling

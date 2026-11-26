@@ -1,18 +1,32 @@
 FROM oven/bun:1 AS builder
 WORKDIR /app
 
-COPY . .
-RUN --mount=type=secret,id=platform_env,target=/app/apps/platform/.env.local --mount=type=secret,id=api_platform_env,target=/app/apps/api-platform/.env.local --mount=type=secret,id=api_auth_env,target=/app/apps/api-auth/.env.local --mount=type=cache,target=/root/.bun/install/cache bun install
+COPY package.json bun.lock bunfig.toml turbo.json ./
+COPY apps ./apps
+COPY packages ./packages
+
+# Skip root postinstall (varlock for every app); generate only this app below.
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+	bun install --frozen-lockfile --ignore-scripts
 
 ENV NODE_ENV=production
-RUN --mount=type=secret,id=platform_env,target=/app/apps/platform/.env.local --mount=type=secret,id=api_platform_env,target=/app/apps/api-platform/.env.local --mount=type=secret,id=api_auth_env,target=/app/apps/api-auth/.env.local cd apps/api-platform && bun run build
+RUN --mount=type=secret,id=api_platform_env,target=/app/apps/api-platform/.env.local \
+	bunx varlock codegen --path ./apps/api-platform/ \
+	&& cd apps/api-platform && bun run build
 
-FROM oven/bun:1 AS runner
+FROM oven/bun:1-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=builder /app /app
+
+# Runtime needs workspace layout for node_modules symlinks + varlock schema.
+COPY --from=builder /app/package.json /app/bun.lock ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages ./packages
+COPY --from=builder /app/apps/api-platform/package.json ./apps/api-platform/package.json
+COPY --from=builder /app/apps/api-platform/.env.schema ./apps/api-platform/.env.schema
+COPY --from=builder /app/apps/api-platform/dist ./apps/api-platform/dist
 
 EXPOSE 3000
-
 WORKDIR /app/apps/api-platform
+USER bun
 CMD ["bun", "dist/index.mjs"]

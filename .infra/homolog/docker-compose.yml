@@ -18,11 +18,6 @@ x-healthcheck-timing: &healthcheck-timing
   retries: 8
   start_period: 20s
 
-x-api-build-secrets: &api-build-secrets
-  - platform_env
-  - api_platform_env
-  - api_auth_env
-
 services:
   postgres:
     image: postgres:18
@@ -68,7 +63,8 @@ services:
     build:
       context: ../..
       dockerfile: apps/api-auth/Dockerfile
-      secrets: *api-build-secrets
+      secrets:
+        - api_auth_env
     image: oferta-impressa-hml-api-auth
     init: true
     # Sem ports no host: Dokploy/Traefik roteia pelo domínio → porta do container.
@@ -107,7 +103,8 @@ services:
     build:
       context: ../..
       dockerfile: apps/api-platform/Dockerfile
-      secrets: *api-build-secrets
+      secrets:
+        - api_platform_env
     image: oferta-impressa-hml-api-platform
     init: true
     expose:
@@ -155,8 +152,6 @@ services:
       context: ../..
       dockerfile: apps/worker/Dockerfile
       secrets:
-        - platform_env
-        - api_platform_env
         - worker_env
     image: oferta-impressa-hml-worker
     init: true

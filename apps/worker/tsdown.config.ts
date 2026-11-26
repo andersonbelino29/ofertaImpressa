@@ -6,6 +6,8 @@ export default defineConfig({
 	outDir: "./dist",
 	clean: true,
 	deps: {
+		// Bun builtins resolve at runtime in the Bun image — keep them external.
+		neverBundle: ["bun"],
 		alwaysBundle: [/@offer-hub\/.*/],
 	},
 });

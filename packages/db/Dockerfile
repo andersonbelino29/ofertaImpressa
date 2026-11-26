@@ -6,9 +6,13 @@
 FROM oven/bun:1 AS builder
 WORKDIR /app
 
-COPY . .
+COPY package.json bun.lock bunfig.toml turbo.json ./
+COPY apps ./apps
+COPY packages ./packages
+
 # Scripts skipped: the migrator needs no varlock codegen or app env files.
-RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lockfile --ignore-scripts
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+	bun install --frozen-lockfile --ignore-scripts
 
 # Single self-contained file (drizzle-orm + pg + zod bundled in).
 RUN cd packages/db && bun run build:migrator
