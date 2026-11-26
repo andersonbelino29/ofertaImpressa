@@ -34,11 +34,14 @@
 			"!**/.agents/skills/**/examples",
 			"!**/.claude/skills/**/examples",
 			"!**/coverage",
+			"!**/out",
 			"!bleroo-platform",
 			"!OfertaHub_V2_DEV (2)",
 			"!.old-scaffold",
 			"!.local",
-			"!**/.storage"
+			"!**/.storage",
+			"!**/.agents",
+			"!**/.claude/skills"
 		]
 	},
 	"formatter": {
