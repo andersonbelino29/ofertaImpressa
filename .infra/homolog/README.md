@@ -1,15 +1,18 @@
 # Homologação (Dokploy)
 
-Stack de staging da **Oferta Impressa**: Postgres + Redis + migrate + api-auth + api-platform + worker + platform (admin).
+Stack de staging da **Oferta Impressa**: Postgres + Redis + OTEL/Grafana + migrate + api-auth + api-platform + worker + platform (admin).
 
 | Serviço | Porta no container | Domínio sugerido |
 | --- | --- | --- |
 | `platform` | 3001 | `https://hml.…` (`WEB_URL`) |
 | `api-platform` | 3000 | `https://api-hml.…` (`API_URL`) |
 | `api-auth` | 3002 | `https://auth-hml.…` (`AUTH_URL`) |
+| `otel` (Grafana LGTM) | 3000 | `https://grafana-hml.…` (`GRAFANA_URL`) |
 | `postgres` / `redis` | internas | sem domínio público |
 | `db-migrate` | one-shot | roda e sai no boot |
 | `worker` | — | sem HTTP |
+
+OTLP (`otel:4318`) fica só na rede do compose — as APIs exportam traces/metrics/logs para lá.
 
 Totem físico (Capacitor) **não** entra neste compose: aponta `NEXT_PUBLIC_API_URL` do app Android para `API_URL`.
 
@@ -24,6 +27,7 @@ Totem físico (Capacitor) **não** entra neste compose: aponta `NEXT_PUBLIC_API_
    - `WEB_URL` → serviço `platform` porta **3001**
    - `API_URL` → serviço `api-platform` porta **3000**
    - `AUTH_URL` → serviço `api-auth` porta **3002**
+   - `GRAFANA_URL` → serviço `otel` porta **3000**
 7. Deploy. O `db-migrate` aplica as migrations antes das APIs subirem.
 
 O compose **não** faz bind em `0.0.0.0:3000/3001/3002` — evita conflito com outros apps no mesmo servidor. O proxy do Dokploy alcança as portas pela rede do compose.
@@ -40,8 +44,10 @@ Rebuild o **platform** sempre que mudar `API_URL` / `AUTH_URL` (ficam no bundle 
 | `CORS_ORIGIN` | APIs | Em geral = `WEB_URL` |
 | `POSTGRES_PASSWORD` | Postgres + `DATABASE_URL` | senha forte |
 | `BETTER_AUTH_SECRET` | api-auth, api-platform, worker | ≥ 32 chars, **igual** nos três |
+| `GRAFANA_ADMIN_PASSWORD` | serviço `otel` | senha do login Grafana |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | APIs + worker | padrão `http://otel:4318` |
 
-Opcionais: `GEMINI_API_KEY`, `GEMINI_MODEL`, `TRIAL_DAYS`, OTEL_*.
+Opcionais: `GEMINI_API_KEY`, `GEMINI_MODEL`, `TRIAL_DAYS`, `GRAFANA_ADMIN_USER` (default `admin`).
 
 Arquivos em `secrets/*.env` são só placeholders de **build** (varlock). Não coloque segredo real aí — segredo fica no painel do Dokploy.
 
@@ -63,6 +69,8 @@ curl -sf "$AUTH_URL/ready"
 curl -sf "$API_URL/ready"
 curl -sf "$WEB_URL/"
 ```
+
+Grafana: `$GRAFANA_URL` (user `GRAFANA_ADMIN_USER` / `GRAFANA_ADMIN_PASSWORD`).
 
 Docs OpenAPI (homolog): `$AUTH_URL/docs` e `$API_URL/docs`.
 
