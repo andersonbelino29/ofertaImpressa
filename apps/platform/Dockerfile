@@ -15,7 +15,7 @@ ENV NEXT_PUBLIC_SERVER_URL=${NEXT_PUBLIC_SERVER_URL}
 ENV NEXT_PUBLIC_AUTH_URL=${NEXT_PUBLIC_AUTH_URL}
 ENV NODE_ENV=production
 RUN --mount=type=secret,id=platform_env,target=/app/apps/platform/.env.local \
-	bunx varlock codegen --path ./apps/platform/ \
+	bun x varlock codegen --path ./apps/platform/ \
 	&& cd apps/platform && bun run build \
 	&& rm -f .next/standalone/.env* .next/standalone/apps/platform/.env*
 # standalone output excludes public/; ensure it exists so the runner copy never fails
