@@ -35,6 +35,7 @@
 		"dev:api-auth": "turbo run dev -F api-auth --",
 		"dev:worker": "turbo run dev -F worker --",
 		"dev:totem": "turbo run dev -F totem --",
+		"totem:apk": "bash apps/totem/scripts/build-apk.sh",
 		"infra:up": "docker compose up -d --wait",
 		"infra:down": "docker compose stop postgres redis otel",
 		"infra:logs": "docker compose logs -f postgres redis otel",

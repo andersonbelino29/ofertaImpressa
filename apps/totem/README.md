@@ -57,25 +57,31 @@ bun run android:dev --filter=totem
 
 ## APK debug
 
+Um comando (build Next → `cap sync` → Gradle). Padrão: **homolog**.
+
 ```bash
-bun run build --filter=totem
-bun run android:sync --filter=totem
-bun run android:apk --filter=totem
+# na raiz do monorepo
+bun run totem:apk                 # https://api-hml.ofertaimpressa.com.br
+bun run totem:apk -- local        # http://localhost:3000
+bun run totem:apk -- emulator     # http://10.0.2.2:3000
+bun run totem:apk -- https://api.exemplo.com
+
+# ou em apps/totem
+bun run android:apk:build -- homolog
 ```
 
-O `build` gera a pasta `out/` (static export). Capacitor usa `webDir: out`.
+Requisitos: `JAVA_HOME` com **JDK 21+** (ex. `~/.local/jdk-21`) e `android/local.properties` com `sdk.dir`.
 
-APK gerado em:
+Saída:
 
-`apps/totem/android/app/build/outputs/apk/debug/app-debug.apk`
+- `apps/totem/dist-apk/oferta-impressa-totem-latest.apk`
+- `apps/totem/dist-apk/oferta-impressa-totem-<alvo>-<data>.apk`
 
 Instalar:
 
 ```bash
-adb install -r apps/totem/android/app/build/outputs/apk/debug/app-debug.apk
+adb install -r apps/totem/dist-apk/oferta-impressa-totem-latest.apk
 ```
-
-No emulador, use `NEXT_PUBLIC_API_URL=http://10.0.2.2:3000` no `.env` antes do `build`/`sync`.
 
 ## Release
 

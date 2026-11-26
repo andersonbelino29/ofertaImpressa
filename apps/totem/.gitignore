@@ -3,6 +3,7 @@ node_modules
 .next
 out
 dist
+dist-apk
 .env.local
 
 # Capacitor / Android build artifacts (keep the android/ project)

@@ -11,6 +11,7 @@
 		"android:sync": "bun run build && cap sync android",
 		"android:dev": "bun run build && cap sync android && cap open android",
 		"android:apk": "cd android && ./gradlew assembleDebug",
+		"android:apk:build": "bash scripts/build-apk.sh",
 		"android:release": "cd android && ./gradlew assembleRelease"
 	},
 	"dependencies": {
