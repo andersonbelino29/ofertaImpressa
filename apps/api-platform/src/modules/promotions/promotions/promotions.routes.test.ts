@@ -430,6 +430,7 @@ describe("approve", () => {
 		const anonymous = await f.send(
 			"POST",
 			`/v1/promotions/${pending?.id}/approve`,
+			{},
 		);
 		expect(anonymous.status).toBe(401);
 

@@ -18,6 +18,8 @@ const base = {
 	enabled: false,
 	disabledAt: at,
 	source: "manual" as const,
+	externalCode: null,
+	approval: "approved" as const,
 	createdAt: at,
 	updatedAt: at,
 	status: "inactive" as const,
