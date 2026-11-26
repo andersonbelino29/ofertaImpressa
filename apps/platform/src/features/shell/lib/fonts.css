@@ -39,5 +39,6 @@
 	--font-pt-sans: "PT Sans", ui-sans-serif, system-ui, sans-serif;
 	--font-hedvig-letters-serif: "Hedvig Letters Serif", ui-serif, Georgia, serif;
 	--font-kumbh-sans: "Kumbh Sans", ui-sans-serif, system-ui, sans-serif;
-	--font-outfit: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
+	--font-outfit:
+		"Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
 }

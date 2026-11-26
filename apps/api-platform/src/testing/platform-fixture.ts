@@ -44,10 +44,7 @@ export async function createPlatformFixture(slug = "acme") {
 			serviceName: "platform-api",
 			version: "0.0.0-test",
 			environment: "test",
-			corsOrigin: [
-				"http://localhost:3001",
-				"http://localhost:5173",
-			],
+			corsOrigin: ["http://localhost:3001", "http://localhost:5173"],
 			publicUrl: "http://localhost:3000",
 		},
 	});

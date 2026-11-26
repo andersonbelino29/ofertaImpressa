@@ -89,7 +89,11 @@ describe("PromotionService.approve", () => {
 			},
 		});
 		expect(
-			await t.uow.repos.promotions.activeOn(ORG_A, [storeA, storeB], "2026-09-16"),
+			await t.uow.repos.promotions.activeOn(
+				ORG_A,
+				[storeA, storeB],
+				"2026-09-16",
+			),
 		).toHaveLength(2);
 	});
 

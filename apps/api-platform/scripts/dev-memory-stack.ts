@@ -34,8 +34,7 @@ const env = {
 	BETTER_AUTH_SECRET:
 		process.env.BETTER_AUTH_SECRET ?? "local-dev-secret-local-dev-secret-0123",
 	CORS_ORIGIN:
-		process.env.CORS_ORIGIN ??
-		"http://localhost:3001,http://localhost:5173",
+		process.env.CORS_ORIGIN ?? "http://localhost:3001,http://localhost:5173",
 	GEMINI_API_KEY: process.env.GEMINI_API_KEY,
 	GEMINI_MODEL: process.env.GEMINI_MODEL,
 	TRIAL_DAYS: Number(process.env.TRIAL_DAYS ?? 30),

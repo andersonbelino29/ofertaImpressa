@@ -355,7 +355,9 @@ function EditorForm({
 								/>
 							</div>
 							<div className="flex flex-wrap items-center justify-between gap-2">
-								<p className="text-muted-foreground text-xs">{t("colorsHint")}</p>
+								<p className="text-muted-foreground text-xs">
+									{t("colorsHint")}
+								</p>
 								<Button
 									type="button"
 									size="sm"
@@ -491,9 +493,7 @@ export function KioskLayoutEditor({
 			kioskId={kioskId}
 			storeName={store?.name ?? ""}
 			storeLogoUrl={store?.logoUrl ?? null}
-			storePrimaryColor={
-				store?.primaryColor ?? DEFAULT_LAYOUT.primaryColor
-			}
+			storePrimaryColor={store?.primaryColor ?? DEFAULT_LAYOUT.primaryColor}
 			storeSecondaryColor={
 				store?.secondaryColor ?? DEFAULT_LAYOUT.secondaryColor
 			}

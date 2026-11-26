@@ -1,9 +1,6 @@
 "use client";
 
-import {
-	createStationApi,
-	KioskStationPage,
-} from "@offer-hub/kiosk-station";
+import { createStationApi, KioskStationPage } from "@offer-hub/kiosk-station";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { API_URL, APP_VERSION } from "@/config";

@@ -40,11 +40,11 @@ export function TotemActivationPage({
 	const [error, setError] = useState<string | null>(null);
 	const [checked, setChecked] = useState(false);
 
+	// Mount-only: credential is read once from localStorage at boot.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: run once on mount
 	useEffect(() => {
 		if (readCredentials()) (onAlreadyActivated ?? onActivated)();
 		setChecked(true);
-		// Mount-only: credential is read once from localStorage at boot.
-		// biome-ignore lint/correctness/useExhaustiveDependencies: run once on mount
 	}, []);
 
 	async function onSubmit(event: FormEvent) {

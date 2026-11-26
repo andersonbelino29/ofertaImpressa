@@ -120,9 +120,9 @@ describe("PromotionsPage", () => {
 			"aria-selected",
 			"true",
 		);
-		expect(api.last("GET", /\/v1\/promotions$/)?.url.searchParams.get("tab")).toBe(
-			"pending",
-		);
+		expect(
+			api.last("GET", /\/v1\/promotions$/)?.url.searchParams.get("tab"),
+		).toBe("pending");
 		await openMenu();
 		await userEvent.click(
 			await screen.findByRole("menuitem", { name: "Aprovar" }),

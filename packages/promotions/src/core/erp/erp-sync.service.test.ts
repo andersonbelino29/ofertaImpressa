@@ -97,9 +97,9 @@ describe("ErpSyncService.syncOrganization", () => {
 			status: "pending",
 			source: "erp_api",
 		});
-		expect(await t.uow.repos.promotions.activeOn(ORG_A, [storeA], "2026-09-16")).toEqual(
-			[],
-		);
+		expect(
+			await t.uow.repos.promotions.activeOn(ORG_A, [storeA], "2026-09-16"),
+		).toEqual([]);
 		expect(t.erpConnections.rows.get(ORG_A)?.syncRequestedAt).toBeNull();
 	});
 
@@ -155,10 +155,7 @@ describe("ErpSyncService.syncOrganization", () => {
 describe("ErpSyncService.listReady", () => {
 	it("lists enabled connections with stores", async () => {
 		await t.erp.saveConnection(ORG_A, form());
-		await t.erp.saveConnection(
-			ORG_B,
-			form({ storeCodes: [], enabled: true }),
-		);
+		await t.erp.saveConnection(ORG_B, form({ storeCodes: [], enabled: true }));
 		const ready = await t.sync.listReady();
 		expect(ready.map((row) => row.organizationId)).toEqual([ORG_A]);
 		expect(ready[0]?.syncRequestedAt).toBeInstanceOf(Date);

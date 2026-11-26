@@ -1,7 +1,7 @@
+import type { KioskLayoutLook } from "@offer-hub/kiosk-station";
 import { LAYOUT_LIMITS, LAYOUT_STYLES } from "@offer-hub/kiosks";
 import { z } from "zod";
 import type { LayoutSaveInput, LayoutView } from "../../model/types";
-import type { KioskLayoutLook } from "@offer-hub/kiosk-station";
 
 export { LAYOUT_LIMITS };
 

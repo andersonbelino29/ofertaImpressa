@@ -83,15 +83,11 @@ export function erpRepositoriesContract(
 			await connections.save(
 				storedConnection(ready, { syncRequestedAt: requestedAt }),
 			);
-			await connections.save(
-				storedConnection(disabled, { enabled: false }),
-			);
+			await connections.save(storedConnection(disabled, { enabled: false }));
 			await connections.save(storedConnection(empty, { storeCodes: [] }));
 			const listed = await connections.listReady();
 			expect(listed.some((row) => row.organizationId === ready)).toBe(true);
-			expect(listed.some((row) => row.organizationId === disabled)).toBe(
-				false,
-			);
+			expect(listed.some((row) => row.organizationId === disabled)).toBe(false);
 			expect(listed.some((row) => row.organizationId === empty)).toBe(false);
 			await connections.clearSyncRequest(ready);
 			expect((await connections.find(ready))?.syncRequestedAt).toBeNull();
