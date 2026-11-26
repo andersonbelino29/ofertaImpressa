@@ -30,8 +30,8 @@ local.db-*
 *~
 .DS_Store
 
-# Logs
-logs
+# Logs (root only — do not ignore packages/*/src/logs)
+/logs
 .evlog/
 *.log
 npm-debug.log*
