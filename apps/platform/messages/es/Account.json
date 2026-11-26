@@ -1,0 +1,24 @@
+{
+	"Account": {
+		"gate": {
+			"checking": "Validando acceso…",
+			"blockedTitle": "Acceso no disponible",
+			"signOut": "Cerrar sesión",
+			"signOutError": "No fue posible cerrar sesión. Inténtalo de nuevo."
+		},
+		"plan": {
+			"current": "Entorno actual",
+			"title": "OfertaHub · Homologación",
+			"plan": "Plan",
+			"status": "Situación",
+			"trialEnds": "Fin de la prueba gratuita",
+			"summary": "Empresa con {stores, plural, one {# tienda} other {# tiendas}} y {kiosks, plural, one {# tótem registrado} other {# tótems registrados}}.",
+			"enabled": "{count, plural, one {# tótem habilitado} other {# tótems habilitados}}. Las activaciones actuales son de prueba, sin cobro real.",
+			"manage": "Gestionar activaciones →",
+			"billingTitle": "Suscripción y pago",
+			"billingText": "SaaS es el modelo definido para el producto. El cobro, las facturas y el cambio de plan dependen de la futura integración de pago.",
+			"billingNote": "No se muestra ningún valor ni plan comercial ficticio.",
+			"devices": "Ver dispositivos →"
+		}
+	}
+}

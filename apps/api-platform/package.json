@@ -1,0 +1,45 @@
+{
+	"name": "api-platform",
+	"type": "module",
+	"main": "src/index.ts",
+	"scripts": {
+		"build": "tsdown",
+		"check-types": "tsc --noEmit",
+		"test": "bun test --timeout 30000 && bun ../../tooling/coverage-gate.ts --min 90",
+		"test:integration": "RUN_INTEGRATION=1 bun test --timeout 30000 .integration.test",
+		"compile": "bun build --compile --no-compile-autoload-dotenv --minify --sourcemap --bytecode ./src/index.ts --outfile api-platform",
+		"dev": "bun run --hot src/index.ts",
+		"start": "bun run dist/index.mjs",
+		"env:generate": "varlock codegen"
+	},
+	"dependencies": {
+		"@offer-hub/ai": "workspace:*",
+		"@offer-hub/analytics": "workspace:*",
+		"@offer-hub/auth": "workspace:*",
+		"@offer-hub/billing": "workspace:*",
+		"@offer-hub/communication": "workspace:*",
+		"@offer-hub/crm": "workspace:*",
+		"@offer-hub/db": "workspace:*",
+		"@offer-hub/geo": "workspace:*",
+		"@offer-hub/http": "workspace:*",
+		"@offer-hub/kernel": "workspace:*",
+		"@offer-hub/kiosks": "workspace:*",
+		"@offer-hub/openapi": "workspace:*",
+		"@offer-hub/promotions": "workspace:*",
+		"@offer-hub/redis": "workspace:*",
+		"@offer-hub/storage": "workspace:*",
+		"@offer-hub/store-network": "workspace:*",
+		"@offer-hub/telemetry": "workspace:*",
+		"drizzle-orm": "catalog:",
+		"elysia": "^1.4.30",
+		"evlog": "catalog:",
+		"varlock": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@offer-hub/config": "workspace:*",
+		"@types/bun": "catalog:",
+		"tsdown": "^0.23.0",
+		"typescript": "catalog:"
+	}
+}

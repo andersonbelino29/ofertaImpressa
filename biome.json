@@ -1,0 +1,185 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": {
+		"enabled": false,
+		"clientKind": "git",
+		"useIgnoreFile": false
+	},
+	"files": {
+		"ignoreUnknown": false,
+		"includes": [
+			"**",
+			"!**/.next",
+			"!**/dist",
+			"!**/android",
+			"!**/.gradle",
+			"!**/.turbo",
+			"!**/.nx",
+			"!**/dev-dist",
+			"!**/.zed",
+			"!**/.vscode",
+			"!**/routeTree.gen.ts",
+			"!**/src-tauri",
+			"!**/.nuxt",
+			"!bts.jsonc",
+			"!**/.expo",
+			"!**/.wrangler",
+			"!**/.alchemy",
+			"!**/.svelte-kit",
+			"!**/wrangler.jsonc",
+			"!**/.source",
+			"!**/convex/_generated",
+			"!**/src/env.ts",
+			"!.infra/grafana/dashboards",
+			"!**/.agents/skills/**/examples",
+			"!**/.claude/skills/**/examples",
+			"!**/coverage",
+			"!bleroo-platform",
+			"!OfertaHub_V2_DEV (2)",
+			"!.old-scaffold",
+			"!.local",
+			"!**/.storage"
+		]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab"
+	},
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"correctness": {
+				"useExhaustiveDependencies": "info"
+			},
+			"nursery": {
+				"useSortedClasses": {
+					"level": "warn",
+					"fix": "safe",
+					"options": {
+						"functions": ["clsx", "cva", "cn"]
+					}
+				}
+			},
+			"style": {
+				"noParameterAssign": "error",
+				"useAsConstAssertion": "error",
+				"useDefaultParameterLast": "error",
+				"useEnumInitializers": "error",
+				"useSelfClosingElements": "error",
+				"useSingleVarDeclarator": "error",
+				"noUnusedTemplateLiteral": "error",
+				"useNumberNamespace": "error",
+				"noInferrableTypes": "error",
+				"noUselessElse": "error"
+			}
+		}
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double"
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["**/*.svg"],
+			"linter": {
+				"rules": {
+					"a11y": {
+						"noSvgWithoutTitle": "off"
+					},
+					"correctness": {
+						"noUnknownProperty": "off"
+					}
+				}
+			}
+		},
+		{
+			"includes": ["**/public/**/*.js"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noInnerDeclarations": "off"
+					},
+					"style": {
+						"useTemplate": "off"
+					},
+					"suspicious": {
+						"noRedeclare": "off"
+					}
+				}
+			}
+		},
+		{
+			"includes": ["**/*.css"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noInvalidPositionAtImportRule": "off"
+					},
+					"complexity": {
+						"noImportantStyles": "off"
+					},
+					"suspicious": {
+						"noDuplicateCustomProperties": "off"
+					}
+				}
+			}
+		},
+		{
+			"includes": ["packages/*/src/core/**", "!packages/openapi/**"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"paths": {
+									"drizzle-orm": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md).",
+									"@offer-hub/db": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md).",
+									"@offer-hub/redis": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md).",
+									"@offer-hub/auth": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md).",
+									"@offer-hub/http": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md).",
+									"@offer-hub/telemetry": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md).",
+									"elysia": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md).",
+									"pg": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md).",
+									"ioredis": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md).",
+									"better-auth": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md)."
+								},
+								"patterns": [
+									{
+										"group": [
+											"drizzle-orm/**",
+											"@offer-hub/db/**",
+											"@offer-hub/redis/**",
+											"@offer-hub/auth/**",
+											"@offer-hub/http/**",
+											"@offer-hub/telemetry/**",
+											"elysia/**",
+											"pg/**",
+											"ioredis/**",
+											"better-auth/**"
+										],
+										"message": "core/ holds rules only: declare a port in core/ports.ts and implement it in infra/ (see .docs/contexts.md)."
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		}
+	]
+}

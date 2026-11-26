@@ -1,0 +1,17 @@
+---
+description: List tables use the shared DataTable pattern
+globs: apps/platform/**/*.tsx,packages/ui/src/**/*.tsx
+alwaysApply: false
+---
+
+# Data tables
+
+New record lists use `DataTable` from `@offer-hub/ui/components/data-table`. Do not build a one-off `<Table>` with its own search, filters, or pagination.
+
+Match `apps/platform/src/features/users/data-table.tsx` and the stores list:
+
+- Toolbar: search input, then one `FacetedFilter` pill per field (`CirclePlus` + label, same height as the search). Columns menu stays on the right. Do not use a single Filters builder button for the default list toolbar.
+- Columns: checkbox selection, `SortableHeader`, status `Badge` (`success` / `warning` / `destructive` / `info`), row actions in a ghost `icon-sm` menu with `MoreHorizontalIcon`.
+- Footer stays inside `DataTable` (rows per page, range, numbered pages). Pass `labels` from next-intl.
+- Keep search and filters in the URL (nuqs) and send them to the API. Leave pagination inside `DataTable`.
+- Compact dashboard widgets that are not full lists can stay a plain `Table`.

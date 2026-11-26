@@ -1,0 +1,121 @@
+---
+title: Autenticação
+description: Sessão (cookie ou Bearer), organização ativa e quem sou eu.
+---
+
+Toda API aceita **três credenciais**. Use a que combina com o seu cliente:
+
+| Cliente | Credencial | Como enviar |
+| --- | --- | --- |
+| Navegador (app web) | cookie de sessão | automático, com `credentials: "include"` |
+| App mobile, script, CLI | token de sessão | `Authorization: Bearer <token>` |
+| Integração servidor-a-servidor | API key | `x-api-key: org_…` ([guia](/docs/getting-started/api-keys)) |
+
+## 1. Criar a conta
+
+```bash
+curl -i http://localhost:3002/api/auth/sign-up/email \
+  -H "content-type: application/json" \
+  -H "origin: http://localhost:3001" \
+  -d '{"email":"ana@mercadocentral.com.br","password":"uma-senha-forte","name":"Ana Souza"}'
+```
+
+A resposta traz o cabeçalho **`set-auth-token`**: é o token para `Authorization: Bearer`.
+No navegador, o cookie de sessão já fica gravado. Para entrar de novo, use
+`POST /api/auth/sign-in/email` com `email` e `password`; o mesmo cabeçalho volta.
+
+<Callout type="info">
+O cabeçalho `origin` precisa ser uma origem confiável (em desenvolvimento,
+`http://localhost:3001`). Chamadas de navegador já enviam.
+</Callout>
+
+## 2. Criar e ativar o mercado (organização)
+
+Cada cliente do OfertaHub é um **mercado** (uma organização no Better Auth): lojas,
+Totens, promoções e contatos pertencem a ele. As APIs de negócio respondem
+`403 no_active_organization` até existir um mercado ativo na sessão. No painel, o
+cadastro do teste grátis já faz este passo com o "Nome do mercado".
+
+```bash
+TOKEN="<set-auth-token>"
+
+curl http://localhost:3002/api/auth/organization/create \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -H "origin: http://localhost:3001" \
+  -d '{"name":"Mercado Central","slug":"mercado-central"}'
+
+curl http://localhost:3002/api/auth/organization/set-active \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -H "origin: http://localhost:3001" \
+  -d '{"organizationId":"<id retornado acima>"}'
+```
+
+Quem cria o mercado é **owner** (Proprietário). Outros usuários entram por convite
+(`/api/auth/organization/invite-member`) com o papel `admin` ou `member`.
+
+## 3. Quem sou eu
+
+`GET /v1/me` (Auth API) devolve o tipo de credencial, a organização ativa, o
+papel e as **permissões efetivas**. É o que o app usa para esconder botões.
+
+```bash
+curl http://localhost:3002/v1/me -H "authorization: Bearer $TOKEN"
+```
+
+```json
+{
+  "data": {
+    "kind": "user",
+    "organizationId": "0190…",
+    "role": "owner",
+    "permissions": {
+      "store": ["create", "read", "update", "delete"],
+      "kiosk": ["create", "read", "update", "delete"],
+      "promotion": ["create", "read", "update", "delete"],
+      "contact": ["create", "read", "update", "delete"],
+      "messaging": ["read", "send", "manage"],
+      "report": ["read"],
+      "storeFlow": ["read", "update"],
+      "member": ["read"],
+      "apiKey": ["create", "read", "update", "delete"]
+    },
+    "user": { "id": "0190…", "name": "Ana Souza", "email": "ana@mercadocentral.com.br", "image": null }
+  },
+  "meta": { "requestId": "…", "traceId": "…" }
+}
+```
+
+## Papéis e permissões
+
+| Recurso | O que cobre | `owner`, `admin` | `member` (Operador) |
+| --- | --- | --- | --- |
+| `company`, `store` | empresas e lojas | tudo | `read` |
+| `kiosk` | Totens, layout, código de instalação | tudo | `read` |
+| `promotion` | promoções e importações | tudo | `create`, `read`, `update` |
+| `contact` | contatos e listas | tudo | `create`, `read`, `update` |
+| `messaging` | campanhas, boas-vindas, conversas | `read`, `send`, `manage` | `read` |
+| `report` | Dashboard e desempenho | `read` | `read` |
+| `storeFlow` | fluxo da loja (cupons fiscais) | `read`, `update` | `read`, `update` |
+| `billing` | plano e teste grátis | `read`, `update` | `read` |
+| `member`, `apiKey` | equipe e chaves | gestão completa | `member:read` |
+
+A API sempre confere a permissão: sem ela, a resposta é `403 forbidden` com
+`details.missing`. O painel esconde os botões que o papel não pode usar.
+
+## Membros do mercado
+
+`GET /v1/organization/members?search=ana&limit=20` (Auth API) lista os membros,
+mais antigos primeiro, com busca por nome ou e-mail. Convites
+(`/api/auth/organization/invite-member`) levam a pessoa para `/accept-invitation/:id`
+no painel.
+
+## Erros de autenticação
+
+| Status | `code` | Significa |
+| --- | --- | --- |
+| 401 | `unauthenticated` | sem credencial ou sessão expirada |
+| 401 | `invalid_api_key` | chave inválida, desativada ou expirada |
+| 403 | `no_active_organization` | falta `set-active` |
+| 403 | `not_a_member` | a sessão aponta para uma organização da qual você saiu |
+| 403 | `forbidden` | falta permissão (`details.missing`) |
+| 429 | `rate_limited` | limite da API key; respeite `Retry-After` |

@@ -1,0 +1,3 @@
+{
+	"extends": "@offer-hub/config/tsconfig.base.json"
+}

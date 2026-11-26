@@ -1,0 +1,117 @@
+{
+	"Companies": {
+		"meta": {
+			"title": "Empresas",
+			"newTitle": "Nova empresa",
+			"detailTitle": "Empresa",
+			"editTitle": "Editar empresa",
+			"description": "Empresas (razões sociais) que mantêm as lojas da rede."
+		},
+		"status": {
+			"active": "Ativa",
+			"inactive": "Inativa"
+		},
+		"list": {
+			"title": "Empresas",
+			"description": "Razões sociais, CNPJ e contatos das empresas da sua rede.",
+			"new": "Incluir empresa",
+			"search": "Buscar por nome, razão social ou CNPJ",
+			"columns": {
+				"tradeName": "Nome fantasia",
+				"legalName": "Razão social",
+				"cnpj": "CNPJ",
+				"email": "E-mail",
+				"whatsapp": "WhatsApp",
+				"stores": "Lojas",
+				"status": "Status",
+				"actions": "Ações"
+			},
+			"storeCount": "{count, plural, =0 {Nenhuma} one {# loja} other {# lojas}}",
+			"filters": {
+				"status": "Status",
+				"allStatuses": "Todos os status"
+			},
+			"empty": {
+				"title": "Nenhuma empresa cadastrada",
+				"description": "Cadastre a empresa antes de cadastrar uma loja.",
+				"filtered": "Nenhuma empresa com esses filtros.",
+				"clear": "Limpar filtros"
+			},
+			"metrics": {
+				"total": "Empresas",
+				"totalMeta": "cadastradas",
+				"share": "{share}% do total",
+				"active": "Ativas",
+				"activeMeta": "podem receber lojas",
+				"inactive": "Inativas",
+				"inactiveMeta": "mantêm o histórico",
+				"stores": "Lojas",
+				"storesMeta": "{active} ativas",
+				"storesHint": "unidades da rede"
+			}
+		},
+		"actions": {
+			"more": "Mais ações de {name}",
+			"view": "Visualizar",
+			"edit": "Editar",
+			"activate": "Ativar",
+			"inactivate": "Inativar",
+			"delete": "Excluir",
+			"statusChanged": "{name} agora está {status}.",
+			"deleted": "{name} excluída.",
+			"deleteBlocked": "Não foi possível excluir {name}.",
+			"deleteBlockedFix": "Inative a empresa ou remova as lojas vinculadas antes de excluir.",
+			"deleteTitle": "Confirmar exclusão",
+			"deleteDescription": "Excluir {name}? Esta ação não pode ser desfeita.",
+			"deleteConfirm": "Sim, excluir",
+			"deleteCancel": "Não"
+		},
+		"form": {
+			"newTitle": "Incluir empresa",
+			"editTitle": "Editar empresa",
+			"newDescription": "Consulte o CNPJ para preencher os dados. E-mail e WhatsApp são obrigatórios.",
+			"editDescription": "Atualize os dados cadastrais da empresa.",
+			"validation": {
+				"cnpj": "CNPJ inválido. Confira os 14 caracteres.",
+				"legalName": "Informe a Razão Social.",
+				"tradeName": "Informe o Nome Fantasia.",
+				"email": "Informe o e-mail.",
+				"emailInvalid": "E-mail inválido.",
+				"whatsapp": "Informe o WhatsApp.",
+				"whatsappInvalid": "WhatsApp inválido. Use DDD + número.",
+				"phone": "Telefone inválido. Use DDD + número.",
+				"zipCode": "CEP inválido.",
+				"state": "UF com 2 letras."
+			},
+			"saved": "Empresa salva.",
+			"created": "Empresa criada.",
+			"sections": {
+				"identification": "Identificação",
+				"contacts": "Contatos",
+				"address": "Endereço"
+			},
+			"cnpj": "CNPJ",
+			"cnpjFound": "CNPJ consultado. Preencha obrigatoriamente E-mail e WhatsApp.",
+			"tradeName": "Nome Fantasia",
+			"legalName": "Razão Social",
+			"email": "E-mail",
+			"whatsapp": "WhatsApp",
+			"phone": "Telefone",
+			"shortcut": "Salve com",
+			"cancel": "Cancelar",
+			"saving": "Salvando…",
+			"save": "Salvar alterações",
+			"create": "Salvar empresa"
+		},
+		"detail": {
+			"createdAt": "Cadastrada em",
+			"updatedAt": "Atualizada em",
+			"zipCode": "CEP",
+			"address": "Endereço",
+			"cityState": "Cidade/UF",
+			"stores": "{count, plural, =0 {Lojas} one {# loja} other {# lojas}}",
+			"newStore": "Nova loja",
+			"noStores": "Nenhuma loja vinculada a esta empresa."
+		}
+	}
+}

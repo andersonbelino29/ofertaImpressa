@@ -1,0 +1,246 @@
+{
+	"Kiosks": {
+		"meta": {
+			"title": "Kiosks",
+			"description": "Your operation, your devices and the customer experience.",
+			"newTitle": "New kiosk",
+			"editTitle": "Edit kiosk",
+			"detailTitle": "Kiosk",
+			"storeLayoutTitle": "Store visual standard",
+			"kioskLayoutTitle": "Kiosk layout",
+			"simulateTitle": "Kiosk simulation"
+		},
+		"status": {
+			"pending_activation": "Awaiting activation",
+			"active": "Enabled",
+			"inactive": "Inactive"
+		},
+		"plans": {
+			"monthly": "Monthly plan",
+			"annual": "Annual plan"
+		},
+		"payments": {
+			"pix": "PIX",
+			"credit_card": "Credit card",
+			"debit_card": "Debit card"
+		},
+		"orientations": {
+			"vertical": "Vertical",
+			"horizontal": "Horizontal"
+		},
+		"styles": {
+			"classic": "Classic · offers in focus",
+			"minimal": "Essential · light background",
+			"contrast": "Impact · dark background"
+		},
+		"list": {
+			"eyebrow": "MANAGE YOUR NETWORK",
+			"title": "Kiosks",
+			"description": "Your operation, your devices and the customer experience.",
+			"simulate": "Simulate kiosk",
+			"new": "New kiosk",
+			"storeLayout": "Store visual standard",
+			"metrics": {
+				"total": "Registered kiosks",
+				"totalMeta": "Registered devices",
+				"active": "Enabled kiosks",
+				"activeMeta": "Administrative enablement",
+				"pending": "Awaiting activation",
+				"pendingMeta": "No license and no code",
+				"inactive": "Inactive",
+				"inactiveMeta": "Not operating until reactivated",
+				"share": "{share}% of total"
+			},
+			"devices": {
+				"title": "My kiosks",
+				"count": "{count, plural, one {# device} other {# devices}}",
+				"hint": "Refreshes automatically every 30 seconds. Enablement and last communication are shown separately."
+			},
+			"search": "Search kiosk",
+			"allStatuses": "All statuses",
+			"empty": {
+				"title": "No kiosks yet",
+				"description": "No kiosks registered. Use New kiosk to get started.",
+				"filtered": "No kiosks match these filters.",
+				"clear": "Clear filters"
+			},
+			"noStore": "Register a store before registering a kiosk.",
+			"loadMore": "Load more"
+		},
+		"card": {
+			"lastSeen": "Last communication: {date}",
+			"never": "No record",
+			"code": "Code {code}",
+			"noCode": "Code generated on activation",
+			"configureLayout": "Configure layout",
+			"simulate": "Simulate",
+			"edit": "Edit",
+			"view": "View",
+			"activate": "Activate kiosk",
+			"inactivate": "Deactivate",
+			"reactivate": "Activate",
+			"delete": "Delete",
+			"more": "More actions",
+			"paper": "{width} mm paper",
+			"unknownStore": "Store not found"
+		},
+		"statusChange": {
+			"inactivated": "Kiosk deactivated.",
+			"activated": "Kiosk enabled.",
+			"inactivateTitle": "Deactivate {name}?",
+			"inactivateDescription": "The device stops operating until the kiosk is activated again. The print history is kept.",
+			"confirm": "Deactivate",
+			"cancel": "Cancel"
+		},
+		"delete": {
+			"title": "Delete {name}?",
+			"description": "The record will be removed. Only kiosks awaiting activation can be deleted.",
+			"confirm": "YES, DELETE",
+			"cancel": "NO",
+			"done": "Record deleted."
+		},
+		"activation": {
+			"title": "Activate kiosk",
+			"description": "Test license for {name}. The permanent code is generated on confirmation.",
+			"warning": "STAGING ENVIRONMENT — no real charge is made at this step.",
+			"plan": "Plan",
+			"payment": "Payment method",
+			"cancel": "Cancel",
+			"confirm": "CONFIRM TEST ACTIVATION",
+			"confirming": "Activating…",
+			"done": "Kiosk activated in staging. Generated code: {code}",
+			"note": "An active kiosk means enabled, not connected in real time."
+		},
+		"install": {
+			"title": "Install on the device",
+			"description": "Open the OfertaHub Totem app on the device and use an installation code. It is different from the kiosk's permanent code.",
+			"generate": "Generate installation code",
+			"generating": "Generating…",
+			"regenerate": "Generate a new code",
+			"codeLabel": "Installation code",
+			"validUntil": "Valid until {time}. One device per kiosk.",
+			"copy": "Copy code",
+			"copied": "Code copied.",
+			"copyFailed": "Select the code above and copy it manually.",
+			"release": "Release for device replacement",
+			"releaseTitle": "Unlink the current device?",
+			"releaseDescription": "It will stop operating until a new activation.",
+			"releaseConfirm": "Release device",
+			"releaseCancel": "Cancel",
+			"released": "Device released. Generate a new installation code.",
+			"linked": "Device linked on {date}",
+			"version": "version {version}",
+			"notLinked": "No device linked.",
+			"requiresActive": "Activate the kiosk to generate the installation code."
+		},
+		"form": {
+			"newTitle": "New kiosk",
+			"editTitle": "Edit kiosk",
+			"newDescription": "Register the store's device. Activation (license) comes later.",
+			"editDescription": "Device data. The kiosk code does not change.",
+			"sectionDevice": "Device",
+			"sectionHardware": "Printer and screen",
+			"name": "Kiosk name",
+			"namePlaceholder": "E.g.: Entrance kiosk",
+			"store": "Store (trade name)",
+			"printerModel": "Printer model",
+			"screenInches": "Screen size (inches)",
+			"orientation": "Position",
+			"orientationHint": "The kiosk screen is always shown vertically (9:16).",
+			"paperWidth": "Paper width",
+			"paper": "{width} mm",
+			"code": "Kiosk code",
+			"codePending": "Generated on activation",
+			"note": "The kiosk will be created awaiting activation and without a code. The code is generated only after activation/licensing.",
+			"cancel": "Cancel",
+			"create": "Register kiosk",
+			"save": "Save changes",
+			"saving": "Saving…",
+			"created": "Kiosk registered, awaiting activation.",
+			"saved": "Kiosk saved.",
+			"validation": {
+				"name": "Enter the kiosk name.",
+				"nameMax": "Use up to 40 characters.",
+				"store": "Select the store.",
+				"inches": "Enter between 7 and 100 inches."
+			}
+		},
+		"detail": {
+			"back": "Back to kiosks",
+			"device": "Device",
+			"license": "License",
+			"fields": {
+				"store": "Store",
+				"code": "Code",
+				"status": "Status",
+				"printer": "Printer",
+				"screen": "Screen",
+				"orientation": "Position",
+				"paper": "Paper",
+				"plan": "Plan",
+				"payment": "Payment",
+				"activatedAt": "Activated on",
+				"lastSeen": "Last communication",
+				"createdAt": "Registered on"
+			},
+			"noLicense": "No license. Use Activate kiosk to enable the device."
+		},
+		"layout": {
+			"storeTitle": "Store visual standard",
+			"storeDescription": "Configure the layout used by the simulation and by devices without their own customization.",
+			"kioskTitle": "Kiosk layout",
+			"kioskDescription": "Customization of this device.",
+			"back": "Back to kiosks",
+			"selectStore": "Select a store to edit the layout.",
+			"noStore": "Register a store to configure the kiosk layout.",
+			"editor": {
+				"identity": "Kiosk identity",
+				"storeDefault": "Store standard for the simulation and kiosks without their own layout.",
+				"device": "Customization of this device.",
+				"store": "Store",
+				"style": "Composition",
+				"title": "Main title",
+				"message": "Opening message",
+				"button": "Button text",
+				"primary": "Main color",
+				"secondary": "Support color",
+				"colorsHint": "Colors brand the Totem with the store identity. The rest of the screen uses the same components as the device.",
+				"useStoreColors": "Use store colors",
+				"logo": "Store logo",
+				"logoHint": "PNG, JPEG or WEBP. Without its own logo, the kiosk uses the store logo.",
+				"upload": "Upload logo",
+				"uploading": "Uploading…",
+				"logoUploaded": "Logo uploaded. Save the layout to apply it.",
+				"useStoreLogo": "Use the store's default logo",
+				"save": "Save kiosk layout",
+				"saving": "Saving…",
+				"saved": "Layout saved. The kiosk gets the change on its next refresh.",
+				"required": "Fill in the title and the button.",
+				"max": "Use up to {max} characters.",
+				"color": "Use a color in the #RRGGBB format.",
+				"chars": "{count}/{max}",
+				"preview": "Layout preview",
+				"previewCaption": "Visual preview of the layout",
+				"simulate": "Simulate kiosk",
+				"source": {
+					"kiosk": "This kiosk's own layout",
+					"store": "Using the store standard",
+					"default": "Using the store colors and default texts"
+				}
+			}
+		},
+		"simulate": {
+			"title": "Kiosk simulation",
+			"description": "Preview of the current offers. Does not depend on a registered physical kiosk.",
+			"store": "Simulate store",
+			"kiosk": "Simulation kiosk",
+			"storeDefault": "Store standard · no device",
+			"frameTitle": "Vertical kiosk simulation",
+			"noStore": "Register a store to use the simulation",
+			"noStoreDescription": "The simulation uses the visual identity and current promotions of the chosen store.",
+			"restart": "Restart simulation",
+			"layout": "Configure layout",
+			"hint": "Simulation prints are recorded with the Simulation origin and sign-ups with the Kiosk simulation origin."
+		}
+	}
+}

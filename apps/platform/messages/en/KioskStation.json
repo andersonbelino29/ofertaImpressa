@@ -1,0 +1,61 @@
+{
+	"KioskStation": {
+		"activation": {
+			"documentTitle": "Kiosk station",
+			"eyebrow": "KIOSK STATION",
+			"title": "Let's connect this device",
+			"instructions": "In the admin panel, open <b>Kiosks → Install on device → Generate installation code</b>. The code is valid for 10 minutes.",
+			"codeLabel": "Installation code",
+			"codePlaceholder": "Paste the code generated in the admin panel",
+			"submit": "Activate this kiosk",
+			"submitting": "Connecting device…",
+			"footer": "Activate only on the store's device. There is no need to sign in with the admin account.",
+			"failed": "Could not activate the device."
+		},
+		"runtime": {
+			"documentTitle": "Kiosk",
+			"previewDocumentTitle": "Kiosk simulation",
+			"loading": "Loading offers...",
+			"unavailable": "Kiosk unavailable",
+			"unavailableDefault": "Could not load the kiosk.",
+			"retry": "Try again",
+			"noOffersTitle": "No active offers right now",
+			"noOffersDescription": "Create a promotion for this store in the admin panel.",
+			"counter": "{promotions, plural, one {# offer} other {# offers}} • {items, plural, one {# item} other {# items}}",
+			"footer": "{store} • Kiosk {code}",
+			"simulation": "Simulation",
+			"missingStore": "Select a store to simulate the kiosk.",
+			"busy": "SAVING...",
+			"question": "WOULD YOU LIKE TO GET OUR DAILY OFFERS FIRST?",
+			"yes": "YES",
+			"no": "NO",
+			"registered": "I'M ALREADY REGISTERED",
+			"back": "← BACK",
+			"formTitle": "GET OUR OFFERS",
+			"nameLabel": "Name",
+			"namePlaceholder": "Tap here to type",
+			"phoneLabel": "WhatsApp",
+			"phonePlaceholder": "(48) 99999-9999",
+			"consent": "I want to receive offers and promotions from this store on WhatsApp.",
+			"typeName": "TYPE YOUR NAME",
+			"typePhone": "TYPE YOUR WHATSAPP",
+			"phoneEmpty": "(  ) _____-____",
+			"space": "SPACE",
+			"delete": "DELETE",
+			"ok": "OK",
+			"closeKeyboard": "Close keyboard",
+			"successTitle": "DONE!",
+			"successMessage": "Your offers are being printed.",
+			"successFooter": "Happy shopping!"
+		},
+		"alerts": {
+			"saveFailed": "Could not save your answer. Please try again.",
+			"offersChanged": "The offers were updated. Tap again to print the current offers.",
+			"recordFailed": "Could not record this print.",
+			"printFailed": "Could not prepare the print.",
+			"noOffers": "The store has no current offers to print.",
+			"unauthorized": "Station not authorized. Check the link in the admin panel.",
+			"dismiss": "Dismiss alert"
+		}
+	}
+}

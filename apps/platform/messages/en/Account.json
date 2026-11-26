@@ -1,0 +1,24 @@
+{
+	"Account": {
+		"gate": {
+			"checking": "Checking access…",
+			"blockedTitle": "Access unavailable",
+			"signOut": "Sign out",
+			"signOutError": "Could not sign out. Try again."
+		},
+		"plan": {
+			"current": "Current environment",
+			"title": "OfertaHub · Staging",
+			"plan": "Plan",
+			"status": "Status",
+			"trialEnds": "Free trial ends",
+			"summary": "Company with {stores, plural, one {# store} other {# stores}} and {kiosks, plural, one {# registered kiosk} other {# registered kiosks}}.",
+			"enabled": "{count, plural, one {# kiosk enabled} other {# kiosks enabled}}. Current activations are tests, with no real charge.",
+			"manage": "Manage activations →",
+			"billingTitle": "Subscription and payment",
+			"billingText": "SaaS is the defined model for the product. Billing, invoices and plan changes depend on the upcoming payment integration.",
+			"billingNote": "No fictitious price or commercial plan is shown.",
+			"devices": "See devices →"
+		}
+	}
+}

@@ -1,0 +1,117 @@
+{
+	"Companies": {
+		"meta": {
+			"title": "Empresas",
+			"newTitle": "Nueva empresa",
+			"detailTitle": "Empresa",
+			"editTitle": "Editar empresa",
+			"description": "Empresas (razones sociales) que mantienen las tiendas de la red."
+		},
+		"status": {
+			"active": "Activa",
+			"inactive": "Inactiva"
+		},
+		"list": {
+			"title": "Empresas",
+			"description": "Razones sociales, CNPJ y contactos de las empresas de su red.",
+			"new": "Incluir empresa",
+			"search": "Buscar por nombre, razón social o CNPJ",
+			"columns": {
+				"tradeName": "Nombre comercial",
+				"legalName": "Razón social",
+				"cnpj": "CNPJ",
+				"email": "Correo",
+				"whatsapp": "WhatsApp",
+				"stores": "Tiendas",
+				"status": "Estado",
+				"actions": "Acciones"
+			},
+			"storeCount": "{count, plural, =0 {Ninguna} one {# tienda} other {# tiendas}}",
+			"filters": {
+				"status": "Estado",
+				"allStatuses": "Todos los estados"
+			},
+			"empty": {
+				"title": "Ninguna empresa registrada",
+				"description": "Registre la empresa antes de registrar una tienda.",
+				"filtered": "Ninguna empresa con esos filtros.",
+				"clear": "Limpiar filtros"
+			},
+			"metrics": {
+				"total": "Empresas",
+				"totalMeta": "registradas",
+				"share": "{share}% del total",
+				"active": "Activas",
+				"activeMeta": "pueden recibir tiendas",
+				"inactive": "Inactivas",
+				"inactiveMeta": "conservan el historial",
+				"stores": "Tiendas",
+				"storesMeta": "{active} activas",
+				"storesHint": "unidades de la red"
+			}
+		},
+		"actions": {
+			"more": "Más acciones de {name}",
+			"view": "Ver",
+			"edit": "Editar",
+			"activate": "Activar",
+			"inactivate": "Desactivar",
+			"delete": "Eliminar",
+			"statusChanged": "{name} ahora está {status}.",
+			"deleted": "{name} eliminada.",
+			"deleteBlocked": "No se pudo eliminar {name}.",
+			"deleteBlockedFix": "Desactive la empresa o elimine sus tiendas antes de borrarla.",
+			"deleteTitle": "Confirmar eliminación",
+			"deleteDescription": "¿Eliminar {name}? Esta acción no se puede deshacer.",
+			"deleteConfirm": "Sí, eliminar",
+			"deleteCancel": "No"
+		},
+		"form": {
+			"newTitle": "Incluir empresa",
+			"editTitle": "Editar empresa",
+			"newDescription": "Consulte el CNPJ para completar los datos. Correo y WhatsApp son obligatorios.",
+			"editDescription": "Actualice los datos de registro de la empresa.",
+			"validation": {
+				"cnpj": "CNPJ inválido. Revise los 14 caracteres.",
+				"legalName": "Informe la razón social.",
+				"tradeName": "Informe el nombre comercial.",
+				"email": "Informe el correo.",
+				"emailInvalid": "Correo inválido.",
+				"whatsapp": "Informe el WhatsApp.",
+				"whatsappInvalid": "WhatsApp inválido. Use código de área + número.",
+				"phone": "Teléfono inválido. Use código de área + número.",
+				"zipCode": "CEP inválido.",
+				"state": "Estado con 2 letras."
+			},
+			"saved": "Empresa guardada.",
+			"created": "Empresa creada.",
+			"sections": {
+				"identification": "Identificación",
+				"contacts": "Contactos",
+				"address": "Dirección"
+			},
+			"cnpj": "CNPJ",
+			"cnpjFound": "CNPJ consultado. Correo y WhatsApp son obligatorios.",
+			"tradeName": "Nombre comercial",
+			"legalName": "Razón social",
+			"email": "Correo",
+			"whatsapp": "WhatsApp",
+			"phone": "Teléfono",
+			"shortcut": "Guarde con",
+			"cancel": "Cancelar",
+			"saving": "Guardando…",
+			"save": "Guardar cambios",
+			"create": "Guardar empresa"
+		},
+		"detail": {
+			"createdAt": "Registrada el",
+			"updatedAt": "Actualizada el",
+			"zipCode": "CEP",
+			"address": "Dirección",
+			"cityState": "Ciudad/Estado",
+			"stores": "{count, plural, =0 {Tiendas} one {# tienda} other {# tiendas}}",
+			"newStore": "Nueva tienda",
+			"noStores": "Ninguna tienda vinculada a esta empresa."
+		}
+	}
+}

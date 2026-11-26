@@ -1,0 +1,22 @@
+{
+	"name": "@offer-hub/storage",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./testing": "./src/testing/index.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit",
+		"test": "bun test --timeout 30000 && bun ../../tooling/coverage-gate.ts --min 90"
+	},
+	"dependencies": {
+		"@offer-hub/kernel": "workspace:*"
+	},
+	"devDependencies": {
+		"@offer-hub/config": "workspace:*",
+		"@types/bun": "catalog:",
+		"typescript": "catalog:"
+	}
+}

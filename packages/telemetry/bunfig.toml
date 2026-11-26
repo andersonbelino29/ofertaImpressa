@@ -1,0 +1,8 @@
+# Coverage floor (coverage-gate --min in package.json): 71% = baseline measured on 2026-10-14.
+# TODO: raise to 90%
+[test]
+coverage = true
+coverageReporter = ["text", "lcov"]
+coverageDir = "node_modules/.cache/coverage"
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["../**", "src/testing/**", "src/env.ts"]

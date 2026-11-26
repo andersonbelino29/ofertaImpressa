@@ -1,0 +1,232 @@
+"use client";
+import { Button } from "@offer-hub/ui/components/button";
+import { Calendar } from "@offer-hub/ui/components/calendar";
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from "@offer-hub/ui/components/popover";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@offer-hub/ui/components/select";
+import {
+	ToggleGroup,
+	ToggleGroupItem,
+} from "@offer-hub/ui/components/toggle-group";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipProvider,
+	TooltipTrigger,
+} from "@offer-hub/ui/components/tooltip";
+import { useIsMobile } from "@offer-hub/ui/hooks/use-mobile";
+import {
+	endOfDay,
+	endOfMonth,
+	format,
+	startOfDay,
+	startOfMonth,
+	startOfWeek,
+	startOfYear,
+	subDays,
+	subMonths,
+} from "date-fns";
+import { CalendarIcon } from "lucide-react";
+import * as React from "react";
+import type { DateRange } from "react-day-picker";
+import { cn } from "@/lib/utils";
+
+const dateFilterPresets = [
+	{ name: "Today", value: "today" },
+	{ name: "Yesterday", value: "yesterday" },
+	{ name: "This Week", value: "thisWeek" },
+	{ name: "Last 7 Days", value: "last7Days" },
+	{ name: "Last 28 Days", value: "last28Days" },
+	{ name: "This Month", value: "thisMonth" },
+	{ name: "Last Month", value: "lastMonth" },
+	{ name: "This Year", value: "thisYear" },
+];
+export default function CalendarDateRangePicker({
+	className,
+}: React.HTMLAttributes<HTMLDivElement>) {
+	const isMobile = useIsMobile();
+	const today = new Date();
+	const twentyEightDaysAgo = startOfDay(subDays(today, 27));
+	const [date, setDate] = React.useState<DateRange | undefined>({
+		from: twentyEightDaysAgo,
+		to: endOfDay(today),
+	});
+	const [open, setOpen] = React.useState(false);
+	const [currentMonth, setCurrentMonth] = React.useState<Date>(new Date());
+	const handleQuickSelect = (from: Date, to: Date) => {
+		setDate({ from, to });
+		setCurrentMonth(from);
+	};
+	const changeHandle = (type: string) => {
+		const today = new Date();
+		switch (type) {
+			case "today":
+				handleQuickSelect(startOfDay(today), endOfDay(today));
+				break;
+			case "yesterday": {
+				const yesterday = subDays(today, 1);
+				handleQuickSelect(startOfDay(yesterday), endOfDay(yesterday));
+				break;
+			}
+			case "thisWeek": {
+				const startOfCurrentWeek = startOfWeek(today);
+				handleQuickSelect(startOfDay(startOfCurrentWeek), endOfDay(today));
+				break;
+			}
+			case "last7Days": {
+				const sevenDaysAgo = subDays(today, 6);
+				handleQuickSelect(startOfDay(sevenDaysAgo), endOfDay(today));
+				break;
+			}
+			case "last28Days": {
+				const twentyEightDaysAgo = subDays(today, 27);
+				handleQuickSelect(startOfDay(twentyEightDaysAgo), endOfDay(today));
+				break;
+			}
+			case "thisMonth":
+				handleQuickSelect(startOfMonth(today), endOfDay(today));
+				break;
+			case "lastMonth": {
+				const lastMonth = subMonths(today, 1);
+				handleQuickSelect(startOfMonth(lastMonth), endOfMonth(lastMonth));
+				break;
+			}
+			case "thisYear": {
+				const startOfCurrentYear = startOfYear(today);
+				handleQuickSelect(startOfDay(startOfCurrentYear), endOfDay(today));
+				break;
+			}
+		}
+	};
+	return (
+		<div className={cn("grid gap-2", className)}>
+			<Popover open={open} onOpenChange={setOpen}>
+				<PopoverTrigger asChild>
+					{isMobile ? (
+						<div>
+							<TooltipProvider>
+								<Tooltip>
+									<TooltipTrigger asChild>
+										<Button
+											id="date"
+											variant={"outline"}
+											className={cn(
+												"justify-start text-left font-normal",
+												!date && "text-muted-foreground",
+											)}
+										>
+											<CalendarIcon />
+										</Button>
+									</TooltipTrigger>
+									<TooltipContent>
+										{date?.from ? (
+											date.to ? (
+												<>
+													{format(date.from, "dd MMM yyyy")} -{" "}
+													{format(date.to, "dd MMM yyyy")}
+												</>
+											) : (
+												format(date.from, "dd MMM yyyy")
+											)
+										) : (
+											<span>Select date range</span>
+										)}
+									</TooltipContent>
+								</Tooltip>
+							</TooltipProvider>
+						</div>
+					) : (
+						<Button
+							id="date"
+							variant={"outline"}
+							className={cn(
+								"justify-start text-left font-normal",
+								!date && "text-muted-foreground",
+							)}
+						>
+							<CalendarIcon />
+							{date?.from ? (
+								date.to ? (
+									<>
+										{format(date.from, "dd MMM yyyy")} -{" "}
+										{format(date.to, "dd MMM yyyy")}
+									</>
+								) : (
+									format(date.from, "dd MMM yyyy")
+								)
+							) : (
+								<span>Select date range</span>
+							)}
+						</Button>
+					)}
+				</PopoverTrigger>
+				<PopoverContent className="w-auto" align="end">
+					<div className="flex flex-col lg:flex-row">
+						<div className="me-0 lg:me-4">
+							<ToggleGroup
+								type="single"
+								defaultValue="last28Days"
+								className="hidden w-28 flex-col lg:block"
+							>
+								{dateFilterPresets.map((item, key) => (
+									<ToggleGroupItem
+										key={key}
+										className="w-full text-muted-foreground"
+										value={item.value}
+										onClick={() => changeHandle(item.value)}
+										asChild
+									>
+										<Button className="justify-start rounded-md">
+											{item.name}
+										</Button>
+									</ToggleGroupItem>
+								))}
+							</ToggleGroup>
+							<Select
+								defaultValue="last28Days"
+								onValueChange={(value) => changeHandle(value)}
+							>
+								<SelectTrigger
+									className="mb-4 flex w-full lg:hidden"
+									size="sm"
+									aria-label="Select a value"
+								>
+									<SelectValue placeholder="Last 28 Days" />
+								</SelectTrigger>
+								<SelectContent>
+									{dateFilterPresets.map((item, key) => (
+										<SelectItem key={key} value={item.value}>
+											{item.name}
+										</SelectItem>
+									))}
+								</SelectContent>
+							</Select>
+						</div>
+						<Calendar
+							className="border-s-0 py-0! ps-0! pe-0! lg:border-s lg:ps-4!"
+							mode="range"
+							month={currentMonth}
+							selected={date}
+							onSelect={(newDate) => {
+								setDate(newDate);
+								if (newDate?.from) {
+									setCurrentMonth(newDate.from);
+								}
+							}}
+							onMonthChange={setCurrentMonth}
+						/>
+					</div>
+				</PopoverContent>
+			</Popover>
+		</div>
+	);
+}

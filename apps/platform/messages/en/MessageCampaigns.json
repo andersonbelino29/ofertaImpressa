@@ -1,0 +1,172 @@
+{
+	"MessageCampaigns": {
+		"documentTitle": "Campaigns",
+		"title": "Campaigns",
+		"description": "Messages to your contacts, with scheduling and AI.",
+		"new": "New campaign",
+		"simulator": {
+			"title": "External sending not connected",
+			"description": "External sending not connected: messages are recorded in the simulator until the WhatsApp integration."
+		},
+		"status": {
+			"draft": "Draft",
+			"scheduled": "Scheduled",
+			"sent": "Sent",
+			"canceled": "Canceled"
+		},
+		"stats": {
+			"drafts": "Drafts",
+			"draftsMeta": "waiting to be sent",
+			"scheduled": "Scheduled",
+			"scheduledMeta": "in the scheduler queue",
+			"sent": "Sent",
+			"sentMeta": "completed campaigns",
+			"messages": "Messages sent",
+			"messagesMeta": "in the simulator",
+			"ofTotal": "{share}% of campaigns"
+		},
+		"columns": {
+			"name": "Name",
+			"store": "Store",
+			"list": "List",
+			"status": "Status",
+			"scheduledAt": "Scheduled for",
+			"sentAt": "Sent at",
+			"recipients": "Recipients",
+			"actions": "Actions"
+		},
+		"allStores": "All",
+		"allContacts": "All contacts",
+		"unknownList": "Removed list",
+		"aiBadge": "AI",
+		"search": "Search campaign...",
+		"filters": {
+			"status": "Status"
+		},
+		"empty": {
+			"title": "No campaigns yet",
+			"description": "Create a campaign, write it with AI and send or schedule it to your contacts.",
+			"filtered": "No campaign matches these filters.",
+			"clear": "Clear filters"
+		},
+		"actions": {
+			"open": "Open",
+			"edit": "Edit",
+			"send": "Send now",
+			"schedule": "Schedule",
+			"reschedule": "Reschedule",
+			"cancel": "Cancel schedule",
+			"delete": "Delete"
+		},
+		"confirmSend": {
+			"title": "Send now?",
+			"description": "The campaign “{name}” will be sent to the active contacts with consent of the chosen store/list. This cannot be undone.",
+			"confirm": "Send",
+			"cancel": "Back"
+		},
+		"confirmCancel": {
+			"title": "Cancel schedule?",
+			"description": "The campaign “{name}” will no longer be sent. You can delete it afterwards.",
+			"confirm": "Cancel schedule",
+			"cancel": "Back"
+		},
+		"confirmDelete": {
+			"title": "Delete campaign?",
+			"description": "Are you sure you want to delete “{name}”? This cannot be undone.",
+			"confirm": "Delete",
+			"cancel": "Back"
+		},
+		"scheduleDialog": {
+			"title": "Schedule message",
+			"description": "Choose when “{name}” should be sent (Brasília time).",
+			"label": "Date and time",
+			"confirm": "Schedule message",
+			"cancel": "Cancel"
+		},
+		"toasts": {
+			"sent": "Message sent in the simulator to {count} contact(s).",
+			"scheduled": "Message scheduled for {date}.",
+			"scheduleRequired": "Error: choose a date and time for the schedule.",
+			"canceled": "Schedule canceled.",
+			"deleted": "Campaign deleted.",
+			"saved": "Draft saved.",
+			"copyReady": "Copy generated. Review the message before sending."
+		},
+		"form": {
+			"newTitle": "New campaign",
+			"newDescription": "Write the message, choose the audience and send now or schedule.",
+			"editTitle": "Edit campaign",
+			"audienceTitle": "Campaign and audience",
+			"messageTitle": "Message",
+			"name": "Campaign name",
+			"namePlaceholder": "E.g.: Meat Thursday",
+			"store": "Store",
+			"list": "List",
+			"allContacts": "All contacts of the store/filter",
+			"listOption": "{name} ({count})",
+			"audienceHint": "Only active contacts who allowed messages receive it.",
+			"body": "Message",
+			"bodyPlaceholder": "Hi [NOME]! Today is *Meat Thursday* at [LOJA]...",
+			"bodyHint": "Use *text* for bold. [NOME] and [LOJA] are replaced by the contact's and the store's names.",
+			"counter": "{count}/{max}",
+			"scheduledAt": "Date and time to schedule (optional)",
+			"scheduledAtHint": "Brasília time.",
+			"cancel": "Cancel",
+			"saveDraft": "Save draft",
+			"schedule": "Schedule message",
+			"send": "Send",
+			"saving": "Saving…",
+			"validation": {
+				"required": "Enter the campaign name and message.",
+				"nameMax": "Use up to 120 characters in the campaign name.",
+				"bodyMax": "Use up to 4,096 characters in the message.",
+				"scheduleRequired": "Choose a date and time for the schedule.",
+				"schedulePast": "Choose a date and time in the future."
+			}
+		},
+		"ai": {
+			"title": "Create campaign with AI",
+			"description": "Describe the campaign, date and products.",
+			"context": "Campaign context",
+			"contextPlaceholder": "E.g.: Meat Thursday this week, picanha and ribs featured, open until 9 pm.",
+			"generate": "Generate copy with AI",
+			"generating": "Writing copy...",
+			"fallbackError": "Could not generate the campaign. Check your connection and try again.",
+			"contextMax": "Enter a campaign context of up to 6,000 characters."
+		},
+		"preview": {
+			"title": "WhatsApp preview",
+			"empty": "The message shows up here as you type.",
+			"exampleName": "Maria",
+			"exampleStore": "your store",
+			"note": "Example with [NOME] = {name} and [LOJA] = {store}."
+		},
+		"detail": {
+			"documentTitle": "Campaign",
+			"notFound": "Campaign not found.",
+			"back": "Back to campaigns",
+			"overview": "Overview",
+			"store": "Store",
+			"list": "List",
+			"recipients": "Recipients",
+			"recipientsValue": "{count} contact(s)",
+			"scheduledAt": "Scheduled for",
+			"sentAt": "Sent at",
+			"createdAt": "Created at",
+			"aiGenerated": "Written with AI",
+			"yes": "Yes",
+			"no": "No",
+			"message": "Message",
+			"timeline": "Timeline",
+			"steps": {
+				"created": "Draft created",
+				"scheduled": "Scheduled for {date}",
+				"waiting": "Waiting to be scheduled or sent",
+				"sent": "Sent to {count} contact(s)",
+				"canceled": "Schedule canceled",
+				"pending": "Sending pending"
+			},
+			"disclaimer": "Campaigns: internal status; it does not prove WhatsApp delivery, clicks or revenue."
+		}
+	}
+}

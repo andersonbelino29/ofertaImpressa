@@ -1,0 +1,172 @@
+{
+	"MessageCampaigns": {
+		"documentTitle": "Campañas",
+		"title": "Campañas",
+		"description": "Mensajes para tus contactos, con agenda e IA.",
+		"new": "Nueva campaña",
+		"simulator": {
+			"title": "Envío externo no conectado",
+			"description": "Envío externo no conectado: los mensajes quedan registrados en el simulador hasta la integración con WhatsApp."
+		},
+		"status": {
+			"draft": "Borrador",
+			"scheduled": "Programada",
+			"sent": "Enviada",
+			"canceled": "Cancelada"
+		},
+		"stats": {
+			"drafts": "Borradores",
+			"draftsMeta": "esperando envío",
+			"scheduled": "Programadas",
+			"scheduledMeta": "en la cola del programador",
+			"sent": "Enviadas",
+			"sentMeta": "campañas concluidas",
+			"messages": "Mensajes enviados",
+			"messagesMeta": "en el simulador",
+			"ofTotal": "{share}% de las campañas"
+		},
+		"columns": {
+			"name": "Nombre",
+			"store": "Tienda",
+			"list": "Lista",
+			"status": "Estado",
+			"scheduledAt": "Programada para",
+			"sentAt": "Enviada el",
+			"recipients": "Destinatarios",
+			"actions": "Acciones"
+		},
+		"allStores": "Todas",
+		"allContacts": "Todos los contactos",
+		"unknownList": "Lista eliminada",
+		"aiBadge": "IA",
+		"search": "Buscar campaña...",
+		"filters": {
+			"status": "Estado"
+		},
+		"empty": {
+			"title": "Aún no hay campañas",
+			"description": "Crea una campaña, escríbela con IA y envíala o prográmala para tus contactos.",
+			"filtered": "Ninguna campaña coincide con estos filtros.",
+			"clear": "Limpiar filtros"
+		},
+		"actions": {
+			"open": "Abrir",
+			"edit": "Editar",
+			"send": "Enviar ahora",
+			"schedule": "Programar",
+			"reschedule": "Reprogramar",
+			"cancel": "Cancelar programación",
+			"delete": "Eliminar"
+		},
+		"confirmSend": {
+			"title": "¿Enviar ahora?",
+			"description": "La campaña “{name}” se enviará a los contactos activos con consentimiento de la tienda/lista elegida. Esta acción no se puede deshacer.",
+			"confirm": "Enviar",
+			"cancel": "Volver"
+		},
+		"confirmCancel": {
+			"title": "¿Cancelar programación?",
+			"description": "La campaña “{name}” ya no se enviará. Podrás eliminarla después.",
+			"confirm": "Cancelar programación",
+			"cancel": "Volver"
+		},
+		"confirmDelete": {
+			"title": "¿Eliminar campaña?",
+			"description": "¿Seguro que deseas eliminar “{name}”? Esta acción no se puede deshacer.",
+			"confirm": "Eliminar",
+			"cancel": "Volver"
+		},
+		"scheduleDialog": {
+			"title": "Programar mensaje",
+			"description": "Elige cuándo se debe enviar “{name}” (hora de Brasilia).",
+			"label": "Fecha y hora",
+			"confirm": "Programar mensaje",
+			"cancel": "Cancelar"
+		},
+		"toasts": {
+			"sent": "Mensaje enviado en el simulador a {count} contacto(s).",
+			"scheduled": "Mensaje programado para {date}.",
+			"scheduleRequired": "Error: elige fecha y hora para la programación.",
+			"canceled": "Programación cancelada.",
+			"deleted": "Campaña eliminada.",
+			"saved": "Borrador guardado.",
+			"copyReady": "Texto generado. Revisa el mensaje antes de enviar."
+		},
+		"form": {
+			"newTitle": "Nueva campaña",
+			"newDescription": "Escribe el mensaje, elige el público y envía ahora o programa.",
+			"editTitle": "Editar campaña",
+			"audienceTitle": "Campaña y público",
+			"messageTitle": "Mensaje",
+			"name": "Nombre de la campaña",
+			"namePlaceholder": "Ej.: Jueves de Carne",
+			"store": "Tienda",
+			"list": "Lista",
+			"allContacts": "Todos los contactos de la tienda/filtro",
+			"listOption": "{name} ({count})",
+			"audienceHint": "Solo reciben los contactos activos que autorizaron el envío.",
+			"body": "Mensaje",
+			"bodyPlaceholder": "¡Hola [NOME]! Hoy es *Jueves de Carne* en [LOJA]...",
+			"bodyHint": "Usa *texto* para negrita. [NOME] y [LOJA] se reemplazan por el nombre del contacto y de la tienda.",
+			"counter": "{count}/{max}",
+			"scheduledAt": "Fecha y hora para programar (opcional)",
+			"scheduledAtHint": "Hora de Brasilia.",
+			"cancel": "Cancelar",
+			"saveDraft": "Guardar borrador",
+			"schedule": "Programar mensaje",
+			"send": "Enviar",
+			"saving": "Guardando…",
+			"validation": {
+				"required": "Indica el nombre y el mensaje de la campaña.",
+				"nameMax": "Usa hasta 120 caracteres en el nombre de la campaña.",
+				"bodyMax": "Usa hasta 4.096 caracteres en el mensaje.",
+				"scheduleRequired": "Elige fecha y hora para la programación.",
+				"schedulePast": "Elige una fecha y hora en el futuro."
+			}
+		},
+		"ai": {
+			"title": "Crear campaña con IA",
+			"description": "Indica la campaña, la fecha y los productos.",
+			"context": "Contexto de la campaña",
+			"contextPlaceholder": "Ej.: Jueves de Carne esta semana, picaña y costilla destacadas, abierto hasta las 21 h.",
+			"generate": "Generar texto con IA",
+			"generating": "Creando texto...",
+			"fallbackError": "No se pudo generar la campaña. Verifica la conexión e inténtalo de nuevo.",
+			"contextMax": "Indica un contexto de hasta 6.000 caracteres."
+		},
+		"preview": {
+			"title": "Vista previa en WhatsApp",
+			"empty": "El mensaje aparece aquí mientras escribes.",
+			"exampleName": "María",
+			"exampleStore": "tu tienda",
+			"note": "Ejemplo con [NOME] = {name} y [LOJA] = {store}."
+		},
+		"detail": {
+			"documentTitle": "Campaña",
+			"notFound": "Campaña no encontrada.",
+			"back": "Volver a campañas",
+			"overview": "Resumen",
+			"store": "Tienda",
+			"list": "Lista",
+			"recipients": "Destinatarios",
+			"recipientsValue": "{count} contacto(s)",
+			"scheduledAt": "Programada para",
+			"sentAt": "Enviada el",
+			"createdAt": "Creada el",
+			"aiGenerated": "Escrita con IA",
+			"yes": "Sí",
+			"no": "No",
+			"message": "Mensaje",
+			"timeline": "Línea de tiempo",
+			"steps": {
+				"created": "Borrador creado",
+				"scheduled": "Programada para {date}",
+				"waiting": "Esperando programación o envío",
+				"sent": "Enviada a {count} contacto(s)",
+				"canceled": "Programación cancelada",
+				"pending": "Envío pendiente"
+			},
+			"disclaimer": "Campañas: estado interno; no comprueba entrega por WhatsApp, clics ni ingresos."
+		}
+	}
+}

@@ -1,0 +1,106 @@
+---
+title: Estação do Totem
+description: Como o equipamento é ativado, recebe as ofertas, registra a resposta do cliente e informa a impressão.
+---
+
+O equipamento da loja **não faz login de usuário**. Ele é ativado uma vez com um código
+temporário e passa a usar uma **credencial própria**. As telas `/totem` (ativação) e
+`/kiosk` (jornada do cliente) do painel já fazem tudo isto; use esta página para
+integrar outro aplicativo (por exemplo, um app Windows que imprime em silêncio).
+
+## 1. Gerar o código de instalação (painel)
+
+```bash
+curl -X POST http://localhost:3000/v1/kiosks/<id>/pairing-code -H "authorization: Bearer $TOKEN"
+```
+
+```json
+{ "data": { "code": "9F2C…(32 caracteres)", "expiresAt": "2026-11-10T13:10:00.000Z" } }
+```
+
+- Só para Totem **habilitado** ("Habilite o Totem e confira seu acesso à loja.").
+- Vale **10 minutos**; gerar outro substitui o anterior. Só o hash fica guardado.
+
+## 2. Ativar o equipamento (sem login)
+
+O equipamento gera um `installationId` (UUID) e um `secret` (64 caracteres hex) e os
+guarda localmente.
+
+```bash
+curl http://localhost:3000/v1/station/activate -H "content-type: application/json" \
+  -d '{ "code": "9F2C…", "installationId": "<uuid>", "secret": "<64 hex>" }'
+```
+
+| Situação | Resposta |
+| --- | --- |
+| código válido | `200` `{ kioskId, kioskName, storeName }` |
+| código desconhecido ou vencido | `400` "Código de instalação inválido ou expirado. Gere outro no administrativo." |
+| código já usado | `409` "Código de instalação já utilizado." |
+| Totem já ligado a outro equipamento | `409` "Totem já vinculado. Libere o equipamento pelo administrativo." |
+| o mesmo equipamento ativando de novo | `200` (idempotente) |
+
+**Troca de equipamento**: `DELETE /v1/kiosks/:id/installation` (painel) desliga o
+equipamento atual; ele é recusado na próxima chamada. `GET /v1/kiosks/:id/installation`
+mostra quando foi ativado, a última comunicação e a versão do app.
+
+## 3. Operar
+
+Toda chamada da estação envia os cabeçalhos:
+
+```
+x-station-id: <installationId>
+x-station-secret: <secret>
+```
+
+Totem, loja ou conta sem acesso → `401` "Estação não autorizada. Confira o vínculo no administrativo."
+
+### Snapshot (a cada 30 s)
+
+`GET /v1/station/snapshot?version=<versão do app>` devolve o Totem (`code`,
+`paperWidth`, `orientation`), a loja, o [layout](/docs/kiosks/layouts) resolvido e as
+ofertas de hoje (`promotions`, contagem de `items`, `categories` e `fingerprint`). Cada
+snapshot conta como **última comunicação**.
+
+### Jornada do cliente
+
+O cliente toca em **IMPRIMIR OFERTAS** (o app gera um `id` UUID para a jornada) e responde:
+
+```bash
+curl http://localhost:3000/v1/station/journeys \
+  -H "x-station-id: …" -H "x-station-secret: …" -H "content-type: application/json" \
+  -d '{
+    "id": "<uuid da jornada>",
+    "choice": "yes",
+    "name": "Maria Oliveira",
+    "whatsapp": "(48) 98765-4321",
+    "consent": true,
+    "fingerprint": "<fingerprint do snapshot>"
+  }'
+```
+
+| `choice` | Tela | Regra |
+| --- | --- | --- |
+| `yes` | SIM | exige nome (3–80), WhatsApp celular com 11 dígitos e `consent: true` ("Confira nome, WhatsApp e consentimento."). Cria o [contato](/docs/customers/contacts); se o número já existe na loja, fica registrado como `registered` |
+| `no` | NÃO | só imprime |
+| `registered` | JÁ SOU CADASTRADO | só imprime |
+
+A resposta traz `newContact` e o **cupom pronto**: `receipt: { html, paperWidth }` —
+imprima esse HTML na térmica. Regras:
+
+- O `id` é a chave de idempotência: reenviar a mesma jornada não duplica nada e a resposta
+  é gravada **uma vez só**.
+- Sem ofertas vigentes: `409` "A loja não possui ofertas vigentes para imprimir."
+- `fingerprint` diferente do atual: `409` `offers_changed` "As ofertas foram atualizadas.
+  Toque novamente para imprimir as ofertas atuais."
+
+### Resultado da impressão
+
+```bash
+curl http://localhost:3000/v1/station/journeys/<id>/print-status \
+  -H "x-station-id: …" -H "x-station-secret: …" -H "content-type: application/json" \
+  -d '{ "status": "submitted" }'
+```
+
+`submitted` (aceito pelo spooler), `failed` ou `unknown`. Depois de `submitted` o status
+não volta atrás. Aceito pelo spooler não garante papel impresso: em caso de dúvida, não
+reimprima automaticamente.

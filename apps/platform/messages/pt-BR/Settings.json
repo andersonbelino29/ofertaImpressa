@@ -1,0 +1,214 @@
+{
+	"Settings": {
+		"header": {
+			"eyebrow": "PREFERÊNCIAS DA OPERAÇÃO",
+			"title": "Configurações",
+			"description": "Organize sua empresa e personalize cada ponto de contato.",
+			"referenceStore": "Loja de referência"
+		},
+		"tabs": {
+			"general": "Geral",
+			"kiosks": "Totens",
+			"marketing": "Marketing",
+			"users": "Usuários",
+			"integrations": "Integrações",
+			"security": "Segurança",
+			"plans": "Planos"
+		},
+		"company": {
+			"title": "Dados da empresa",
+			"description": "Informações cadastrais da sua operação.",
+			"fields": {
+				"tradeName": "Nome da empresa",
+				"legalName": "Razão social",
+				"cnpj": "CNPJ",
+				"phone": "Telefone",
+				"whatsapp": "WhatsApp",
+				"email": "E-mail"
+			},
+			"tradeNameRequired": "Informe o nome da empresa.",
+			"legalNameRequired": "Informe a razão social.",
+			"contactRequired": "E-mail e WhatsApp são obrigatórios.",
+			"save": "Salvar alterações",
+			"saving": "Salvando…",
+			"saved": "Dados da empresa salvos.",
+			"fullData": "Endereço e dados completos",
+			"empty": "Cadastre sua empresa para completar os dados da operação.",
+			"create": "Cadastrar empresa",
+			"loadError": "Não foi possível carregar os dados da empresa.",
+			"retry": "Tentar novamente"
+		},
+		"stores": {
+			"title": "Suas lojas",
+			"description": "{count, plural, =0 {Nenhuma loja ativa.} one {# loja ativa.} other {# lojas ativas.}}",
+			"manage": "Gerenciar",
+			"noAddress": "Endereço não informado",
+			"empty": "Cadastre uma loja para começar.",
+			"create": "Cadastrar loja",
+			"more": "{count, plural, one {+ # loja} other {+ # lojas}}"
+		},
+		"hours": {
+			"title": "Horário de funcionamento",
+			"description": "Agenda de referência da loja. Não bloqueia a impressão.",
+			"weekdays": {
+				"monday": "Segunda",
+				"tuesday": "Terça",
+				"wednesday": "Quarta",
+				"thursday": "Quinta",
+				"friday": "Sexta",
+				"saturday": "Sábado",
+				"sunday": "Domingo"
+			},
+			"openOn": "{day}: aberto",
+			"fromOn": "{day}: abertura",
+			"toOn": "{day}: fechamento",
+			"invalid": "Informe abertura anterior ao fechamento para cada dia aberto.",
+			"save": "Salvar horários",
+			"saving": "Salvando…",
+			"saved": "Horários salvos para a loja selecionada.",
+			"noStore": "Cadastre uma loja para definir o horário de funcionamento.",
+			"loadError": "Não foi possível carregar os horários da loja.",
+			"retry": "Tentar novamente"
+		},
+		"shortcuts": {
+			"print": {
+				"title": "Impressão do Totem",
+				"description": "Lista completa das ofertas vigentes. O diálogo de impressão abre após a resposta do cliente.",
+				"cta": "Testar impressão"
+			},
+			"marketing": {
+				"title": "Relacionamento e marketing",
+				"description": "Mensagem de boas-vindas e criação de campanhas.",
+				"cta": "Configurar marketing"
+			},
+			"integrations": {
+				"title": "Integrações",
+				"description": "Veja a configuração da IA e os canais disponíveis.",
+				"cta": "Ver integrações"
+			}
+		},
+		"kiosks": {
+			"manage": {
+				"title": "Cadastro e ativação",
+				"description": "Cadastre Totens, gere o código de instalação e acompanhe cada equipamento da loja.",
+				"cta": "Abrir Totens"
+			},
+			"simulate": {
+				"title": "Simulação do Totem",
+				"description": "Veja a jornada do cliente com as ofertas e o layout da loja, sem equipamento.",
+				"cta": "Testar impressão"
+			}
+		},
+		"marketing": {
+			"campaigns": {
+				"title": "Campanhas e listas",
+				"description": "Crie públicos, escreva com IA e acompanhe suas campanhas no módulo Clientes.",
+				"cta": "Abrir campanhas"
+			},
+			"consent": {
+				"title": "Consentimento",
+				"description": "O cadastro no Totem pede autorização para receber ofertas. O padrão é preservado em todos os layouts."
+			}
+		},
+		"profile": {
+			"title": "Seu perfil",
+			"current": "Conta atual",
+			"description": "Acesso à empresa, às suas lojas e aos dispositivos vinculados.",
+			"fallbackName": "Administrador",
+			"name": "Nome de exibição",
+			"nameRequired": "Informe seu nome.",
+			"nameMax": "Use até 80 caracteres.",
+			"save": "Salvar perfil",
+			"saving": "Salvando…",
+			"saved": "Nome atualizado.",
+			"saveError": "Não foi possível atualizar o nome."
+		},
+		"team": {
+			"title": "Equipe",
+			"description": "Convide administradores e operadores para cuidar das lojas e dos Totens.",
+			"manage": "Gerenciar usuários",
+			"count": "{count, plural, one {# pessoa com acesso ao mercado.} other {# pessoas com acesso ao mercado.}}",
+			"invite": "Convidar usuário",
+			"loadError": "Não foi possível carregar a equipe."
+		},
+		"integrations": {
+			"ai": {
+				"title": "Inteligência artificial",
+				"pill": {
+					"configured": "Chave configurada",
+					"pending": "Configuração pendente",
+					"loading": "Consultando configuração"
+				},
+				"automatic": "Seleção automática",
+				"hint": "A chave fica no servidor, em GEMINI_API_KEY no .env da API. Reinicie o servidor após alterar. A presença da chave não comprova crédito ou acesso ao provedor.",
+				"error": "Não foi possível consultar a configuração da IA.",
+				"check": "Verificar configuração",
+				"copy": "Criar copy com IA"
+			},
+			"erp": {
+				"title": "ERP e importação",
+				"pill": "Importação de arquivos",
+				"description": "Importação de ofertas por PDF/planilha ou direto do Sysmo.",
+				"cta": "Importar promoções"
+			},
+			"messaging": {
+				"title": "Canais de mensagens",
+				"pill": "Envio externo não conectado",
+				"description": "As campanhas e mensagens de boas-vindas ficam no sistema. WhatsApp/Meta e e-mail precisam de uma integração de envio antes de comprovar entrega.",
+				"cta": "Gerenciar mensagens"
+			},
+			"sysmo": {
+				"title": "Sysmo (HubIntegrações)",
+				"pill": {
+					"connected": "Ativa",
+					"disabled": "Desativada",
+					"pending": "Não configurada",
+					"loading": "Consultando"
+				},
+				"description": "Busca as promoções e os produtos direto da API do Sysmo.",
+				"baseUrl": "URL da API",
+				"baseUrlHint": "Ex.: https://servidor:8443/sysmo-integrador-api/api/integradorService",
+				"username": "Usuário",
+				"password": "Senha",
+				"passwordSaved": "Senha salva. Deixe em branco para manter.",
+				"partnerKey": "Partner key",
+				"partnerKeyHint": "Enviada como partner_key em todas as chamadas (padrão: sysmo).",
+				"enabled": "Integração ativa",
+				"storesTitle": "Lojas × empresas do Sysmo",
+				"storesHint": "Informe o código da empresa do Sysmo de cada loja. Lojas sem código não recebem promoções.",
+				"storeCode": "Código da empresa — {name}",
+				"noStores": "Cadastre uma loja para vincular.",
+				"test": "Testar conexão",
+				"testing": "Testando...",
+				"save": "Salvar integração",
+				"saving": "Salvando...",
+				"saved": "Integração com o Sysmo salva.",
+				"loadError": "Não foi possível carregar a integração com o Sysmo.",
+				"forbidden": "Somente proprietários e administradores configuram a integração.",
+				"import": "Buscar promoções"
+			}
+		},
+		"password": {
+			"title": "Alterar senha",
+			"account": "Conta: {email}",
+			"current": "Senha atual",
+			"new": "Nova senha",
+			"confirm": "Confirmar senha",
+			"revokeOthers": "Encerrar as outras sessões ao salvar",
+			"save": "Salvar nova senha",
+			"saving": "Salvando…",
+			"saved": "Senha alterada."
+		},
+		"sessions": {
+			"title": "Sessões",
+			"description": "Dispositivos com acesso à sua conta agora.",
+			"current": "Esta sessão",
+			"unknownDevice": "Dispositivo desconhecido",
+			"since": "desde {date}",
+			"revokeOthers": "Encerrar outras sessões",
+			"revoked": "As outras sessões foram encerradas.",
+			"error": "Não foi possível concluir.",
+			"loadError": "Não foi possível carregar as sessões."
+		}
+	}
+}

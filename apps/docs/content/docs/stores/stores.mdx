@@ -1,0 +1,69 @@
+---
+title: Lojas
+description: Unidades do mercado — endereço, identidade visual do Totem, logo e horário de funcionamento.
+---
+
+A **loja** é onde ficam os Totens e onde as promoções são publicadas. A cor principal,
+a cor de apoio e o logo aparecem na tela do Totem (quando o Totem não tem
+[layout](/docs/kiosks/layouts) próprio).
+
+Permissões: `store:read`, `store:create`, `store:update`, `store:delete`.
+
+## Cadastrar
+
+```bash
+curl http://localhost:3000/v1/stores \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -d '{
+    "companyId": "<empresa ativa>",
+    "name": "Mercado Central Centro",
+    "legalName": "Mercado Central Comércio de Alimentos Ltda",
+    "cnpj": "45.997.418/0001-53",
+    "whatsapp": "(48) 98888-7777",
+    "zipCode": "88010-001",
+    "street": "Rua Trajano",
+    "number": "50",
+    "neighborhood": "Centro",
+    "city": "Florianópolis",
+    "state": "SC",
+    "primaryColor": "#078738",
+    "secondaryColor": "#0bb34b",
+    "logoUrl": "http://localhost:3000/v1/files/logos/<org>/<id>.png"
+  }'
+```
+
+| Campo | Regra |
+| --- | --- |
+| `companyId` | empresa **ativa** do mercado ("Empresa não encontrada ou inativa.") |
+| `name` (nome fantasia), `legalName` | obrigatórios |
+| `slug` | gerado do nome, único no mercado (`loja`, `loja-2`…) |
+| `cnpj` | opcional; quando enviado, único no mercado |
+| `primaryColor`, `secondaryColor` | `#RRGGBB`; padrão `#078738` e `#0bb34b` |
+| `logoUrl` | URL devolvida pelo [upload de logo](/docs/stores/files) |
+| `openingHours` | 7 dias; padrão aberto 08:00–20:00 |
+
+## Horário de funcionamento
+
+```bash
+curl -X PUT http://localhost:3000/v1/stores/<id>/opening-hours \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -d '{ "openingHours": [
+    { "weekday": 0, "open": true,  "from": "08:00", "to": "20:00" },
+    { "weekday": 6, "open": false, "from": "08:00", "to": "12:00" }
+  ] }'
+```
+
+`weekday` vai de **0 (segunda) a 6 (domingo)**; dias não enviados ficam fechados. Cada
+dia aberto precisa de abertura antes do fechamento ("Informe abertura anterior ao
+fechamento para cada dia aberto."). É agenda de referência: **não bloqueia** o Totem.
+
+## Listar, consultar e alterar
+
+| Rota | O que faz |
+| --- | --- |
+| `GET /v1/stores?search=&status=active&companyId=&sort=name:asc` | lista com `companyName`. Ordenação: `name`, `status`, `createdAt`. É a rota dos seletores "Todas as lojas" |
+| `GET /v1/stores/summary` | `{ active, inactive, total }` |
+| `GET /v1/stores/export.csv` | os mesmos filtros, todas as páginas (UTF-8 com BOM, `;`) |
+| `GET /v1/stores/:id` · `PATCH /v1/stores/:id` | consultar · alterar só o que foi enviado |
+| `POST /v1/stores/:id/status` | `{ "status": "active" \| "inactive" }`; reativar exige empresa ativa |
+| `DELETE /v1/stores/:id` | só se nada aponta para a loja (Totens, promoções, contatos); senão `409` com o `fix` "Inative a loja: ela mantém o histórico." |

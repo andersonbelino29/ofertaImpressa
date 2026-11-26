@@ -1,0 +1,52 @@
+---
+title: Visão geral
+description: O que é o OfertaHub, as duas APIs e como começar a integrar.
+---
+
+O OfertaHub ajuda o supermercado a **publicar as ofertas do dia** em cada loja e a
+**imprimi-las no Totem**: o cliente toca na tela, responde se quer receber ofertas
+pelo WhatsApp e leva a lista impressa. Cada impressão vira indicador; cada cadastro
+vira um contato para as campanhas.
+
+São duas APIs HTTP + JSON. Todas as chamadas de negócio acontecem **dentro do mercado
+ativo** de quem chama (a organização, no Better Auth).
+
+| API | Endereço local | O que tem | Referência interativa |
+| --- | --- | --- | --- |
+| **Auth API** | `http://localhost:3002` | cadastro, login, sessões, mercados (organizações), convites, `/v1/me`, membros e API keys | `http://localhost:3002/docs` |
+| **Platform API** | `http://localhost:3000` | lojas, Totens, promoções, contatos, campanhas, indicadores e a API do equipamento do Totem | `http://localhost:3000/docs` |
+
+As referências em `/docs` (Scalar) são geradas do código: todo endpoint, schema e
+erro possível está lá. Estas páginas explicam **como usar**.
+
+## O fluxo do produto
+
+```
+Empresa → Loja → Promoção (ofertas com vigência)
+              ↘ Totem → equipamento ativado → cliente toca → SIM / NÃO / JÁ SOU CADASTRADO
+                                                          ↘ impressão (jornada) → Dashboard
+                                                          ↘ contato (CRM) → boas-vindas e campanhas
+```
+
+## Em cinco passos
+
+1. [Autentique-se](/docs/getting-started/authentication): crie a conta, o mercado e torne-o ativo.
+2. Cadastre a [empresa e as lojas](/docs/stores/companies).
+3. Publique uma [promoção](/docs/promotions/promotions) vigente hoje.
+4. Cadastre e habilite um [Totem](/docs/kiosks/kiosks) e [ative o equipamento](/docs/kiosks/station).
+5. Acompanhe os [indicadores](/docs/analytics/dashboard) e os [contatos](/docs/customers/contacts).
+
+Para integrações sem usuário (ERP, BI, scripts), use uma [API key](/docs/getting-started/api-keys).
+As [convenções](/docs/getting-started/conventions) valem para todas as rotas.
+
+<Cards>
+  <Card title="Autenticação" href="/docs/getting-started/authentication" />
+  <Card title="API keys" href="/docs/getting-started/api-keys" />
+  <Card title="Convenções" href="/docs/getting-started/conventions" />
+  <Card title="Empresas e lojas" href="/docs/stores/companies" />
+  <Card title="Totens" href="/docs/kiosks/kiosks" />
+  <Card title="Estação do Totem" href="/docs/kiosks/station" />
+  <Card title="Promoções" href="/docs/promotions/promotions" />
+  <Card title="Contatos" href="/docs/customers/contacts" />
+  <Card title="Dashboard" href="/docs/analytics/dashboard" />
+</Cards>

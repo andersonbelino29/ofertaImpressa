@@ -1,0 +1,117 @@
+{
+	"Companies": {
+		"meta": {
+			"title": "Companies",
+			"newTitle": "New company",
+			"detailTitle": "Company",
+			"editTitle": "Edit company",
+			"description": "Companies (legal entities) that run the network's stores."
+		},
+		"status": {
+			"active": "Active",
+			"inactive": "Inactive"
+		},
+		"list": {
+			"title": "Companies",
+			"description": "Legal names, CNPJ and contacts of your network's companies.",
+			"new": "Add company",
+			"search": "Search by name, legal name or CNPJ",
+			"columns": {
+				"tradeName": "Trade name",
+				"legalName": "Legal name",
+				"cnpj": "CNPJ",
+				"email": "E-mail",
+				"whatsapp": "WhatsApp",
+				"stores": "Stores",
+				"status": "Status",
+				"actions": "Actions"
+			},
+			"storeCount": "{count, plural, =0 {None} one {# store} other {# stores}}",
+			"filters": {
+				"status": "Status",
+				"allStatuses": "All statuses"
+			},
+			"empty": {
+				"title": "No companies yet",
+				"description": "Register the company before registering a store.",
+				"filtered": "No companies match these filters.",
+				"clear": "Clear filters"
+			},
+			"metrics": {
+				"total": "Companies",
+				"totalMeta": "registered",
+				"share": "{share}% of total",
+				"active": "Active",
+				"activeMeta": "can receive stores",
+				"inactive": "Inactive",
+				"inactiveMeta": "keep their history",
+				"stores": "Stores",
+				"storesMeta": "{active} active",
+				"storesHint": "network units"
+			}
+		},
+		"actions": {
+			"more": "More actions for {name}",
+			"view": "View",
+			"edit": "Edit",
+			"activate": "Activate",
+			"inactivate": "Deactivate",
+			"delete": "Delete",
+			"statusChanged": "{name} is now {status}.",
+			"deleted": "{name} deleted.",
+			"deleteBlocked": "Could not delete {name}.",
+			"deleteBlockedFix": "Deactivate the company or remove its stores before deleting.",
+			"deleteTitle": "Confirm deletion",
+			"deleteDescription": "Delete {name}? This cannot be undone.",
+			"deleteConfirm": "Yes, delete",
+			"deleteCancel": "No"
+		},
+		"form": {
+			"newTitle": "Add company",
+			"editTitle": "Edit company",
+			"newDescription": "Look up the CNPJ to fill the data. E-mail and WhatsApp are required.",
+			"editDescription": "Update the company's registration data.",
+			"validation": {
+				"cnpj": "Invalid CNPJ. Check the 14 characters.",
+				"legalName": "Enter the legal name.",
+				"tradeName": "Enter the trade name.",
+				"email": "Enter the e-mail.",
+				"emailInvalid": "Invalid e-mail.",
+				"whatsapp": "Enter the WhatsApp.",
+				"whatsappInvalid": "Invalid WhatsApp. Use area code + number.",
+				"phone": "Invalid phone. Use area code + number.",
+				"zipCode": "Invalid CEP.",
+				"state": "State with 2 letters."
+			},
+			"saved": "Company saved.",
+			"created": "Company created.",
+			"sections": {
+				"identification": "Identification",
+				"contacts": "Contacts",
+				"address": "Address"
+			},
+			"cnpj": "CNPJ",
+			"cnpjFound": "CNPJ found. E-mail and WhatsApp are required.",
+			"tradeName": "Trade name",
+			"legalName": "Legal name",
+			"email": "E-mail",
+			"whatsapp": "WhatsApp",
+			"phone": "Phone",
+			"shortcut": "Save with",
+			"cancel": "Cancel",
+			"saving": "Saving…",
+			"save": "Save changes",
+			"create": "Save company"
+		},
+		"detail": {
+			"createdAt": "Created on",
+			"updatedAt": "Updated on",
+			"zipCode": "CEP",
+			"address": "Address",
+			"cityState": "City/State",
+			"stores": "{count, plural, =0 {Stores} one {# store} other {# stores}}",
+			"newStore": "New store",
+			"noStores": "No stores linked to this company."
+		}
+	}
+}

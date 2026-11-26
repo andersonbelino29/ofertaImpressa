@@ -1,0 +1,36 @@
+---
+title: Conta e integrações
+description: Teste grátis, situação da conta e o estado das integrações (IA, ERP, mensagens).
+---
+
+## Situação da conta
+
+`GET /v1/account` (qualquer membro autenticado):
+
+```json
+{ "data": { "status": "trialing", "plan": "trial", "trialEndsAt": "2026-11-13T12:00:00.000Z", "daysLeft": 3, "trialDays": 3, "hasAccess": true } }
+```
+
+- O teste grátis começa no **primeiro acesso** e dura `TRIAL_DAYS` dias (padrão 3).
+- `status`: `trialing`, `active`, `trial_expired`, `suspended` ou `canceled`.
+- Sem acesso (`hasAccess: false`), o painel mostra a conta bloqueada e os **Totens param
+  de operar** (a estação recebe `401`).
+
+| Situação | Mensagem no painel |
+| --- | --- |
+| `trial_expired` | "Seu período gratuito de 3 dias terminou. Em breve você poderá ativar seu plano por esta tela." |
+| `suspended` | "Esta conta está suspensa. Entre em contato com a equipe OfertaHub." |
+
+## Integrações
+
+`GET /v1/integrations/status`:
+
+```json
+{ "data": { "ai": { "configured": true, "provider": "gemini", "model": "gemini-2.5-flash" }, "erpImport": "files", "messaging": "simulated" } }
+```
+
+- **IA**: configurada pela variável `GEMINI_API_KEY` da Platform API (`GEMINI_MODEL`
+  opcional; sem ele, o modelo flash mais novo é escolhido). Ter a chave não comprova
+  crédito no provedor.
+- **ERP**: importação por arquivo (planilha e PDF); sem sincronização automática.
+- **Mensagens**: canal simulado; WhatsApp e e-mail ainda não conectados.

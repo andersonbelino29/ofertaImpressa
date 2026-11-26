@@ -1,0 +1,29 @@
+---
+title: Boas-vindas e conversa
+description: A mensagem de boas-vindas de cada loja e o histórico de mensagens de um contato.
+---
+
+## Mensagem de boas-vindas
+
+Cada loja tem um texto com os marcadores `[NOME]` e `[LOJA]`. Sem texto salvo, vale o
+padrão: "Olá [NOME], agradecemos pela visita no [LOJA] e ficamos felizes que você
+queira receber nossas ofertas em primeira mão. Em breve você receberá as ofertas."
+
+| Rota | O que faz |
+| --- | --- |
+| `GET /v1/welcome-messages/:storeId` | `{ storeId, body, isDefault, updatedAt }` |
+| `PUT /v1/welcome-messages/:storeId` | `{ "body": "…" }` (até 1000 caracteres), permissão `messaging:manage` |
+| `POST /v1/welcome-messages/improve` | `{ "body": "…" }` → `{ body }` melhorado pela IA |
+
+A IA preserva `[NOME]` e `[LOJA]`; se ela mexer neles, a resposta é recusada
+("A IA alterou os campos [NOME]/[LOJA]. Tente novamente."). Enquanto não houver um canal
+de envio conectado, a boas-vindas não é enviada automaticamente.
+
+## Conversa de um contato
+
+| Rota | O que faz |
+| --- | --- |
+| `GET /v1/conversations/:contactId/messages` | mensagens do contato: `direction` (`outbound`/`inbound`), `kind` (`manual`, `welcome`, `campaign`), `body`, `status`, `aiGenerated`, `createdAt` |
+| `POST /v1/conversations/:contactId/messages` | `{ "body": "…" }` (até 4096) — mensagem manual, entra como `queued` |
+
+Status possíveis: `queued`, `sent`, `delivered`, `read`, `failed`, `received`.

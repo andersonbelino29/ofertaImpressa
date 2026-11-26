@@ -1,0 +1,303 @@
+{
+	"Auth": {
+		"signIn": {
+			"documentTitle": "Entrar",
+			"title": "Accede a tu cuenta",
+			"description": "Entra para gestionar promociones, clientes, tiendas y tus Tótems.",
+			"forgotPassword": "Olvidé mi contraseña",
+			"submit": "ENTRAR",
+			"submitting": "ENTRANDO...",
+			"noAccount": "¿Aún no conoces OfertaHub?",
+			"trial": "Prueba gratis por 3 días"
+		},
+		"signUp": {
+			"documentTitle": "Prueba gratis",
+			"badge": "PRUEBA GRATIS POR 3 DÍAS",
+			"title": "Conoce OfertaHub",
+			"description": "Crea tu cuenta en pocos segundos. Sin tarjeta y sin compromiso.",
+			"consent": "Acepto el uso de mis datos para la creación de la cuenta, el contacto comercial y el funcionamiento del período de prueba.",
+			"submit": "EMPEZAR MI PRUEBA GRATIS",
+			"submitting": "CREANDO TU CUENTA...",
+			"hasAccount": "¿Ya tienes una cuenta?",
+			"signIn": "Entrar",
+			"toastSuccess": "¡Cuenta creada! Tu prueba gratis de 3 días comenzó."
+		},
+		"forgot": {
+			"documentTitle": "Recuperar contraseña",
+			"title": "Recuperar contraseña",
+			"description": "Informa el e-mail registrado en OfertaHub para recibir las instrucciones de recuperación.",
+			"submit": "ENVIAR ENLACE DE RECUPERACIÓN",
+			"submitting": "ENVIANDO...",
+			"sentTitle": "Revisa tu e-mail",
+			"sentDescription": "Enviamos las instrucciones para restablecer tu contraseña a:",
+			"backToLogin": "Volver al inicio de sesión"
+		},
+		"reset": {
+			"documentTitle": "Nueva contraseña",
+			"badge": "RECUPERACIÓN DE ACCESO",
+			"title": "Crea una nueva contraseña",
+			"description": "Escribe tu nueva contraseña para volver a acceder a OfertaHub.",
+			"submit": "GUARDAR NUEVA CONTRASEÑA",
+			"submitting": "GUARDANDO...",
+			"backToLogin": "Volver al inicio de sesión",
+			"failed": "No fue posible restablecer tu contraseña. Solicita un nuevo enlace de recuperación.",
+			"invalidTitle": "Enlace de recuperación inválido",
+			"requestNew": "SOLICITAR NUEVO ENLACE",
+			"doneTitle": "¡Contraseña cambiada!",
+			"doneDescription": "Tu nueva contraseña se guardó con éxito.",
+			"doneRedirect": "Serás dirigido al inicio de sesión.",
+			"goToLogin": "IR AL INICIO DE SESIÓN"
+		},
+		"fields": {
+			"email": "E-mail",
+			"emailPlaceholder": "tu@mercado.com",
+			"signUpEmailPlaceholder": "tu@mercado.com",
+			"password": "Contraseña",
+			"confirmPassword": "Confirmar contraseña",
+			"newPassword": "Nueva contraseña",
+			"repeatPassword": "Repite la nueva contraseña",
+			"fullName": "Nombre completo",
+			"fullNamePlaceholder": "Ej.: Juan Pérez",
+			"marketName": "Nombre del mercado",
+			"marketNamePlaceholder": "Ej.: Mercado Central",
+			"whatsapp": "WhatsApp",
+			"whatsappPlaceholder": "(48) 99999-9999",
+			"showPassword": "Mostrar contraseña",
+			"hidePassword": "Ocultar contraseña"
+		},
+		"validation": {
+			"fullNameMin": "Informa tu nombre completo.",
+			"marketNameMin": "Informa el nombre del mercado.",
+			"emailInvalid": "Informa un e-mail válido.",
+			"whatsappInvalid": "Informa un WhatsApp válido.",
+			"passwordRequired": "Informa tu contraseña.",
+			"passwordMin": "La contraseña necesita al menos {min} caracteres.",
+			"passwordRules": "Usa mayúscula, minúscula, número y carácter especial.",
+			"confirmRequired": "Repite la contraseña.",
+			"confirmMismatch": "Las dos contraseñas no coinciden.",
+			"consentRequired": "Acepta el uso de los datos para empezar la prueba."
+		},
+		"errors": {
+			"invalidCredentials": "E-mail o contraseña inválidos.",
+			"emailTaken": "Este e-mail ya está registrado en OfertaHub.",
+			"passwordTooShort": "La contraseña es demasiado corta. Usa al menos 10 caracteres.",
+			"passwordTooLong": "La contraseña es demasiado larga.",
+			"invalidPassword": "La contraseña actual es incorrecta.",
+			"invalidToken": "Enlace de recuperación inválido o vencido. Solicita uno nuevo.",
+			"rateLimited": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+			"resetDisabled": "La recuperación de contraseña aún no está disponible. Habla con el equipo OfertaHub.",
+			"generic": "No fue posible concluir. Inténtalo de nuevo.",
+			"signUpFailed": "No fue posible crear tu cuenta.",
+			"organizationFailed": "Tu cuenta fue creada, pero no pudimos iniciar tu acceso automáticamente."
+		},
+		"passwordRules": {
+			"title": "Requisitos de la contraseña",
+			"pending": "Pendiente",
+			"strengthVeryWeak": "Muy débil",
+			"strengthWeak": "Débil",
+			"strengthGood": "Buena",
+			"strengthStrong": "Fuerte",
+			"length": "Al menos {min} caracteres",
+			"lower": "1 letra minúscula",
+			"upper": "1 letra mayúscula",
+			"number": "1 número",
+			"special": "1 carácter especial"
+		},
+		"chrome": {
+			"loading": "Cargando..."
+		},
+		"theme": {
+			"toLight": "Activar tema claro",
+			"toDark": "Activar tema oscuro"
+		},
+		"language": {
+			"label": "Idioma",
+			"pt-BR": "Português",
+			"en": "English",
+			"es": "Español"
+		},
+		"invitation": {
+			"documentTitle": "Aceptar invitación",
+			"badge": "INVITACIÓN",
+			"title": "Te invitaron a OfertaHub",
+			"description": "Acepta la invitación para unirte al equipo del mercado y acceder a promociones, Tótems y contactos.",
+			"signedOut": "Inicia sesión o crea tu cuenta con el correo que recibió la invitación para continuar.",
+			"login": "Iniciar sesión",
+			"register": "Crear cuenta",
+			"accept": "ACEPTAR INVITACIÓN",
+			"accepting": "ACEPTANDO...",
+			"reject": "Rechazar",
+			"error": "No fue posible aceptar la invitación. Puede haber vencido o enviado a otro correo.",
+			"rejected": "Invitación rechazada.",
+			"acceptedTitle": "¡Invitación aceptada!",
+			"acceptedText": "Ya formas parte del equipo.",
+			"goToPanel": "IR AL PANEL"
+		}
+	},
+	"AuthShell": {
+		"tagline": "Comunicación comercial para supermercados.",
+		"copyright": "© 2026 OfertaHub",
+		"showcase": {
+			"eyebrow": "Ofertas del día en el Tótem",
+			"title": "Tus ofertas del día, impresas en la mano del cliente.",
+			"description": "Publica las promociones una vez: el Tótem imprime la lista en la tienda e invita al cliente a recibir novedades por WhatsApp.",
+			"kioskTitle": "OFERTAS DEL DÍA",
+			"kioskMessage": "Mira las ofertas que preparamos para ti.",
+			"kioskButton": "IMPRIMIR OFERTAS",
+			"receiptLabel": "Lista de ofertas impresa por el Tótem",
+			"receiptTitle": "MERCADO CENTRAL",
+			"receiptDate": "Ofertas válidas hoy",
+			"receiptFooter": "Regístrate y recibe ofertas por WhatsApp",
+			"receipt": {
+				"item1": {
+					"name": "PICAÑA BOVINA KG",
+					"price": "R$ 79,90"
+				},
+				"item2": {
+					"name": "CERVEZA LONG NECK 330ML",
+					"price": "R$ 5,99"
+				},
+				"item3": {
+					"name": "BANANA KG",
+					"price": "R$ 4,49"
+				},
+				"item4": {
+					"name": "ARROZ PARBOLIZADO 1KG",
+					"price": "R$ 2,99"
+				},
+				"item5": {
+					"name": "PAN FRANCÉS KG",
+					"price": "R$ 12,99"
+				}
+			},
+			"benefits": {
+				"print": "Lista impresa en segundos",
+				"consent": "Registro con consentimiento",
+				"results": "Resultados por tienda y por Tótem"
+			}
+		}
+	},
+	"Organization": {
+		"create": {
+			"documentTitle": "Tu mercado",
+			"badge": "CASI LISTO",
+			"title": "Registra tu mercado",
+			"description": "Informa el nombre del mercado para crear tu cuenta en OfertaHub. Tus tiendas y Tótems quedan dentro de ella.",
+			"nameLabel": "Nombre del mercado",
+			"namePlaceholder": "Ej.: Mercado Central",
+			"submit": "CREAR MI CUENTA",
+			"submitting": "CREANDO...",
+			"toastSuccess": "Mercado registrado.",
+			"toastError": "No fue posible registrar el mercado.",
+			"nameMin": "Informa el nombre del mercado.",
+			"loading": "Cargando...",
+			"checkError": "No fue posible verificar tu cuenta.",
+			"retry": "Intentar de nuevo"
+		},
+		"switcher": {
+			"label": "Mercado",
+			"list": "Tus mercados",
+			"open": "Cambiar de mercado",
+			"create": "Nuevo mercado",
+			"empty": "Sin mercado",
+			"switchError": "No fue posible cambiar de mercado."
+		}
+	},
+	"Status": {
+		"home": "Ir al inicio",
+		"retry": "Intentar de nuevo",
+		"403": {
+			"title": "Sin permiso",
+			"description": "No tienes acceso a esta página."
+		},
+		"404": {
+			"title": "Página no encontrada",
+			"description": "Esta dirección no existe o fue movida."
+		},
+		"500": {
+			"title": "Algo salió mal",
+			"description": "No fue posible cargar esta página. Inténtalo de nuevo en un momento."
+		}
+	},
+	"ApiErrors": {
+		"supportCode": "Código de soporte: {code}",
+		"copy": "Copiar código",
+		"codes": {
+			"unauthenticated": "Tu sesión expiró. Inicia sesión de nuevo.",
+			"forbidden": "No tienes permiso para esta acción.",
+			"not_found": "Registro no encontrado.",
+			"conflict": "No se pudo guardar: conflicto con otro registro.",
+			"invalid_transition": "Este cambio de estado no está permitido.",
+			"invalid_input": "Revisa los campos marcados.",
+			"rate_limited": "Demasiadas solicitudes. Inténtalo en unos instantes.",
+			"internal": "Error inesperado del servidor.",
+			"network_error": "Sin conexión con el servidor."
+		}
+	},
+	"Common": {
+		"searchOptions": "Buscar...",
+		"emptyOptions": "Sin resultados",
+		"all": "Todos",
+		"allFeminine": "Todas",
+		"grid": {
+			"columns": "Columnas",
+			"rowsPerPage": "Filas por página",
+			"of": "de",
+			"previousPage": "Página anterior",
+			"nextPage": "Página siguiente",
+			"page": "Página {page}"
+		},
+		"fieldErrors": {
+			"taken": "Ya está en uso por otro registro.",
+			"invalid": "Valor inválido.",
+			"inactive": "Está inactiva.",
+			"not_found": "No encontrado.",
+			"not_member": "No es miembro de la organización."
+		},
+		"discard": {
+			"title": "¿Descartar cambios?",
+			"description": "Los cambios no guardados se perderán.",
+			"confirm": "Descartar",
+			"cancel": "Seguir editando"
+		},
+		"forbidden": {
+			"title": "Sin permiso",
+			"description": "No tienes acceso a esta pantalla. Pide acceso a un administrador de la organización."
+		},
+		"loadError": {
+			"title": "No se pudo cargar",
+			"description": "Inténtalo de nuevo en unos instantes.",
+			"retry": "Intentar de nuevo"
+		},
+		"regions": {
+			"national": "Nacional",
+			"north": "Norte",
+			"northeast": "Nordeste",
+			"midwest": "Centro-Oeste",
+			"southeast": "Sudeste",
+			"south": "Sur"
+		},
+		"period": "Período",
+		"quarter": "{quarter}º trim. {year}",
+		"shell": {
+			"toggleMenu": "Abrir o cerrar el menú",
+			"account": {
+				"open": "Abrir menú de la cuenta",
+				"profile": "Mi perfil",
+				"security": "Seguridad de la cuenta",
+				"settings": "Configuración",
+				"signOut": "Cerrar sesión"
+			},
+			"search": {
+				"open": "Buscar pantallas y acciones",
+				"placeholder": "Buscar…",
+				"title": "Buscar",
+				"description": "Ve a una pantalla o empieza una acción.",
+				"input": "Ir a una pantalla o acción...",
+				"empty": "Ningún resultado.",
+				"goTo": "Ir a",
+				"actions": "Acciones"
+			}
+		}
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"name": "@offer-hub/http",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./schemas": "./src/schemas/index.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit",
+		"test": "bun test --timeout 30000 && bun ../../tooling/coverage-gate.ts --min 90"
+	},
+	"dependencies": {
+		"@offer-hub/kernel": "workspace:*",
+		"@offer-hub/telemetry": "workspace:*",
+		"@elysiajs/cors": "^1.4.2",
+		"elysia": "^1.4.30",
+		"evlog": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@offer-hub/config": "workspace:*",
+		"@types/bun": "catalog:",
+		"typescript": "catalog:"
+	}
+}

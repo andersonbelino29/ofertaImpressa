@@ -1,0 +1,226 @@
+{
+	"Dashboard": {
+		"title": "Panel ejecutivo",
+		"description": "Sigue el desempeño, la participación y la conversión de tus tótems.",
+		"toolbar": {
+			"period": "Período",
+			"store": "Tienda",
+			"origin": "Origen de las impresiones",
+			"from": "Desde",
+			"to": "Hasta",
+			"maxDays": "Máximo de 366 días",
+			"invalidRange": "Selecciona un intervalo válido de hasta 366 días.",
+			"refresh": "Actualizar",
+			"export": "Exportar",
+			"exportError": "No fue posible exportar los indicadores.",
+			"alerts": "Ver avisos operativos",
+			"alertsTitle": "Avisos operativos",
+			"alertsBody": "{stores} tiendas sin ofertas vigentes · {kiosks} tótems inactivos.",
+			"alertsLink": "Ver acciones recomendadas →"
+		},
+		"status": {
+			"loading": "Actualizando indicadores…",
+			"updated": "Actualizado a las {time} · actualización cada 30s",
+			"offline": "Esperando conexión",
+			"range": "{from} a {to} · Brasilia"
+		},
+		"loadError": {
+			"title": "Los indicadores no se actualizaron.",
+			"fallback": "Error al cargar los indicadores.",
+			"retry": "Intentar de nuevo"
+		},
+		"loading": "Cargando el desempeño de tus tiendas…",
+		"flow": {
+			"eyebrow": "Flujo de la tienda · hoy",
+			"unit": "cupones fiscales",
+			"allStores": "Todas las tiendas",
+			"note": "Último valor informado por tienda/fecha. Guardar de nuevo reemplaza el anterior.",
+			"insert": "Informar flujo de la tienda"
+		},
+		"flowDialog": {
+			"title": "Informar flujo de la tienda",
+			"description": "Informa el número de cupones fiscales emitidos por la tienda en el día. Es la base para calcular la conversión del flujo en impresiones.",
+			"store": "Tienda",
+			"storePlaceholder": "Selecciona una tienda",
+			"day": "Fecha",
+			"coupons": "Cantidad de clientes / cupones fiscales",
+			"placeholder": "Ej.: 1420",
+			"loadingValue": "Consultando…",
+			"existing": "Ya existe un valor para esta tienda y fecha. Guardar reemplazará el valor anterior, sin sumar.",
+			"hint": "Cada cupón fiscal representa un paso por la caja; no identifica clientes únicos.",
+			"afterSave": " Después de guardar, el panel mostrará esta tienda y fecha.",
+			"loadError": "No fue posible consultar el flujo existente.",
+			"saveError": "No fue posible guardar el flujo.",
+			"saved": "Flujo de la tienda guardado.",
+			"cancel": "Cancelar",
+			"save": "Guardar flujo",
+			"saving": "Guardando…"
+		},
+		"kpi": {
+			"vsPrevious": "vs. período anterior",
+			"ofFlow": "del flujo de la tienda",
+			"ofImpressions": "de las impresiones",
+			"flowIncomplete": "Informa el flujo de todas las tiendas/días seleccionados",
+			"flowZero": "Flujo informado como cero",
+			"open": "Abrir",
+			"impressions": {
+				"title": "Impresiones del tótem",
+				"tooltip": "Impresiones ÷ cupones fiscales de las mismas tiendas y fechas. La tasa no está disponible si el flujo está incompleto o en cero. No confirma la salida física del papel."
+			},
+			"newContacts": {
+				"title": "Nuevos registros",
+				"tooltip": "Nuevos registros ÷ impresiones del tótem. Los contactos repetidos no son nuevos registros."
+			},
+			"declined": {
+				"title": "Impresiones sin registro",
+				"tooltip": "Impresiones con respuesta NO ÷ total de impresiones. No incluye la opción YA ESTOY REGISTRADO ni jornadas antiguas sin respuesta."
+			},
+			"registered": {
+				"title": "Impresiones de ya registrados",
+				"tooltip": "Impresiones de quien eligió YA ESTOY REGISTRADO ÷ total de impresiones del tótem."
+			},
+			"activeOffers": {
+				"title": "Ofertas activas",
+				"note": "{items, plural, one {# ítem vigente hoy} other {# ítems vigentes hoy}}",
+				"tooltip": "Promociones activas hoy en las tiendas seleccionadas, independientemente del período histórico."
+			},
+			"stores": {
+				"title": "Tiendas monitoreadas",
+				"note": "Tiendas activas en la selección",
+				"tooltip": "Tiendas registradas y activas en la configuración."
+			},
+			"kiosks": {
+				"title": "Tótems activos",
+				"note": "Habilitados / registrados",
+				"tooltip": "Habilitación administrativa. No indica conexión en tiempo real. Las simulaciones no son dispositivos físicos."
+			},
+			"base": {
+				"title": "Contactos captados",
+				"tooltip": "Base CRM no eliminada de las tiendas seleccionadas, acumulada hasta el último día del período; incluye otros orígenes del CRM."
+			}
+		},
+		"evolution": {
+			"title": "Evolución de impresiones y registros",
+			"details": "Ver detalles →",
+			"impressions": "Impresiones",
+			"newContacts": "Nuevos registros",
+			"empty": "Sin movimiento en el período"
+		},
+		"funnel": {
+			"title": "Embudo de conversión del tótem",
+			"impressions": "Impresiones",
+			"answered": "Respondieron",
+			"accepted": "Aceptaron registro",
+			"newContacts": "Nuevos contactos",
+			"footnote": "{count} respuestas “Ya estoy registrado”. Los registros históricos pueden no tener vínculo individual con la impresión."
+		},
+		"ranking": {
+			"title": "Desempeño por tienda",
+			"seeAll": "Ver todas →",
+			"filter": "Filtrar {name}",
+			"emptyTitle": "Tu red empieza aquí",
+			"emptyText": "Registra una tienda para seguir los resultados.",
+			"emptyAction": "Empezar ahora →"
+		},
+		"behavior": {
+			"title": "Comportamiento de los clientes",
+			"info": "Distribución de las respuestas que preceden la impresión. Las jornadas sin respuesta aparecen por separado.",
+			"answers": "respuestas",
+			"accepted": "Aceptaron registro",
+			"registered": "Ya registrados",
+			"declined": "No quisieron registrarse",
+			"unanswered": "Sin respuesta"
+		},
+		"insights": {
+			"title": "Principales insights y acciones recomendadas",
+			"emptyTitle": "Listo para generar resultados",
+			"emptyText": "Publica ofertas y prueba una impresión en la Simulación del tótem.",
+			"emptyAction": "Empezar ahora →"
+		},
+		"hours": {
+			"title": "Interacciones por hora",
+			"info": "Solicitudes de impresión agrupadas por hora de Brasilia, incluidas las que no tuvieron respuesta de registro.",
+			"tooltip": "{hour}h · {count} impresiones",
+			"footnote": "Solicitudes de impresión · horario de Brasilia"
+		},
+		"heatmap": {
+			"title": "Participación por día y tienda",
+			"info": "Total de solicitudes por día de la semana, sumando el período seleccionado.",
+			"cell": "{store} · {weekday}: {count} impresiones",
+			"low": "Bajo",
+			"high": "Alto",
+			"empty": "Registra tus tiendas para seguir la participación."
+		},
+		"details": {
+			"title": "Resultados del período",
+			"subtitle": "{from} a {to} · {store}",
+			"day": "Día",
+			"store": "Tienda",
+			"impressions": "Impresiones",
+			"newContacts": "Nuevos registros",
+			"activeOffers": "Ofertas vigentes",
+			"byDay": "Por día",
+			"byStore": "Por tienda",
+			"export": "Exportar comparación por tienda"
+		},
+		"performance": {
+			"store": "Tienda",
+			"from": "Desde",
+			"to": "Hasta",
+			"origin": "Origen",
+			"hint": "Fechas y horarios de Brasilia",
+			"invalidRange": "Elige un intervalo válido de hasta 366 días.",
+			"loading": "Actualizando indicadores…",
+			"impressions": "Impresiones",
+			"impressionsNote": "Solicitudes en el período",
+			"newContacts": "Nuevos registros",
+			"newContactsNote": "Captados por el tótem",
+			"conversion": "Conversión",
+			"conversionNote": "Registros ÷ impresiones",
+			"evolution": "Evolución de impresiones y registros",
+			"contacts": "Registros",
+			"noRecords": "Sin registros para este filtro."
+		},
+		"storesPerformance": {
+			"stores": "Tiendas en la selección",
+			"storesNote": "Unidades activas",
+			"tableTitle": "Desempeño por tienda",
+			"units": "{count, plural, one {# unidad} other {# unidades}}",
+			"store": "Tienda",
+			"kiosks": "Tótems",
+			"actions": "Acciones",
+			"edit": "Editar →",
+			"empty": "Ninguna tienda activa. Registra tu primera unidad para seguir el desempeño.",
+			"impressionsByStore": "Impresiones por tienda",
+			"contactsByStore": "Nuevos registros por tienda",
+			"distribution": "Distribución de las impresiones",
+			"impressionsUnit": "impresiones"
+		},
+		"kiosksPerformance": {
+			"installed": "Tótems instalados",
+			"installedNote": "Dispositivos registrados",
+			"enabled": "Tótems habilitados",
+			"enabledNote": "Habilitación administrativa",
+			"myKiosks": "Mis tótems",
+			"devices": "{count, plural, one {# dispositivo} other {# dispositivos}}",
+			"autoRefresh": "Actualización automática cada 30 segundos. La habilitación y la última comunicación aparecen por separado.",
+			"active": "Habilitado",
+			"inactive": "Inactivo",
+			"pending": "Esperando habilitación",
+			"lastSeen": "Última comunicación: {value}",
+			"noRecord": "Sin registro",
+			"rowStats": "{impressions} impresiones · {contacts} nuevos registros",
+			"empty": "Ningún tótem registrado. Usa Nuevo tótem / gestionar para empezar.",
+			"impressionsByKiosk": "Impresiones por tótem",
+			"contactsByKiosk": "Nuevos contactos por tótem",
+			"unattributed": "{count} impresiones sin dispositivo identificado en el período. Las simulaciones antiguas no pueden atribuirse a un tótem con seguridad.",
+			"recent": "Actividades recientes",
+			"recentSimulation": "Impresión en la simulación",
+			"recentStation": "Solicitud de impresión",
+			"recentEmpty": "Sin actividades en el período.",
+			"attention": "Atención a la operación",
+			"inactiveCount": "{count, plural, one {# tótem inactivo.} other {# tótems inactivos.}}",
+			"attentionNote": "Sin telemetría de papel, conectividad continua ni mantenimiento. Revisa el equipo en la tienda."
+		}
+	}
+}

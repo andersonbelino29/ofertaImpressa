@@ -1,0 +1,172 @@
+{
+	"MessageCampaigns": {
+		"documentTitle": "Campanhas",
+		"title": "Campanhas",
+		"description": "Mensagens para seus contatos, com agenda e IA.",
+		"new": "Nova campanha",
+		"simulator": {
+			"title": "Envio externo não conectado",
+			"description": "Envio externo não conectado: as mensagens ficam registradas no simulador até a integração com WhatsApp."
+		},
+		"status": {
+			"draft": "Rascunho",
+			"scheduled": "Agendada",
+			"sent": "Enviada",
+			"canceled": "Cancelada"
+		},
+		"stats": {
+			"drafts": "Rascunhos",
+			"draftsMeta": "aguardando envio",
+			"scheduled": "Agendadas",
+			"scheduledMeta": "na fila do agendador",
+			"sent": "Enviadas",
+			"sentMeta": "campanhas concluídas",
+			"messages": "Mensagens enviadas",
+			"messagesMeta": "no simulador",
+			"ofTotal": "{share}% das campanhas"
+		},
+		"columns": {
+			"name": "Nome",
+			"store": "Loja",
+			"list": "Lista",
+			"status": "Status",
+			"scheduledAt": "Agendada para",
+			"sentAt": "Enviada em",
+			"recipients": "Destinatários",
+			"actions": "Ações"
+		},
+		"allStores": "Todas",
+		"allContacts": "Todos os contatos",
+		"unknownList": "Lista removida",
+		"aiBadge": "IA",
+		"search": "Buscar campanha...",
+		"filters": {
+			"status": "Status"
+		},
+		"empty": {
+			"title": "Nenhuma campanha ainda",
+			"description": "Crie uma campanha, escreva com IA e envie ou agende para seus contatos.",
+			"filtered": "Nenhuma campanha encontrada com esses filtros.",
+			"clear": "Limpar filtros"
+		},
+		"actions": {
+			"open": "Abrir",
+			"edit": "Editar",
+			"send": "Enviar agora",
+			"schedule": "Agendar",
+			"reschedule": "Reagendar",
+			"cancel": "Cancelar agendamento",
+			"delete": "Excluir"
+		},
+		"confirmSend": {
+			"title": "Enviar agora?",
+			"description": "A campanha “{name}” será enviada aos contatos ativos com consentimento da loja/lista escolhida. Esta ação não pode ser desfeita.",
+			"confirm": "Enviar",
+			"cancel": "Voltar"
+		},
+		"confirmCancel": {
+			"title": "Cancelar agendamento?",
+			"description": "A campanha “{name}” não será mais enviada. Você poderá excluí-la depois.",
+			"confirm": "Cancelar agendamento",
+			"cancel": "Voltar"
+		},
+		"confirmDelete": {
+			"title": "Excluir campanha?",
+			"description": "Tem certeza que deseja excluir “{name}”? Esta ação não pode ser desfeita.",
+			"confirm": "Excluir",
+			"cancel": "Voltar"
+		},
+		"scheduleDialog": {
+			"title": "Agendar mensagem",
+			"description": "Escolha quando “{name}” deve ser enviada (horário de Brasília).",
+			"label": "Data e hora",
+			"confirm": "Agendar mensagem",
+			"cancel": "Cancelar"
+		},
+		"toasts": {
+			"sent": "Mensagem enviada no simulador para {count} contato(s).",
+			"scheduled": "Mensagem agendada para {date}.",
+			"scheduleRequired": "Erro: escolha data e horário para o agendamento.",
+			"canceled": "Agendamento cancelado.",
+			"deleted": "Campanha excluída.",
+			"saved": "Rascunho salvo.",
+			"copyReady": "Copy gerada. Revise a mensagem antes de enviar."
+		},
+		"form": {
+			"newTitle": "Nova campanha",
+			"newDescription": "Escreva a mensagem, escolha o público e envie agora ou agende.",
+			"editTitle": "Editar campanha",
+			"audienceTitle": "Campanha e público",
+			"messageTitle": "Mensagem",
+			"name": "Nome da campanha",
+			"namePlaceholder": "Ex.: Quinta da Carne",
+			"store": "Loja",
+			"list": "Lista",
+			"allContacts": "Todos os contatos da loja/filtro",
+			"listOption": "{name} ({count})",
+			"audienceHint": "Recebem somente contatos ativos que autorizaram o envio.",
+			"body": "Mensagem",
+			"bodyPlaceholder": "Olá [NOME]! Hoje tem *Quinta da Carne* no [LOJA]...",
+			"bodyHint": "Use *texto* para negrito. [NOME] e [LOJA] são trocados pelo nome do contato e da loja.",
+			"counter": "{count}/{max}",
+			"scheduledAt": "Data e hora para agendar (opcional)",
+			"scheduledAtHint": "Horário de Brasília.",
+			"cancel": "Cancelar",
+			"saveDraft": "Salvar rascunho",
+			"schedule": "Agendar mensagem",
+			"send": "Enviar",
+			"saving": "Salvando…",
+			"validation": {
+				"required": "Informe nome e mensagem da campanha.",
+				"nameMax": "Use até 120 caracteres no nome da campanha.",
+				"bodyMax": "Use até 4.096 caracteres na mensagem.",
+				"scheduleRequired": "Escolha data e horário para o agendamento.",
+				"schedulePast": "Escolha uma data e horário no futuro."
+			}
+		},
+		"ai": {
+			"title": "Fazer campanha com IA",
+			"description": "Informe a campanha, data e produtos.",
+			"context": "Contexto da campanha",
+			"contextPlaceholder": "Ex.: Quinta da Carne nesta quinta-feira, picanha e costela em destaque, aberto até as 21h.",
+			"generate": "Gerar copy com IA",
+			"generating": "Criando copy...",
+			"fallbackError": "Não foi possível gerar a campanha. Verifique a conexão e tente novamente.",
+			"contextMax": "Informe o contexto da campanha com até 6.000 caracteres."
+		},
+		"preview": {
+			"title": "Prévia no WhatsApp",
+			"empty": "A mensagem aparece aqui enquanto você escreve.",
+			"exampleName": "Maria",
+			"exampleStore": "sua loja",
+			"note": "Exemplo com [NOME] = {name} e [LOJA] = {store}."
+		},
+		"detail": {
+			"documentTitle": "Campanha",
+			"notFound": "Campanha não encontrada.",
+			"back": "Voltar para campanhas",
+			"overview": "Resumo",
+			"store": "Loja",
+			"list": "Lista",
+			"recipients": "Destinatários",
+			"recipientsValue": "{count} contato(s)",
+			"scheduledAt": "Agendada para",
+			"sentAt": "Enviada em",
+			"createdAt": "Criada em",
+			"aiGenerated": "Escrita com IA",
+			"yes": "Sim",
+			"no": "Não",
+			"message": "Mensagem",
+			"timeline": "Linha do tempo",
+			"steps": {
+				"created": "Rascunho criado",
+				"scheduled": "Agendada para {date}",
+				"waiting": "Aguardando agendamento ou envio",
+				"sent": "Enviada para {count} contato(s)",
+				"canceled": "Agendamento cancelado",
+				"pending": "Envio pendente"
+			},
+			"disclaimer": "Campanhas: status interno; não comprova entrega por WhatsApp, cliques ou receita."
+		}
+	}
+}

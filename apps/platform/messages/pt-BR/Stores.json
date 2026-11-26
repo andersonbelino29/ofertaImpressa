@@ -1,0 +1,179 @@
+{
+	"Stores": {
+		"meta": {
+			"title": "Lojas",
+			"newTitle": "Nova loja",
+			"detailTitle": "Loja",
+			"editTitle": "Editar loja",
+			"description": "Unidades da sua rede: cadastro, identidade visual e horários."
+		},
+		"status": {
+			"active": "Ativa",
+			"inactive": "Inativa"
+		},
+		"weekdays": {
+			"0": "Segunda",
+			"1": "Terça",
+			"2": "Quarta",
+			"3": "Quinta",
+			"4": "Sexta",
+			"5": "Sábado",
+			"6": "Domingo"
+		},
+		"shared": {
+			"address": {
+				"zipCode": "CEP",
+				"street": "Endereço",
+				"number": "Número",
+				"complement": "Complemento",
+				"neighborhood": "Bairro",
+				"city": "Cidade",
+				"state": "UF",
+				"search": "Buscar CEP",
+				"zipIncomplete": "Informe um CEP completo.",
+				"zipNotFound": "CEP não encontrado.",
+				"filled": "Endereço preenchido pelo CEP. Confira e informe o número."
+			},
+			"cnpj": {
+				"required": "Erro: informe ou consulte o CNPJ.",
+				"incomplete": "Informe um CNPJ completo.",
+				"notFound": "CNPJ não encontrado na base de consulta.",
+				"unavailable": "Serviço de consulta de CNPJ indisponível no momento.",
+				"search": "Consultar CNPJ",
+				"searchShort": "Consultar",
+				"searching": "Consultando..."
+			}
+		},
+		"list": {
+			"title": "Lojas",
+			"description": "Compare resultados e acompanhe cada unidade.",
+			"new": "Nova loja",
+			"export": "Exportar CSV",
+			"exporting": "Exportando…",
+			"exported": "Exportação concluída.",
+			"search": "Buscar por nome, cidade ou CNPJ",
+			"noAddress": "Endereço não informado",
+			"columns": {
+				"store": "Loja",
+				"company": "Empresa",
+				"city": "Cidade / UF",
+				"status": "Status",
+				"actions": "Ações"
+			},
+			"filters": {
+				"status": "Status",
+				"allStatuses": "Todos os status"
+			},
+			"empty": {
+				"title": "Nenhuma loja cadastrada",
+				"description": "Cadastre sua primeira unidade para acompanhar o desempenho.",
+				"filtered": "Nenhuma loja com esses filtros.",
+				"clear": "Limpar filtros"
+			},
+			"metrics": {
+				"active": "Lojas ativas",
+				"activeMeta": "em operação",
+				"inactive": "Inativas",
+				"inactiveMeta": "mantêm o histórico",
+				"total": "Total",
+				"totalMeta": "unidades cadastradas",
+				"share": "{share}% da rede",
+				"companies": "Empresas",
+				"companiesMeta": "{active} ativas",
+				"companiesHint": "razões sociais da rede"
+			}
+		},
+		"actions": {
+			"more": "Mais ações de {name}",
+			"view": "Visualizar",
+			"edit": "Editar",
+			"activate": "Ativar",
+			"inactivate": "Inativar",
+			"delete": "Excluir",
+			"statusChanged": "{name} agora está {status}.",
+			"deleted": "{name} excluída.",
+			"deleteBlocked": "Não foi possível excluir {name}.",
+			"deleteBlockedFix": "Inative a loja: ela mantém o histórico.",
+			"deleteTitle": "Confirmar exclusão",
+			"deleteDescription": "Excluir {name}? Esta ação não pode ser desfeita.",
+			"deleteConfirm": "Sim, excluir",
+			"deleteCancel": "Não"
+		},
+		"form": {
+			"newTitle": "Cadastrar nova loja",
+			"editTitle": "Editar loja",
+			"newDescription": "Dados da unidade, identidade visual do Totem e horário de funcionamento.",
+			"editDescription": "Atualize os dados, a identidade visual e os horários da unidade.",
+			"validation": {
+				"company": "Selecione a empresa da loja.",
+				"legalName": "Informe a Razão Social.",
+				"name": "Informe o Nome Fantasia.",
+				"cnpj": "CNPJ inválido. Confira os 14 caracteres.",
+				"phone": "Telefone inválido. Use DDD + número.",
+				"zipCode": "CEP inválido.",
+				"state": "UF com 2 letras.",
+				"color": "Use uma cor no formato #RRGGBB."
+			},
+			"hours": {
+				"invalid": "Informe abertura anterior ao fechamento para cada dia aberto.",
+				"hint": "Agenda de referência da loja. Não bloqueia a impressão.",
+				"openOn": "Aberto na {day}",
+				"from": "Abertura de {day}",
+				"to": "Fechamento de {day}",
+				"until": "às",
+				"closed": "Fechado"
+			},
+			"saved": "Loja salva.",
+			"created": "Loja criada.",
+			"sections": {
+				"identification": "Identificação",
+				"contacts": "Contatos",
+				"address": "Endereço",
+				"hours": "Horário de funcionamento",
+				"brand": "Identidade visual"
+			},
+			"cnpj": "CNPJ",
+			"cnpjFound": "CNPJ consultado. Confira Razão Social e informe o Nome Fantasia da unidade.",
+			"company": "Empresa (Razão Social)",
+			"noCompany": "Cadastre a empresa antes de cadastrar uma loja.",
+			"newCompany": "Cadastrar empresa",
+			"companyPlaceholder": "Selecione a empresa",
+			"legalName": "Razão Social",
+			"name": "Nome Fantasia",
+			"phone": "Telefone",
+			"whatsapp": "WhatsApp",
+			"primaryColor": "Cor prevalecente",
+			"secondaryColor": "Cor secundária",
+			"previewName": "Sua loja",
+			"previewTitle": "OFERTAS DO DIA",
+			"previewButton": "IMPRIMIR OFERTAS",
+			"previewCaption": "Mesma tela do Totem, com as cores da loja",
+			"shortcut": "Salve com",
+			"cancel": "Cancelar",
+			"saving": "Salvando…",
+			"save": "Salvar alterações",
+			"create": "Criar loja",
+			"logo": {
+				"label": "Logo do Totem",
+				"custom": "Logo da loja",
+				"default": "Padrão OfertaHub",
+				"hint": "PNG, JPEG, WebP ou SVG até 2 MB.",
+				"uploading": "Enviando…",
+				"change": "Trocar logo",
+				"upload": "Enviar logo",
+				"remove": "Remover logo",
+				"type": "Use uma imagem PNG, JPEG, WebP ou SVG.",
+				"size": "A logo deve ter até 2 MB."
+			}
+		},
+		"detail": {
+			"noAddress": "Endereço não informado",
+			"createdAt": "Cadastrada em",
+			"updatedAt": "Atualizada em",
+			"zipCode": "CEP",
+			"address": "Endereço",
+			"cityState": "Cidade/UF",
+			"hoursRange": "{from} às {to}"
+		}
+	}
+}

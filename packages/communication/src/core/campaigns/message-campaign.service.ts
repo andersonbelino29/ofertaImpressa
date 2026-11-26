@@ -1,0 +1,387 @@
+import { DomainError, parse } from "@offer-hub/kernel";
+import type {
+	AudienceMember,
+	CampaignCounts,
+	CampaignFilter,
+	CampaignSort,
+	Clock,
+	ContactDirectory,
+	EventPublisher,
+	MessageChannel,
+	Page,
+	PageResult,
+	StoreLookup,
+	UnitOfWork,
+} from "../ports";
+import { renderMessage } from "../welcome/welcome-message";
+import {
+	canTransition,
+	isDeletable,
+	isEditable,
+	type MessageCampaign,
+	type MessageCampaignPatch,
+	type MessageCampaignStatus,
+	SENDABLE_STATUSES,
+	transitionError,
+} from "./message-campaign";
+import {
+	messageCampaignInputSchema,
+	messageCampaignPatchSchema,
+	messageCampaignScheduleSchema,
+} from "./message-campaign.schemas";
+
+export const EMPTY_AUDIENCE =
+	"Nenhum contato ativo com consentimento foi encontrado.";
+export const SCHEDULE_IN_PAST = "Escolha uma data e horário no futuro.";
+const STORE_FALLBACK_NAME = "nossa loja";
+
+export type CampaignServiceDeps = {
+	uow: UnitOfWork;
+	events: EventPublisher;
+	clock: Clock;
+	contacts: ContactDirectory;
+	stores: StoreLookup;
+	channel: MessageChannel;
+};
+
+export type DueRun = {
+	sent: {
+		organizationId: string;
+		campaignId: string;
+		recipientsCount: number;
+	}[];
+	failed: { organizationId: string; campaignId: string; error: string }[];
+};
+
+const EDITABLE: readonly MessageCampaignStatus[] = ["draft", "scheduled"];
+const PATCH_FIELDS = [
+	"name",
+	"storeId",
+	"listId",
+	"body",
+	"aiGenerated",
+] as const;
+
+/** Campanhas: draft → scheduled → sent, draft → sent, scheduled → canceled. */
+export class CampaignService {
+	constructor(private readonly deps: CampaignServiceDeps) {}
+
+	async create(organizationId: string, raw: unknown): Promise<MessageCampaign> {
+		const input = parse(messageCampaignInputSchema, raw);
+		const storeId = input.storeId ?? null;
+		await this.assertStore(organizationId, storeId);
+		const now = this.deps.clock.now();
+		const campaign = await this.deps.uow.run((repos) =>
+			repos.campaigns.insert({
+				organizationId,
+				name: input.name,
+				storeId,
+				listId: input.listId ?? null,
+				body: input.body,
+				aiGenerated: input.aiGenerated ?? false,
+				status: "draft",
+				scheduledAt: null,
+				sentAt: null,
+				recipientsCount: 0,
+				createdAt: now,
+				updatedAt: now,
+			}),
+		);
+		await this.deps.events.publish("message_campaign.created", organizationId, {
+			campaignId: campaign.id,
+			storeId,
+		});
+		return campaign;
+	}
+
+	/** Name, store, list and body, while the campaign is a draft or scheduled. */
+	async update(
+		organizationId: string,
+		id: string,
+		raw: unknown,
+	): Promise<MessageCampaign> {
+		const input = parse(messageCampaignPatchSchema, raw);
+		const current = await this.get(organizationId, id);
+		if (!isEditable(current.status)) throw notEditable(current.status);
+		const patch: MessageCampaignPatch = {};
+		for (const field of PATCH_FIELDS) {
+			const value = input[field];
+			if (value !== undefined && value !== current[field])
+				Object.assign(patch, { [field]: value });
+		}
+		const fields = Object.keys(patch);
+		if (fields.length === 0) return current;
+		if (patch.storeId) await this.assertStore(organizationId, patch.storeId);
+		const campaign = await this.deps.uow.run((repos) =>
+			repos.campaigns.updateIfStatus(organizationId, id, EDITABLE, {
+				...patch,
+				updatedAt: this.deps.clock.now(),
+			}),
+		);
+		if (!campaign) throw notEditable(current.status);
+		await this.deps.events.publish("message_campaign.updated", organizationId, {
+			campaignId: id,
+			fields,
+		});
+		return campaign;
+	}
+
+	/** Schedules (or reschedules) for a moment in the future. */
+	async schedule(
+		organizationId: string,
+		id: string,
+		raw: unknown,
+	): Promise<MessageCampaign> {
+		const input = parse(messageCampaignScheduleSchema, raw);
+		const scheduledAt = new Date(input.scheduledAt);
+		const now = this.deps.clock.now();
+		if (scheduledAt.getTime() <= now.getTime()) {
+			throw DomainError.invalidInput(
+				[{ path: "scheduledAt", message: SCHEDULE_IN_PAST, code: "past" }],
+				SCHEDULE_IN_PAST,
+			);
+		}
+		const current = await this.get(organizationId, id);
+		if (!canTransition(current.status, "scheduled"))
+			throw transitionError(current.status, "scheduled");
+		const campaign = await this.deps.uow.run((repos) =>
+			repos.campaigns.updateIfStatus(organizationId, id, EDITABLE, {
+				status: "scheduled",
+				scheduledAt,
+				updatedAt: now,
+			}),
+		);
+		if (!campaign) throw transitionError(current.status, "scheduled");
+		await this.deps.events.publish(
+			"message_campaign.scheduled",
+			organizationId,
+			{ campaignId: id, scheduledAt: scheduledAt.toISOString() },
+		);
+		return campaign;
+	}
+
+	async cancel(organizationId: string, id: string): Promise<MessageCampaign> {
+		const current = await this.get(organizationId, id);
+		if (!canTransition(current.status, "canceled"))
+			throw transitionError(current.status, "canceled");
+		const campaign = await this.deps.uow.run((repos) =>
+			repos.campaigns.updateIfStatus(organizationId, id, ["scheduled"], {
+				status: "canceled",
+				updatedAt: this.deps.clock.now(),
+			}),
+		);
+		if (!campaign) throw transitionError(current.status, "canceled");
+		await this.deps.events.publish(
+			"message_campaign.canceled",
+			organizationId,
+			{ campaignId: id },
+		);
+		return campaign;
+	}
+
+	/**
+	 * Sends to the audience (active contacts with consent of the store/list)
+	 * through the channel; 409 `empty_audience` when nobody would receive it.
+	 */
+	async sendNow(organizationId: string, id: string): Promise<MessageCampaign> {
+		const current = await this.get(organizationId, id);
+		if (!canTransition(current.status, "sent"))
+			throw transitionError(current.status, "sent");
+		const sent = await this.deliver(current, SENDABLE_STATUSES, false);
+		if (!sent) throw transitionError(current.status, "sent");
+		return sent;
+	}
+
+	/**
+	 * Sends every due scheduled campaign of every organization. Safe to run
+	 * concurrently and repeatedly: a campaign leaves `scheduled` once, so it is
+	 * sent once. A campaign without audience is closed with 0 recipients.
+	 */
+	async processDue(
+		now: Date = this.deps.clock.now(),
+		limit = 100,
+	): Promise<DueRun> {
+		const run: DueRun = { sent: [], failed: [] };
+		const due = await this.deps.uow.repos.campaigns.listDue(now, limit);
+		for (const campaign of due) {
+			const ids = {
+				organizationId: campaign.organizationId,
+				campaignId: campaign.id,
+			};
+			try {
+				const sent = await this.deliver(campaign, ["scheduled"], true);
+				if (sent)
+					run.sent.push({ ...ids, recipientsCount: sent.recipientsCount });
+			} catch (error) {
+				run.failed.push({
+					...ids,
+					error: error instanceof Error ? error.message : String(error),
+				});
+			}
+		}
+		return run;
+	}
+
+	/** Only drafts and canceled campaigns. */
+	async delete(organizationId: string, id: string): Promise<void> {
+		const current = await this.get(organizationId, id);
+		if (!isDeletable(current.status)) {
+			throw DomainError.conflict(
+				"Só é possível excluir campanhas em rascunho ou canceladas.",
+				{
+					reason: "not_deletable",
+					fix: "Campanhas agendadas precisam ser canceladas antes; enviadas ficam no histórico.",
+					details: { status: current.status },
+				},
+			);
+		}
+		await this.deps.uow.run((repos) =>
+			repos.campaigns.delete(organizationId, id),
+		);
+		await this.deps.events.publish("message_campaign.deleted", organizationId, {
+			campaignId: id,
+		});
+	}
+
+	async get(organizationId: string, id: string): Promise<MessageCampaign> {
+		const campaign = await this.deps.uow.repos.campaigns.findById(
+			organizationId,
+			id,
+		);
+		if (!campaign)
+			throw DomainError.notFound(
+				"message_campaign",
+				id,
+				"Campanha não encontrada.",
+			);
+		return campaign;
+	}
+
+	list(
+		organizationId: string,
+		filter: CampaignFilter,
+		sort: CampaignSort,
+		page: Page,
+	): Promise<PageResult<MessageCampaign>> {
+		return this.deps.uow.repos.campaigns.list(
+			organizationId,
+			filter,
+			sort,
+			page,
+		);
+	}
+
+	summary(organizationId: string): Promise<CampaignCounts> {
+		return this.deps.uow.repos.campaigns.counts(organizationId);
+	}
+
+	/** `null` when the campaign left `from` meanwhile (already sent elsewhere). */
+	private async deliver(
+		campaign: MessageCampaign,
+		from: readonly MessageCampaignStatus[],
+		allowEmpty: boolean,
+	): Promise<MessageCampaign | null> {
+		const { organizationId, id } = campaign;
+		const audience = await this.deps.contacts.audience(organizationId, {
+			storeId: campaign.storeId,
+			listId: campaign.listId,
+		});
+		if (audience.length === 0 && !allowEmpty) {
+			throw new DomainError("empty_audience", EMPTY_AUDIENCE, {
+				status: 409,
+				fix: "Confira a loja e a lista da campanha: só recebem contatos ativos que autorizaram o envio.",
+			});
+		}
+		const bodies = await this.personalize(
+			organizationId,
+			campaign.body,
+			audience,
+		);
+		const now = this.deps.clock.now();
+		const sent = await this.deps.uow.run(async (repos) => {
+			const claimed = await repos.campaigns.updateIfStatus(
+				organizationId,
+				id,
+				from,
+				{
+					status: "sent",
+					sentAt: now,
+					recipientsCount: audience.length,
+					updatedAt: now,
+				},
+			);
+			if (!claimed || audience.length === 0) return claimed;
+			const statuses = await this.deps.channel.deliver(
+				organizationId,
+				audience.map((member, i) => ({
+					contactId: member.contactId,
+					whatsapp: member.whatsapp,
+					body: bodies[i] ?? campaign.body,
+				})),
+			);
+			await repos.messages.insertMany(
+				audience.map((member, i) => ({
+					organizationId,
+					contactId: member.contactId,
+					storeId: member.storeId,
+					direction: "outbound" as const,
+					kind: "campaign" as const,
+					campaignId: id,
+					body: bodies[i] ?? campaign.body,
+					status: statuses[i] ?? "failed",
+					aiGenerated: campaign.aiGenerated,
+					createdAt: now,
+				})),
+			);
+			return claimed;
+		});
+		if (!sent) return null;
+		if (audience.length > 0)
+			await this.deps.contacts.touchLastMessage(
+				organizationId,
+				audience.map((member) => member.contactId),
+				now,
+			);
+		await this.deps.events.publish("message_campaign.sent", organizationId, {
+			campaignId: id,
+			recipientsCount: sent.recipientsCount,
+		});
+		return sent;
+	}
+
+	/** The body for each recipient, `[NOME]` and `[LOJA]` replaced. */
+	private async personalize(
+		organizationId: string,
+		body: string,
+		audience: AudienceMember[],
+	): Promise<string[]> {
+		const storeIds = [...new Set(audience.map((member) => member.storeId))];
+		const names = new Map<string, string>();
+		for (const storeId of storeIds) {
+			const store = await this.deps.stores.findStore(organizationId, storeId);
+			names.set(storeId, store?.name ?? STORE_FALLBACK_NAME);
+		}
+		return audience.map((member) =>
+			renderMessage(body, {
+				name: member.name,
+				storeName: names.get(member.storeId) ?? STORE_FALLBACK_NAME,
+			}),
+		);
+	}
+
+	private async assertStore(organizationId: string, storeId: string | null) {
+		if (!storeId) return;
+		if (!(await this.deps.stores.findStore(organizationId, storeId))) {
+			throw DomainError.invalidInput([
+				{ path: "storeId", message: "Loja não encontrada.", code: "not_found" },
+			]);
+		}
+	}
+}
+
+function notEditable(status: MessageCampaignStatus): DomainError {
+	return DomainError.conflict(
+		"Só é possível editar campanhas em rascunho ou agendadas.",
+		{ reason: "not_editable", details: { status } },
+	);
+}

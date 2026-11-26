@@ -1,0 +1,25 @@
+{
+	"name": "@offer-hub/openapi",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit",
+		"test": "bun test --timeout 30000 && bun ../../tooling/coverage-gate.ts --min 90"
+	},
+	"dependencies": {
+		"@offer-hub/auth": "workspace:*",
+		"@offer-hub/http": "workspace:*",
+		"@elysiajs/openapi": "^1.4.16",
+		"elysia": "^1.4.30",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@offer-hub/config": "workspace:*",
+		"@types/bun": "catalog:",
+		"typescript": "catalog:"
+	}
+}

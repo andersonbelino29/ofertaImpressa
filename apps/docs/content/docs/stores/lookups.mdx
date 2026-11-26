@@ -1,0 +1,46 @@
+---
+title: Consulta de CNPJ e CEP
+description: Dados públicos que preenchem os formulários de empresa e loja.
+---
+
+Qualquer usuário autenticado pode consultar. Nada é gravado: a resposta só preenche o
+formulário.
+
+## CNPJ (BrasilAPI)
+
+```bash
+curl http://localhost:3000/v1/geo/cnpj/11.222.333%2F0001-81 -H "authorization: Bearer $TOKEN"
+```
+
+```json
+{
+  "data": {
+    "cnpj": "11222333000181",
+    "legalName": "Mercado Central Comércio de Alimentos LTDA",
+    "tradeName": "Mercado Central",
+    "email": "contato@mercadocentral.com.br",
+    "phone": "4833334444",
+    "zipCode": "88010000", "street": "Rua Felipe Schmidt", "number": "100",
+    "complement": null, "neighborhood": "Centro", "city": "Florianópolis", "state": "SC"
+  }
+}
+```
+
+Sem nome fantasia na Receita, `tradeName` repete a razão social. O WhatsApp nunca vem
+da consulta: peça ao usuário.
+
+| Status | Mensagem |
+| --- | --- |
+| 400 | "CNPJ deve conter 14 posições." / "CNPJ inválido." |
+| 404 | "CNPJ não encontrado na base de consulta." |
+| 502 | "Não foi possível consultar o CNPJ agora." |
+| 503 | "Serviço de consulta de CNPJ indisponível no momento." |
+
+## CEP (ViaCEP)
+
+```bash
+curl http://localhost:3000/v1/geo/zip/88010-000 -H "authorization: Bearer $TOKEN"
+```
+
+Devolve `zipCode`, `street`, `complement`, `neighborhood`, `city`, `state`. CEP
+inexistente ou serviço fora do ar: `404` (preencha o endereço à mão).

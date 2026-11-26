@@ -1,0 +1,179 @@
+{
+	"Stores": {
+		"meta": {
+			"title": "Stores",
+			"newTitle": "New store",
+			"detailTitle": "Store",
+			"editTitle": "Edit store",
+			"description": "Your network's units: registration, branding and opening hours."
+		},
+		"status": {
+			"active": "Active",
+			"inactive": "Inactive"
+		},
+		"weekdays": {
+			"0": "Monday",
+			"1": "Tuesday",
+			"2": "Wednesday",
+			"3": "Thursday",
+			"4": "Friday",
+			"5": "Saturday",
+			"6": "Sunday"
+		},
+		"shared": {
+			"address": {
+				"zipCode": "ZIP code (CEP)",
+				"street": "Street",
+				"number": "Number",
+				"complement": "Complement",
+				"neighborhood": "Neighborhood",
+				"city": "City",
+				"state": "State",
+				"search": "Look up CEP",
+				"zipIncomplete": "Enter a complete CEP.",
+				"zipNotFound": "CEP not found.",
+				"filled": "Address filled from the CEP. Check it and enter the number."
+			},
+			"cnpj": {
+				"required": "Error: enter or look up the CNPJ.",
+				"incomplete": "Enter a complete CNPJ.",
+				"notFound": "CNPJ not found in the lookup service.",
+				"unavailable": "The CNPJ lookup service is unavailable right now.",
+				"search": "Look up CNPJ",
+				"searchShort": "Look up",
+				"searching": "Looking up..."
+			}
+		},
+		"list": {
+			"title": "Stores",
+			"description": "Compare results and follow each unit.",
+			"new": "New store",
+			"export": "Export CSV",
+			"exporting": "Exporting…",
+			"exported": "Export finished.",
+			"search": "Search by name, city or CNPJ",
+			"noAddress": "No address",
+			"columns": {
+				"store": "Store",
+				"company": "Company",
+				"city": "City / State",
+				"status": "Status",
+				"actions": "Actions"
+			},
+			"filters": {
+				"status": "Status",
+				"allStatuses": "All statuses"
+			},
+			"empty": {
+				"title": "No stores yet",
+				"description": "Register your first unit to follow its performance.",
+				"filtered": "No stores match these filters.",
+				"clear": "Clear filters"
+			},
+			"metrics": {
+				"active": "Active stores",
+				"activeMeta": "operating",
+				"inactive": "Inactive",
+				"inactiveMeta": "keep their history",
+				"total": "Total",
+				"totalMeta": "registered units",
+				"share": "{share}% of the network",
+				"companies": "Companies",
+				"companiesMeta": "{active} active",
+				"companiesHint": "legal entities of the network"
+			}
+		},
+		"actions": {
+			"more": "More actions for {name}",
+			"view": "View",
+			"edit": "Edit",
+			"activate": "Activate",
+			"inactivate": "Deactivate",
+			"delete": "Delete",
+			"statusChanged": "{name} is now {status}.",
+			"deleted": "{name} deleted.",
+			"deleteBlocked": "Could not delete {name}.",
+			"deleteBlockedFix": "Deactivate the store instead: it keeps its history.",
+			"deleteTitle": "Confirm deletion",
+			"deleteDescription": "Delete {name}? This cannot be undone.",
+			"deleteConfirm": "Yes, delete",
+			"deleteCancel": "No"
+		},
+		"form": {
+			"newTitle": "Register new store",
+			"editTitle": "Edit store",
+			"newDescription": "Unit data, Totem branding and opening hours.",
+			"editDescription": "Update the unit's data, branding and opening hours.",
+			"validation": {
+				"company": "Select the store's company.",
+				"legalName": "Enter the legal name.",
+				"name": "Enter the trade name.",
+				"cnpj": "Invalid CNPJ. Check the 14 characters.",
+				"phone": "Invalid phone. Use area code + number.",
+				"zipCode": "Invalid CEP.",
+				"state": "State with 2 letters.",
+				"color": "Use a #RRGGBB color."
+			},
+			"hours": {
+				"invalid": "Enter an opening time before the closing time for each open day.",
+				"hint": "Reference schedule of the store. It does not block printing.",
+				"openOn": "Open on {day}",
+				"from": "{day} opening",
+				"to": "{day} closing",
+				"until": "to",
+				"closed": "Closed"
+			},
+			"saved": "Store saved.",
+			"created": "Store created.",
+			"sections": {
+				"identification": "Identification",
+				"contacts": "Contacts",
+				"address": "Address",
+				"hours": "Opening hours",
+				"brand": "Branding"
+			},
+			"cnpj": "CNPJ",
+			"cnpjFound": "CNPJ found. Check the legal name and enter the unit's trade name.",
+			"company": "Company (legal name)",
+			"noCompany": "Register the company before registering a store.",
+			"newCompany": "Register company",
+			"companyPlaceholder": "Select the company",
+			"legalName": "Legal name",
+			"name": "Trade name",
+			"phone": "Phone",
+			"whatsapp": "WhatsApp",
+			"primaryColor": "Main color",
+			"secondaryColor": "Secondary color",
+			"previewName": "Your store",
+			"previewTitle": "TODAY'S OFFERS",
+			"previewButton": "PRINT OFFERS",
+			"previewCaption": "Same Totem screen, with store colors",
+			"shortcut": "Save with",
+			"cancel": "Cancel",
+			"saving": "Saving…",
+			"save": "Save changes",
+			"create": "Create store",
+			"logo": {
+				"label": "Totem logo",
+				"custom": "Store logo",
+				"default": "OfertaHub default",
+				"hint": "PNG, JPEG, WebP or SVG up to 2 MB.",
+				"uploading": "Uploading…",
+				"change": "Change logo",
+				"upload": "Upload logo",
+				"remove": "Remove logo",
+				"type": "Use a PNG, JPEG, WebP or SVG image.",
+				"size": "The logo must be up to 2 MB."
+			}
+		},
+		"detail": {
+			"noAddress": "No address",
+			"createdAt": "Created on",
+			"updatedAt": "Updated on",
+			"zipCode": "CEP",
+			"address": "Address",
+			"cityState": "City/State",
+			"hoursRange": "{from} to {to}"
+		}
+	}
+}

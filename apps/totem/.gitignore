@@ -1,0 +1,19 @@
+node_modules
+.turbo
+.next
+out
+dist
+.env.local
+
+# Capacitor / Android build artifacts (keep the android/ project)
+android/.gradle
+android/**/build
+android/local.properties
+android/.idea
+android/*.iml
+android/captures
+android/.cxx
+*.apk
+*.aab
+*.ap_
+*.dex

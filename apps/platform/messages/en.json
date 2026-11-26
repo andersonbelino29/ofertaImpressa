@@ -1,0 +1,303 @@
+{
+	"Auth": {
+		"signIn": {
+			"documentTitle": "Sign in",
+			"title": "Sign in to your account",
+			"description": "Sign in to manage promotions, customers, stores and your kiosks.",
+			"forgotPassword": "Forgot my password",
+			"submit": "SIGN IN",
+			"submitting": "SIGNING IN...",
+			"noAccount": "New to OfertaHub?",
+			"trial": "Try it free for 3 days"
+		},
+		"signUp": {
+			"documentTitle": "Free trial",
+			"badge": "FREE 3-DAY TRIAL",
+			"title": "Meet OfertaHub",
+			"description": "Create your account in seconds. No card, no commitment.",
+			"consent": "I agree to the use of my data to create the account, for sales contact and to run the trial period.",
+			"submit": "START MY FREE TRIAL",
+			"submitting": "CREATING YOUR ACCOUNT...",
+			"hasAccount": "Already have an account?",
+			"signIn": "Sign in",
+			"toastSuccess": "Account created! Your free 3-day trial has started."
+		},
+		"forgot": {
+			"documentTitle": "Recover password",
+			"title": "Recover password",
+			"description": "Enter the e-mail registered on OfertaHub to receive the recovery instructions.",
+			"submit": "SEND RECOVERY LINK",
+			"submitting": "SENDING...",
+			"sentTitle": "Check your e-mail",
+			"sentDescription": "We sent the instructions to reset your password to:",
+			"backToLogin": "Back to sign in"
+		},
+		"reset": {
+			"documentTitle": "New password",
+			"badge": "ACCESS RECOVERY",
+			"title": "Create a new password",
+			"description": "Type your new password to access OfertaHub again.",
+			"submit": "SAVE NEW PASSWORD",
+			"submitting": "SAVING...",
+			"backToLogin": "Back to sign in",
+			"failed": "We couldn't reset your password. Request a new recovery link.",
+			"invalidTitle": "Invalid recovery link",
+			"requestNew": "REQUEST A NEW LINK",
+			"doneTitle": "Password changed!",
+			"doneDescription": "Your new password was saved.",
+			"doneRedirect": "You will be taken to the sign in page.",
+			"goToLogin": "GO TO SIGN IN"
+		},
+		"fields": {
+			"email": "E-mail",
+			"emailPlaceholder": "you@market.com",
+			"signUpEmailPlaceholder": "you@market.com",
+			"password": "Password",
+			"confirmPassword": "Confirm password",
+			"newPassword": "New password",
+			"repeatPassword": "Repeat the new password",
+			"fullName": "Full name",
+			"fullNamePlaceholder": "e.g. John Smith",
+			"marketName": "Market name",
+			"marketNamePlaceholder": "e.g. Central Market",
+			"whatsapp": "WhatsApp",
+			"whatsappPlaceholder": "(48) 99999-9999",
+			"showPassword": "Show password",
+			"hidePassword": "Hide password"
+		},
+		"validation": {
+			"fullNameMin": "Enter your full name.",
+			"marketNameMin": "Enter the market name.",
+			"emailInvalid": "Enter a valid e-mail.",
+			"whatsappInvalid": "Enter a valid WhatsApp number.",
+			"passwordRequired": "Enter your password.",
+			"passwordMin": "The password needs at least {min} characters.",
+			"passwordRules": "Use an uppercase letter, a lowercase letter, a number and a special character.",
+			"confirmRequired": "Repeat the password.",
+			"confirmMismatch": "The passwords don't match.",
+			"consentRequired": "Accept the use of your data to start the trial."
+		},
+		"errors": {
+			"invalidCredentials": "Invalid e-mail or password.",
+			"emailTaken": "This e-mail is already registered on OfertaHub.",
+			"passwordTooShort": "The password is too short. Use at least 10 characters.",
+			"passwordTooLong": "The password is too long.",
+			"invalidPassword": "The current password is wrong.",
+			"invalidToken": "Invalid or expired recovery link. Request a new one.",
+			"rateLimited": "Too many attempts. Wait a minute and try again.",
+			"resetDisabled": "Password recovery isn't available yet. Contact the OfertaHub team.",
+			"generic": "We couldn't finish. Try again.",
+			"signUpFailed": "We couldn't create your account.",
+			"organizationFailed": "Your account was created, but we couldn't start your access automatically."
+		},
+		"passwordRules": {
+			"title": "Password requirements",
+			"pending": "Pending",
+			"strengthVeryWeak": "Very weak",
+			"strengthWeak": "Weak",
+			"strengthGood": "Good",
+			"strengthStrong": "Strong",
+			"length": "At least {min} characters",
+			"lower": "1 lowercase letter",
+			"upper": "1 uppercase letter",
+			"number": "1 number",
+			"special": "1 special character"
+		},
+		"chrome": {
+			"loading": "Loading..."
+		},
+		"theme": {
+			"toLight": "Switch to light theme",
+			"toDark": "Switch to dark theme"
+		},
+		"language": {
+			"label": "Language",
+			"pt-BR": "Português",
+			"en": "English",
+			"es": "Español"
+		},
+		"invitation": {
+			"documentTitle": "Accept invitation",
+			"badge": "INVITATION",
+			"title": "You were invited to OfertaHub",
+			"description": "Accept the invitation to join the market's team and access promotions, Totems and contacts.",
+			"signedOut": "Sign in or create your account with the e-mail that received the invitation to continue.",
+			"login": "Sign in",
+			"register": "Create account",
+			"accept": "ACCEPT INVITATION",
+			"accepting": "ACCEPTING...",
+			"reject": "Decline",
+			"error": "We couldn't accept the invitation. It may have expired or been sent to another e-mail.",
+			"rejected": "Invitation declined.",
+			"acceptedTitle": "Invitation accepted!",
+			"acceptedText": "You are now part of the team.",
+			"goToPanel": "GO TO THE PANEL"
+		}
+	},
+	"AuthShell": {
+		"tagline": "Sales communication for supermarkets.",
+		"copyright": "© 2026 OfertaHub",
+		"showcase": {
+			"eyebrow": "Offers of the day on the kiosk",
+			"title": "Your offers of the day, printed in the customer's hand.",
+			"description": "Publish the promotions once: the kiosk prints the list in the store and invites the customer to get news on WhatsApp.",
+			"kioskTitle": "OFFERS OF THE DAY",
+			"kioskMessage": "Check the offers we prepared for you.",
+			"kioskButton": "PRINT OFFERS",
+			"receiptLabel": "List of offers printed by the kiosk",
+			"receiptTitle": "CENTRAL MARKET",
+			"receiptDate": "Offers valid today",
+			"receiptFooter": "Sign up and get offers on WhatsApp",
+			"receipt": {
+				"item1": {
+					"name": "BEEF PICANHA KG",
+					"price": "R$ 79,90"
+				},
+				"item2": {
+					"name": "BEER LONG NECK 330ML",
+					"price": "R$ 5,99"
+				},
+				"item3": {
+					"name": "BANANA KG",
+					"price": "R$ 4,49"
+				},
+				"item4": {
+					"name": "PARBOILED RICE 1KG",
+					"price": "R$ 2,99"
+				},
+				"item5": {
+					"name": "FRENCH BREAD KG",
+					"price": "R$ 12,99"
+				}
+			},
+			"benefits": {
+				"print": "List printed in seconds",
+				"consent": "Sign-up with consent",
+				"results": "Results per store and kiosk"
+			}
+		}
+	},
+	"Organization": {
+		"create": {
+			"documentTitle": "Your market",
+			"badge": "ALMOST THERE",
+			"title": "Register your market",
+			"description": "Enter the market name to create your OfertaHub account. Your stores and kiosks live inside it.",
+			"nameLabel": "Market name",
+			"namePlaceholder": "e.g. Central Market",
+			"submit": "CREATE MY ACCOUNT",
+			"submitting": "CREATING...",
+			"toastSuccess": "Market registered.",
+			"toastError": "We couldn't register the market.",
+			"nameMin": "Enter the market name.",
+			"loading": "Loading...",
+			"checkError": "We couldn't check your account.",
+			"retry": "Try again"
+		},
+		"switcher": {
+			"label": "Market",
+			"list": "Your markets",
+			"open": "Switch market",
+			"create": "New market",
+			"empty": "No market",
+			"switchError": "We couldn't switch the market."
+		}
+	},
+	"Status": {
+		"home": "Go to home",
+		"retry": "Try again",
+		"403": {
+			"title": "No permission",
+			"description": "You do not have access to this page."
+		},
+		"404": {
+			"title": "Page not found",
+			"description": "This address does not exist or has moved."
+		},
+		"500": {
+			"title": "Something went wrong",
+			"description": "This page could not be loaded. Try again in a moment."
+		}
+	},
+	"ApiErrors": {
+		"supportCode": "Support code: {code}",
+		"copy": "Copy code",
+		"codes": {
+			"unauthenticated": "Your session expired. Sign in again.",
+			"forbidden": "You don't have permission for this action.",
+			"not_found": "Record not found.",
+			"conflict": "Couldn't save: it conflicts with another record.",
+			"invalid_transition": "This status change isn't allowed.",
+			"invalid_input": "Check the highlighted fields.",
+			"rate_limited": "Too many requests. Try again shortly.",
+			"internal": "Unexpected server error.",
+			"network_error": "Can't reach the server."
+		}
+	},
+	"Common": {
+		"searchOptions": "Search...",
+		"emptyOptions": "No results",
+		"all": "All",
+		"allFeminine": "All",
+		"grid": {
+			"columns": "Columns",
+			"rowsPerPage": "Rows per page",
+			"of": "of",
+			"previousPage": "Previous page",
+			"nextPage": "Next page",
+			"page": "Page {page}"
+		},
+		"fieldErrors": {
+			"taken": "Already used by another record.",
+			"invalid": "Invalid value.",
+			"inactive": "It is inactive.",
+			"not_found": "Not found.",
+			"not_member": "Not a member of the organization."
+		},
+		"discard": {
+			"title": "Discard changes?",
+			"description": "Unsaved changes will be lost.",
+			"confirm": "Discard",
+			"cancel": "Keep editing"
+		},
+		"forbidden": {
+			"title": "No permission",
+			"description": "You don't have access to this screen. Ask an organization admin for access."
+		},
+		"loadError": {
+			"title": "Couldn't load",
+			"description": "Try again in a moment.",
+			"retry": "Try again"
+		},
+		"regions": {
+			"national": "National",
+			"north": "North",
+			"northeast": "Northeast",
+			"midwest": "Midwest",
+			"southeast": "Southeast",
+			"south": "South"
+		},
+		"period": "Period",
+		"quarter": "Q{quarter} {year}",
+		"shell": {
+			"toggleMenu": "Open or close the menu",
+			"account": {
+				"open": "Open account menu",
+				"profile": "My profile",
+				"security": "Account security",
+				"settings": "Settings",
+				"signOut": "Sign out"
+			},
+			"search": {
+				"open": "Search screens and actions",
+				"placeholder": "Search…",
+				"title": "Search",
+				"description": "Go to a screen or start an action.",
+				"input": "Go to a screen or action...",
+				"empty": "No results.",
+				"goTo": "Go to",
+				"actions": "Actions"
+			}
+		}
+	}
+}

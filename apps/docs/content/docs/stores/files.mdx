@@ -1,0 +1,20 @@
+---
+title: Logos (upload de arquivos)
+description: Envie o logo da loja ou do Totem e use a URL devolvida.
+---
+
+```bash
+curl http://localhost:3000/v1/uploads/logos \
+  -H "authorization: Bearer $TOKEN" \
+  -F "file=@logo.png"
+```
+
+```json
+{ "data": { "url": "http://localhost:3000/v1/files/logos/<org>/<id>.png", "key": "logos/<org>/<id>.png" } }
+```
+
+- Permissão: `store:update`.
+- PNG, JPG, WEBP ou SVG (sem scripts), até **2 MB**. O tipo é conferido pelo conteúdo,
+  não pela extensão; arquivo inválido é `400` no campo `file`.
+- Grave a `url` em `logoUrl` da [loja](/docs/stores/stores) ou do [layout do Totem](/docs/kiosks/layouts).
+- `GET /v1/files/*` é público (a chave não é adivinhável) e fica em cache por um ano.

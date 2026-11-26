@@ -1,0 +1,226 @@
+{
+	"Dashboard": {
+		"title": "Dashboard Executivo",
+		"description": "Acompanhe o desempenho, engajamento e conversão dos seus Totens.",
+		"toolbar": {
+			"period": "Período",
+			"store": "Loja",
+			"origin": "Origem das impressões",
+			"from": "De",
+			"to": "Até",
+			"maxDays": "Máximo de 366 dias",
+			"invalidRange": "Selecione um intervalo válido de até 366 dias.",
+			"refresh": "Atualizar",
+			"export": "Exportar",
+			"exportError": "Não foi possível exportar os indicadores.",
+			"alerts": "Ver avisos operacionais",
+			"alertsTitle": "Avisos operacionais",
+			"alertsBody": "{stores} lojas sem ofertas vigentes · {kiosks} Totens inativos.",
+			"alertsLink": "Ver ações recomendadas →"
+		},
+		"status": {
+			"loading": "Atualizando indicadores…",
+			"updated": "Atualizado às {time} · atualização a cada 30s",
+			"offline": "Aguardando conexão",
+			"range": "{from} a {to} · Brasília"
+		},
+		"loadError": {
+			"title": "Os indicadores não foram atualizados.",
+			"fallback": "Falha ao carregar os indicadores.",
+			"retry": "Tentar novamente"
+		},
+		"loading": "Carregando o desempenho das suas lojas…",
+		"flow": {
+			"eyebrow": "Fluxo da loja · hoje",
+			"unit": "cupons fiscais",
+			"allStores": "Todas as lojas",
+			"note": "Último valor informado por loja/data. Salvar novamente substitui o anterior.",
+			"insert": "Inserir fluxo da loja"
+		},
+		"flowDialog": {
+			"title": "Inserir fluxo da loja",
+			"description": "Informe o número de cupons fiscais emitidos pela loja no dia. Ele será a base para calcular a conversão do fluxo em impressões.",
+			"store": "Loja",
+			"storePlaceholder": "Selecione uma loja",
+			"day": "Data",
+			"coupons": "Quantidade de clientes / cupons fiscais",
+			"placeholder": "Ex.: 1420",
+			"loadingValue": "Consultando…",
+			"existing": "Já existe um valor para esta loja e data. Salvar substituirá o valor anterior, sem somar.",
+			"hint": "Cada cupom fiscal representa uma passagem pelo caixa; não identifica clientes únicos.",
+			"afterSave": " Após salvar, o painel exibirá esta loja e data.",
+			"loadError": "Não foi possível consultar o fluxo existente.",
+			"saveError": "Não foi possível salvar o fluxo.",
+			"saved": "Fluxo da loja salvo.",
+			"cancel": "Cancelar",
+			"save": "Salvar fluxo",
+			"saving": "Salvando…"
+		},
+		"kpi": {
+			"vsPrevious": "vs. período anterior",
+			"ofFlow": "do fluxo da loja",
+			"ofImpressions": "das impressões",
+			"flowIncomplete": "Informe o fluxo de todas as lojas/dias selecionados",
+			"flowZero": "Fluxo informado como zero",
+			"open": "Abrir",
+			"impressions": {
+				"title": "Impressões do Totem",
+				"tooltip": "Impressões ÷ cupons fiscais das mesmas lojas e datas. A taxa fica indisponível se o fluxo estiver incompleto ou zerado. Não confirma saída física do papel."
+			},
+			"newContacts": {
+				"title": "Novos Cadastros",
+				"tooltip": "Novos cadastros ÷ impressões do Totem. Contatos repetidos não são novos cadastros."
+			},
+			"declined": {
+				"title": "Impressões sem cadastro",
+				"tooltip": "Impressões com resposta NÃO ÷ total de impressões. Não inclui a opção JÁ SOU CADASTRADO nem jornadas antigas sem resposta."
+			},
+			"registered": {
+				"title": "Impressões já cadastrados",
+				"tooltip": "Impressões de quem escolheu JÁ SOU CADASTRADO ÷ total de impressões do Totem."
+			},
+			"activeOffers": {
+				"title": "Ofertas Ativas",
+				"note": "{items, plural, =0 {0 itens vigentes hoje} one {# item vigente hoje} other {# itens vigentes hoje}}",
+				"tooltip": "Promoções ativas hoje nas lojas selecionadas, independentemente do período histórico."
+			},
+			"stores": {
+				"title": "Lojas Monitoradas",
+				"note": "Lojas ativas na seleção",
+				"tooltip": "Lojas cadastradas e ativas nas configurações."
+			},
+			"kiosks": {
+				"title": "Totens Ativos",
+				"note": "Habilitados / cadastrados",
+				"tooltip": "Habilitação administrativa. Não indica conexão em tempo real. Simulações não são dispositivos físicos."
+			},
+			"base": {
+				"title": "Contatos Captados",
+				"tooltip": "Base CRM não excluída das lojas selecionadas, acumulada até o último dia do período; inclui outras origens do CRM."
+			}
+		},
+		"evolution": {
+			"title": "Evolução de impressões e cadastros",
+			"details": "Ver detalhes →",
+			"impressions": "Impressões",
+			"newContacts": "Novos cadastros",
+			"empty": "Sem movimento no período"
+		},
+		"funnel": {
+			"title": "Funil de conversão do Totem",
+			"impressions": "Impressões",
+			"answered": "Responderam",
+			"accepted": "Aceitaram cadastro",
+			"newContacts": "Novos contatos",
+			"footnote": "{count} respostas “Já sou cadastrado”. Cadastros históricos podem não ter vínculo individual com a impressão."
+		},
+		"ranking": {
+			"title": "Desempenho por loja",
+			"seeAll": "Ver todas →",
+			"filter": "Filtrar {name}",
+			"emptyTitle": "Sua rede começa aqui",
+			"emptyText": "Cadastre uma loja para acompanhar resultados.",
+			"emptyAction": "Começar agora →"
+		},
+		"behavior": {
+			"title": "Comportamento dos clientes",
+			"info": "Distribuição das respostas que antecedem a impressão. Jornadas sem resposta aparecem separadamente.",
+			"answers": "respostas",
+			"accepted": "Aceitaram cadastro",
+			"registered": "Já cadastrados",
+			"declined": "Não quiseram cadastrar",
+			"unanswered": "Sem resposta"
+		},
+		"insights": {
+			"title": "Top insights e ações recomendadas",
+			"emptyTitle": "Pronto para gerar resultados",
+			"emptyText": "Publique ofertas e teste uma impressão na Simulação Totem.",
+			"emptyAction": "Começar agora →"
+		},
+		"hours": {
+			"title": "Interações por horário",
+			"info": "Solicitações de impressão agrupadas pela hora de Brasília, inclusive as que não tiveram resposta de cadastro.",
+			"tooltip": "{hour}h · {count} impressões",
+			"footnote": "Solicitações de impressão · horário de Brasília"
+		},
+		"heatmap": {
+			"title": "Engajamento por dia e loja",
+			"info": "Total de solicitações por dia da semana, somando o período selecionado.",
+			"cell": "{store} · {weekday}: {count} impressões",
+			"low": "Baixo",
+			"high": "Alto",
+			"empty": "Cadastre suas lojas para acompanhar o engajamento."
+		},
+		"details": {
+			"title": "Resultados do período",
+			"subtitle": "{from} a {to} · {store}",
+			"day": "Dia",
+			"store": "Loja",
+			"impressions": "Impressões",
+			"newContacts": "Novos cadastros",
+			"activeOffers": "Ofertas vigentes",
+			"byDay": "Por dia",
+			"byStore": "Por loja",
+			"export": "Exportar comparação por loja"
+		},
+		"performance": {
+			"store": "Loja",
+			"from": "De",
+			"to": "Até",
+			"origin": "Origem",
+			"hint": "Datas e horários de Brasília",
+			"invalidRange": "Escolha um intervalo válido de até 366 dias.",
+			"loading": "Atualizando indicadores…",
+			"impressions": "Impressões",
+			"impressionsNote": "Solicitações no período",
+			"newContacts": "Novos cadastros",
+			"newContactsNote": "Captados pelo Totem",
+			"conversion": "Conversão",
+			"conversionNote": "Cadastros ÷ impressões",
+			"evolution": "Evolução de impressões e cadastros",
+			"contacts": "Cadastros",
+			"noRecords": "Sem registros para este filtro."
+		},
+		"storesPerformance": {
+			"stores": "Lojas na seleção",
+			"storesNote": "Unidades ativas",
+			"tableTitle": "Desempenho por loja",
+			"units": "{count, plural, =0 {0 unidades} one {# unidade} other {# unidades}}",
+			"store": "Loja",
+			"kiosks": "Totens",
+			"actions": "Ações",
+			"edit": "Editar →",
+			"empty": "Nenhuma loja ativa. Cadastre sua primeira unidade para acompanhar o desempenho.",
+			"impressionsByStore": "Impressões por loja",
+			"contactsByStore": "Novos cadastros por loja",
+			"distribution": "Distribuição das impressões",
+			"impressionsUnit": "impressões"
+		},
+		"kiosksPerformance": {
+			"installed": "Totens instalados",
+			"installedNote": "Dispositivos cadastrados",
+			"enabled": "Totens habilitados",
+			"enabledNote": "Habilitação administrativa",
+			"myKiosks": "Meus Totens",
+			"devices": "{count, plural, =0 {0 dispositivos} one {# dispositivo} other {# dispositivos}}",
+			"autoRefresh": "Atualização automática a cada 30 segundos. Habilitação e última comunicação aparecem separadamente.",
+			"active": "Habilitado",
+			"inactive": "Inativo",
+			"pending": "Aguardando habilitação",
+			"lastSeen": "Última comunicação: {value}",
+			"noRecord": "Sem registro",
+			"rowStats": "{impressions} impressões · {contacts} novos cadastros",
+			"empty": "Nenhum Totem cadastrado. Use Novo Totem / gerenciar para começar.",
+			"impressionsByKiosk": "Impressões por Totem",
+			"contactsByKiosk": "Novos contatos por Totem",
+			"unattributed": "{count} impressões sem dispositivo identificado no período. Simulações antigas não podem ser atribuídas a um Totem com segurança.",
+			"recent": "Atividades recentes",
+			"recentSimulation": "Impressão na simulação",
+			"recentStation": "Solicitação de impressão",
+			"recentEmpty": "Sem atividades no período.",
+			"attention": "Atenção à operação",
+			"inactiveCount": "{count, plural, =0 {0 Totens inativos.} one {# Totem inativo.} other {# Totens inativos.}}",
+			"attentionNote": "Sem telemetria de papel, conectividade contínua ou manutenção. Confira o equipamento na loja."
+		}
+	}
+}

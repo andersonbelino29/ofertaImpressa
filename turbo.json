@@ -1,0 +1,109 @@
+{
+	"$schema": "https://turbo.build/schema.json",
+	"ui": "tui",
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": [
+				"dist/**",
+				"out/**",
+				".next/**",
+				"!.next/cache/**",
+				"android/app/build/outputs/**"
+			]
+		},
+		"android:sync": {
+			"dependsOn": ["build"],
+			"cache": false
+		},
+		"android:apk": {
+			"dependsOn": ["android:sync"],
+			"cache": false,
+			"outputs": ["android/app/build/outputs/**"]
+		},
+		"android:release": {
+			"dependsOn": ["android:sync"],
+			"cache": false,
+			"outputs": ["android/app/build/outputs/**"]
+		},
+		"android:dev": {
+			"cache": false,
+			"persistent": true
+		},
+		"lint": {
+			"dependsOn": ["^lint"]
+		},
+		"check-types": {
+			"dependsOn": ["^check-types"]
+		},
+		"test": {
+			"dependsOn": ["^check-types"],
+			"inputs": ["$TURBO_DEFAULT$"],
+			"outputs": ["node_modules/.cache/coverage/**"]
+		},
+		"test:integration": {
+			"cache": false
+		},
+		"dev": {
+			"cache": false,
+			"persistent": true
+		},
+		"db:push": {
+			"cache": false,
+			"interactive": true
+		},
+		"db:generate": {
+			"cache": false,
+			"interactive": true
+		},
+		"db:migrate": {
+			"cache": false,
+			"interactive": true
+		},
+		"db:studio": {
+			"cache": false,
+			"persistent": true
+		}
+	},
+	"globalEnv": [
+		"BETTER_AUTH_SECRET",
+		"BETTER_AUTH_URL",
+		"CI",
+		"CORS_ORIGIN",
+		"DATABASE_URL",
+		"NEXT_PUBLIC_AUTH_URL",
+		"NEXT_PUBLIC_SERVER_URL",
+		"VITE_API_URL",
+		"VITE_APP_VERSION",
+		"NEXT_PUBLIC_API_URL",
+		"NEXT_PUBLIC_APP_VERSION",
+		"CAP_LIVE_RELOAD_URL",
+		"NODE_ENV",
+		"OTEL_EXPORTER_OTLP_ENDPOINT",
+		"OTEL_METRIC_EXPORT_INTERVAL",
+		"OTEL_SERVICE_NAME",
+		"OTEL_SERVICE_VERSION",
+		"REDIS_URL",
+		"VERCEL",
+		"VERCEL_ENV",
+		"VERCEL_PROJECT_PRODUCTION_URL",
+		"VERCEL_URL",
+		"_VARLOCK_ENV_KEY"
+	],
+	"globalDependencies": [".env*", "apps/*/.env*", "packages/*/.env*"],
+	"boundaries": {
+		"tags": {
+			"shared": {
+				"dependencies": {
+					"allow": ["shared"]
+				}
+			},
+			"context": {
+				"dependencies": {
+					"allow": ["shared", "context"]
+				}
+			}
+		}
+	}
+}

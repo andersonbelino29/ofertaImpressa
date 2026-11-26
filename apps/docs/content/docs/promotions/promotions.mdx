@@ -1,0 +1,63 @@
+---
+title: Promoções
+description: Publicar ofertas com vigência em uma ou várias lojas, replicar, inativar e reativar.
+---
+
+Uma **promoção** é um conjunto de produtos com preço e **vigência** (`startsOn` a
+`endsOn`) publicado em uma loja. Todas as promoções vigentes da loja são impressas
+juntas no Totem, agrupadas por categoria.
+
+Permissões: `promotion:read`, `promotion:create`, `promotion:update`, `promotion:delete`.
+
+## Publicar em várias lojas
+
+```bash
+curl http://localhost:3000/v1/promotions \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -d '{
+    "storeIds": ["<loja 1>", "<loja 2>"],
+    "name": "Ofertas da Semana",
+    "startsOn": "2026-11-10",
+    "endsOn": "2026-11-16",
+    "source": "manual",
+    "items": [
+      { "sku": "1001", "originalDescription": "PIC BOV RESF KG", "description": "Picanha Bovina Resfriada", "category": "acougue", "priceCents": 7990, "unit": "KG" },
+      { "description": "Cerveja Heineken Long Neck 330ml", "category": "bebidas", "priceCents": 599, "unit": "UN" }
+    ]
+  }'
+```
+
+- Uma promoção é criada **por loja**, todas na mesma transação e com o mesmo `groupId`:
+  ou publica em todas, ou em nenhuma. Loja inativa: "Loja não encontrada ou inativa."
+- `name` com pelo menos 3 caracteres; `endsOn` não pode ser antes de `startsOn`.
+- `items`: pelo menos 1; `priceCents` maior que zero; `unit` em maiúsculas (padrão `UN`).
+- `source`: `manual`, `spreadsheet` ou `erp_report`.
+
+### Categorias
+
+`acougue` (Açougue), `bebidas`, `hortifruti`, `padaria`, `mercearia`, `limpeza`,
+`frios_laticinios` (Frios e Laticínios), `bombonieri`, `outros`.
+
+## Situação (horário de Brasília)
+
+| Aba | `tab` | Regra |
+| --- | --- | --- |
+| Ativas | `active` | habilitada e `startsOn ≤ hoje ≤ endsOn` |
+| Programadas | `scheduled` | habilitada e começa depois de hoje |
+| Inativas | `inactive` | vencida ou inativada à mão |
+
+Promoções inativas continuam salvas até serem excluídas (não há limpeza automática).
+
+## Listar, editar e mudar a situação
+
+| Rota | O que faz |
+| --- | --- |
+| `GET /v1/promotions?tab=active&storeId=&search=` | lista da aba |
+| `GET /v1/promotions/summary?storeId=` | `{ active, scheduled, inactive, activeItems }` |
+| `GET /v1/promotions/:id` | a promoção com os itens e a loja |
+| `PATCH /v1/promotions/:id` | salva nome, vigência e itens; com `replicateToStoreIds` também cria ou atualiza a cópia nas outras lojas ("Oferta salva em N loja(s). A oferta original é mantida.") |
+| `POST /v1/promotions/:id/disable` | inativa |
+| `POST /v1/promotions/:id/enable` | reativa com nova vigência `{ startsOn, endsOn }` ("A data final não pode ser anterior à inicial.") |
+| `DELETE /v1/promotions/:id` | exclui definitivamente |
+
+Cada cópia é independente depois de criada: editar a de uma loja não muda as outras.

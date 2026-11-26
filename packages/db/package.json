@@ -1,0 +1,44 @@
+{
+	"name": "@offer-hub/db",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./schema": "./src/schema/index.ts",
+		"./schema/auth": "./src/schema/auth/index.ts",
+		"./health": "./src/health/ping-db.ts",
+		"./testing": "./src/testing/create-test-db.ts",
+		"./pagination": "./src/pagination/keyset.ts",
+		"./schema/store-network": "./src/schema/store-network/index.ts",
+		"./schema/kiosks": "./src/schema/kiosks/index.ts",
+		"./schema/promotions": "./src/schema/promotions/index.ts",
+		"./schema/crm": "./src/schema/crm/index.ts",
+		"./schema/communication": "./src/schema/communication/index.ts",
+		"./schema/analytics": "./src/schema/analytics/index.ts",
+		"./schema/billing": "./src/schema/billing/index.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit",
+		"test": "bun test --timeout 30000 && bun ../../tooling/coverage-gate.ts --min 90 --exclude src/schema/",
+		"db:push": "bun --bun drizzle-kit push",
+		"db:generate": "bun --bun drizzle-kit generate",
+		"db:migrate:deploy": "bun src/migrate/main.ts",
+		"db:studio": "bun --bun drizzle-kit studio",
+		"db:migrate": "bun --bun drizzle-kit migrate",
+		"build:migrator": "bun build src/migrate/main.ts --target bun --outfile dist/migrate.js --external pg-native"
+	},
+	"dependencies": {
+		"@offer-hub/kernel": "workspace:*",
+		"drizzle-orm": "catalog:",
+		"pg": "^8.23.0",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@offer-hub/config": "workspace:*",
+		"@electric-sql/pglite": "^0.5.8",
+		"@types/bun": "catalog:",
+		"@types/pg": "^8.23.1",
+		"drizzle-kit": "1.0.0-rc.4",
+		"typescript": "catalog:",
+		"varlock": "catalog:"
+	}
+}

@@ -1,0 +1,246 @@
+{
+	"Kiosks": {
+		"meta": {
+			"title": "Tótems",
+			"description": "Tu operación, tus dispositivos y la experiencia del cliente.",
+			"newTitle": "Nuevo tótem",
+			"editTitle": "Editar tótem",
+			"detailTitle": "Tótem",
+			"storeLayoutTitle": "Estándar visual de la tienda",
+			"kioskLayoutTitle": "Diseño del tótem",
+			"simulateTitle": "Simulación del tótem"
+		},
+		"status": {
+			"pending_activation": "Esperando activación",
+			"active": "Habilitado",
+			"inactive": "Inactivo"
+		},
+		"plans": {
+			"monthly": "Plan mensual",
+			"annual": "Plan anual"
+		},
+		"payments": {
+			"pix": "PIX",
+			"credit_card": "Tarjeta de crédito",
+			"debit_card": "Tarjeta de débito"
+		},
+		"orientations": {
+			"vertical": "Vertical",
+			"horizontal": "Horizontal"
+		},
+		"styles": {
+			"classic": "Clásico · ofertas destacadas",
+			"minimal": "Esencial · fondo claro",
+			"contrast": "Impacto · fondo oscuro"
+		},
+		"list": {
+			"eyebrow": "GESTIÓN DE TU RED",
+			"title": "Tótems",
+			"description": "Tu operación, tus dispositivos y la experiencia del cliente.",
+			"simulate": "Simular tótem",
+			"new": "Nuevo tótem",
+			"storeLayout": "Estándar visual de la tienda",
+			"metrics": {
+				"total": "Tótems registrados",
+				"totalMeta": "Dispositivos registrados",
+				"active": "Tótems habilitados",
+				"activeMeta": "Habilitación administrativa",
+				"pending": "Esperando activación",
+				"pendingMeta": "Sin licencia y sin código",
+				"inactive": "Inactivos",
+				"inactiveMeta": "No operan hasta reactivarlos",
+				"share": "{share}% del total"
+			},
+			"devices": {
+				"title": "Mis tótems",
+				"count": "{count, plural, one {# dispositivo} other {# dispositivos}}",
+				"hint": "Actualización automática cada 30 segundos. La habilitación y la última comunicación se muestran por separado."
+			},
+			"search": "Buscar tótem",
+			"allStatuses": "Todos los estados",
+			"empty": {
+				"title": "Ningún tótem registrado",
+				"description": "Ningún tótem registrado. Usa Nuevo tótem para empezar.",
+				"filtered": "Ningún tótem con estos filtros.",
+				"clear": "Limpiar filtros"
+			},
+			"noStore": "Registra una tienda antes de registrar un tótem.",
+			"loadMore": "Cargar más"
+		},
+		"card": {
+			"lastSeen": "Última comunicación: {date}",
+			"never": "Sin registro",
+			"code": "Código {code}",
+			"noCode": "Código generado en la activación",
+			"configureLayout": "Configurar diseño",
+			"simulate": "Simular",
+			"edit": "Editar",
+			"view": "Ver",
+			"activate": "Activar tótem",
+			"inactivate": "Inactivar",
+			"reactivate": "Activar",
+			"delete": "Eliminar",
+			"more": "Más acciones",
+			"paper": "Papel de {width} mm",
+			"unknownStore": "Tienda no encontrada"
+		},
+		"statusChange": {
+			"inactivated": "Tótem inactivado.",
+			"activated": "Tótem habilitado.",
+			"inactivateTitle": "¿Inactivar {name}?",
+			"inactivateDescription": "El equipo deja de operar hasta que el tótem se active de nuevo. Se conserva el historial de impresiones.",
+			"confirm": "Inactivar",
+			"cancel": "Cancelar"
+		},
+		"delete": {
+			"title": "¿Eliminar {name}?",
+			"description": "El registro será eliminado. Solo los tótems esperando activación pueden eliminarse.",
+			"confirm": "SÍ, ELIMINAR",
+			"cancel": "NO",
+			"done": "Registro eliminado con éxito."
+		},
+		"activation": {
+			"title": "Activar tótem",
+			"description": "Licencia de prueba de {name}. El código permanente se genera al confirmar.",
+			"warning": "ENTORNO DE HOMOLOGACIÓN — no se realizará ningún cobro real en esta etapa.",
+			"plan": "Plan",
+			"payment": "Forma de pago",
+			"cancel": "Cancelar",
+			"confirm": "CONFIRMAR ACTIVACIÓN DE PRUEBA",
+			"confirming": "Activando…",
+			"done": "Tótem activado en homologación. Código generado: {code}",
+			"note": "Tótem activo significa habilitado, no conectado en tiempo real."
+		},
+		"install": {
+			"title": "Instalar en el equipo",
+			"description": "Abre la aplicación OfertaHub Totem en el equipo y usa un código de instalación. Es diferente del código permanente del tótem.",
+			"generate": "Generar código de instalación",
+			"generating": "Generando…",
+			"regenerate": "Generar un nuevo código",
+			"codeLabel": "Código de instalación",
+			"validUntil": "Válido hasta {time}. Un equipo por tótem.",
+			"copy": "Copiar código",
+			"copied": "Código copiado.",
+			"copyFailed": "Selecciona el código de arriba y cópialo manualmente.",
+			"release": "Liberar para cambio de equipo",
+			"releaseTitle": "¿Desvincular el equipo actual?",
+			"releaseDescription": "Dejará de operar hasta una nueva activación.",
+			"releaseConfirm": "Liberar equipo",
+			"releaseCancel": "Cancelar",
+			"released": "Equipo liberado. Genera un nuevo código de instalación.",
+			"linked": "Equipo vinculado el {date}",
+			"version": "versión {version}",
+			"notLinked": "Ningún equipo vinculado.",
+			"requiresActive": "Activa el tótem para generar el código de instalación."
+		},
+		"form": {
+			"newTitle": "Nuevo tótem",
+			"editTitle": "Editar tótem",
+			"newDescription": "Registra el dispositivo de la tienda. La activación (licencia) viene después.",
+			"editDescription": "Datos del dispositivo. El código del tótem no cambia.",
+			"sectionDevice": "Dispositivo",
+			"sectionHardware": "Impresora y pantalla",
+			"name": "Nombre del tótem",
+			"namePlaceholder": "Ej.: Tótem de la entrada",
+			"store": "Tienda (nombre comercial)",
+			"printerModel": "Modelo de impresora",
+			"screenInches": "Pulgadas del tótem",
+			"orientation": "Posición",
+			"orientationHint": "La pantalla del tótem siempre se muestra en vertical (9:16).",
+			"paperWidth": "Ancho del papel",
+			"paper": "{width} mm",
+			"code": "Código del tótem",
+			"codePending": "Se generará en la activación",
+			"note": "El tótem se creará esperando activación y sin código. El código se genera solo después de la activación/licencia.",
+			"cancel": "Cancelar",
+			"create": "Registrar tótem",
+			"save": "Guardar cambios",
+			"saving": "Guardando…",
+			"created": "Tótem registrado esperando activación.",
+			"saved": "Tótem guardado.",
+			"validation": {
+				"name": "Informa el nombre del tótem.",
+				"nameMax": "Usa hasta 40 caracteres.",
+				"store": "Selecciona la tienda.",
+				"inches": "Informa entre 7 y 100 pulgadas."
+			}
+		},
+		"detail": {
+			"back": "Volver a los tótems",
+			"device": "Dispositivo",
+			"license": "Licencia",
+			"fields": {
+				"store": "Tienda",
+				"code": "Código",
+				"status": "Estado",
+				"printer": "Impresora",
+				"screen": "Pantalla",
+				"orientation": "Posición",
+				"paper": "Papel",
+				"plan": "Plan",
+				"payment": "Pago",
+				"activatedAt": "Activado el",
+				"lastSeen": "Última comunicación",
+				"createdAt": "Registrado el"
+			},
+			"noLicense": "Sin licencia. Usa Activar tótem para habilitar el dispositivo."
+		},
+		"layout": {
+			"storeTitle": "Estándar visual de la tienda",
+			"storeDescription": "Configura el diseño usado por la simulación y por los dispositivos sin personalización propia.",
+			"kioskTitle": "Diseño del tótem",
+			"kioskDescription": "Personalización de este dispositivo.",
+			"back": "Volver a los tótems",
+			"selectStore": "Selecciona una tienda para editar el diseño.",
+			"noStore": "Registra una tienda para configurar el diseño del tótem.",
+			"editor": {
+				"identity": "Identidad del tótem",
+				"storeDefault": "Estándar de la tienda para la simulación y tótems sin diseño propio.",
+				"device": "Personalización de este dispositivo.",
+				"store": "Tienda",
+				"style": "Composición",
+				"title": "Título principal",
+				"message": "Mensaje de bienvenida",
+				"button": "Texto del botón",
+				"primary": "Color principal",
+				"secondary": "Color de apoyo",
+				"colorsHint": "Los colores personalizan el tótem con la identidad de la tienda. El resto de la pantalla usa los mismos componentes del equipo.",
+				"useStoreColors": "Usar colores de la tienda",
+				"logo": "Logo de la tienda",
+				"logoHint": "PNG, JPEG o WEBP. Sin logo propio, el tótem usa el logo de la tienda.",
+				"upload": "Subir logo",
+				"uploading": "Subiendo…",
+				"logoUploaded": "Logo subido. Guarda el diseño para aplicarlo.",
+				"useStoreLogo": "Usar el logo predeterminado de la tienda",
+				"save": "Guardar diseño del tótem",
+				"saving": "Guardando…",
+				"saved": "Diseño guardado. El tótem recibe el cambio en la próxima actualización.",
+				"required": "Completa el título y el botón.",
+				"max": "Usa hasta {max} caracteres.",
+				"color": "Usa un color en el formato #RRGGBB.",
+				"chars": "{count}/{max}",
+				"preview": "Vista previa del diseño",
+				"previewCaption": "Vista previa visual del diseño",
+				"simulate": "Simular tótem",
+				"source": {
+					"kiosk": "Diseño propio de este tótem",
+					"store": "Usando el estándar de la tienda",
+					"default": "Usando los colores de la tienda y los textos predeterminados"
+				}
+			}
+		},
+		"simulate": {
+			"title": "Simulación del tótem",
+			"description": "Vista previa de las ofertas vigentes. No depende de un tótem físico registrado.",
+			"store": "Simular tienda",
+			"kiosk": "Tótem de la simulación",
+			"storeDefault": "Estándar de la tienda · sin dispositivo",
+			"frameTitle": "Simulación vertical del tótem",
+			"noStore": "Registra una tienda para usar la simulación",
+			"noStoreDescription": "La simulación usa la identidad visual y las promociones vigentes de la tienda elegida.",
+			"restart": "Reiniciar simulación",
+			"layout": "Configurar diseño",
+			"hint": "Las impresiones de la simulación se registran con el origen Simulación y los registros con el origen Simulación Tótem."
+		}
+	}
+}

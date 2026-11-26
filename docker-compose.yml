@@ -1,0 +1,220 @@
+# Local environment for offer-hub.
+#
+#   bun run infra:up              postgres + redis + grafana (default — run the apps with `bun run dev`)
+#   bun run stack:up              infra + every app in containers
+#   bun run stack:up api-auth     infra + only the listed app(s) (and what they depend on)
+#   bun run stack:down            stop everything, keep data
+#   bun run stack:destroy         stop everything and DELETE volumes (db, redis, grafana)
+#
+# Infra services have no profile, so they always start. Apps live in the
+# `apps` profile; each app's Dockerfile stays in its own folder.
+# Optional overrides go in a root `.env` (see `.env.example`).
+
+name: offer-hub
+
+x-healthcheck-timing: &healthcheck-timing
+  interval: 10s
+  timeout: 5s
+  retries: 5
+  start_period: 10s
+
+x-api-environment: &api-environment
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-local-dev-secret-change-me-0123456789abcdef}
+  BETTER_AUTH_URL: http://localhost:3002
+  CORS_ORIGIN: http://localhost:3001
+  DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-password}@postgres:5432/offer-hub
+  REDIS_URL: redis://redis:6379
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel:4318
+
+x-api-build-secrets: &api-build-secrets
+  - platform_env
+  - api_platform_env
+  - api_auth_env
+
+x-api-depends-on: &api-depends-on
+  postgres:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+  otel:
+    condition: service_started
+  db-migrate:
+    condition: service_completed_successfully
+
+services:
+  # ───────────────────────────── infra (always) ─────────────────────────────
+
+  postgres:
+    image: postgres:18
+    container_name: offer-hub-postgres
+    environment:
+      POSTGRES_DB: offer-hub
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d offer-hub"]
+      <<: *healthcheck-timing
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: offer-hub-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      <<: *healthcheck-timing
+    restart: unless-stopped
+
+  otel:
+    image: grafana/otel-lgtm:0.34.0
+    container_name: offer-hub-grafana
+    ports:
+      - "3300:3000" # Grafana UI
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /otel-lgtm/grafana/conf/provisioning/dashboards/custom/ofertahub-apis.json
+      GF_UNIFIED_ALERTING_ENABLED: "true"
+    volumes:
+      - grafana_data:/data
+      - ./.infra/otelcol-config.yaml:/otel-lgtm/otelcol-config.yaml:ro
+      - ./.infra/grafana/dashboards-provisioning.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/custom.yaml:ro
+      - ./.infra/grafana/dashboards:/otel-lgtm/grafana/conf/provisioning/dashboards/custom:ro
+      - ./.infra/grafana/alerting:/otel-lgtm/grafana/conf/provisioning/alerting:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:3000/api/health | grep -q ok"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+    restart: unless-stopped
+
+  # ───────────────────────────── apps (profile: apps) ─────────────────────────────
+
+  db-migrate:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: packages/db/Dockerfile
+    image: offer-hub-migrator
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-password}@postgres:5432/offer-hub
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api-auth:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: apps/api-auth/Dockerfile
+      secrets: *api-build-secrets
+    container_name: offer-hub-api-auth
+    init: true
+    ports:
+      - "3002:3002"
+    env_file:
+      - path: apps/api-auth/.env
+        required: false
+    environment:
+      <<: *api-environment
+      OTEL_SERVICE_NAME: platform-auth
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://localhost:3002/ready').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      <<: *healthcheck-timing
+    depends_on: *api-depends-on
+    restart: unless-stopped
+
+  api-platform:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: apps/api-platform/Dockerfile
+      secrets: *api-build-secrets
+    container_name: offer-hub-api-platform
+    init: true
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: apps/api-platform/.env
+        required: false
+    environment:
+      <<: *api-environment
+      OTEL_SERVICE_NAME: platform-api
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://localhost:3000/ready').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      <<: *healthcheck-timing
+    depends_on: *api-depends-on
+    restart: unless-stopped
+
+  worker:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+      secrets: *api-build-secrets
+    container_name: offer-hub-worker
+    init: true
+    env_file:
+      - path: apps/worker/.env
+        required: false
+    environment:
+      <<: *api-environment
+      OTEL_SERVICE_NAME: platform-worker
+    depends_on: *api-depends-on
+    restart: unless-stopped
+
+  platform:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: apps/platform/Dockerfile
+      secrets:
+        - platform_env
+      args:
+        NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+        NEXT_PUBLIC_AUTH_URL: http://localhost:3002
+    container_name: offer-hub-web
+    init: true
+    ports:
+      - "3001:3001"
+    env_file:
+      - path: apps/platform/.env
+        required: false
+    environment:
+      SERVER_URL: http://api-platform:3000
+      NEXT_PUBLIC_SERVER_URL: http://api-platform:3000
+      NEXT_PUBLIC_AUTH_URL: http://api-auth:3002
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      <<: *healthcheck-timing
+    depends_on:
+      api-platform:
+        condition: service_healthy
+      api-auth:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  grafana_data:
+
+secrets:
+  platform_env:
+    file: apps/platform/.env
+  api_platform_env:
+    file: apps/api-platform/.env
+  api_auth_env:
+    file: apps/api-auth/.env

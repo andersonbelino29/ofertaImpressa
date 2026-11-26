@@ -1,0 +1,52 @@
+---
+title: Importar planilha ou relatório do ERP
+description: Transformar uma planilha ou o PDF do ERP em itens revisados, com a IA corrigindo os nomes.
+---
+
+As importações **não publicam nada**: devolvem itens para o usuário revisar e depois
+publicar com `POST /v1/promotions`. Permissão: `promotion:create`.
+
+## Planilha (.xlsx, .xls, .csv — até 5 MB)
+
+```bash
+curl http://localhost:3000/v1/promotions/imports/spreadsheet \
+  -H "authorization: Bearer $TOKEN" -F "file=@ofertas.xlsx"
+```
+
+Modelo: `CODIGO | DESCRICAO | SETOR | PRECO | UNIDADE` (baixe em **Promoções › Baixar
+planilha modelo**). Os cabeçalhos são reconhecidos sem diferenciar maiúsculas e acentos:
+
+| Coluna | Reconhecida por | Sem a coluna |
+| --- | --- | --- |
+| descrição | `desc`, `produto`, `item`, `nome` | primeira coluna |
+| preço | `preco`, `valor`, `oferta` (aceita `R$ 1.234,56`) | segunda coluna |
+| código | `sku`, `cod` | número da linha |
+| unidade | `unid`, `und`, `medida` | `UN` |
+| setor | `setor`, `categoria`, `depart` | categoria adivinhada pela descrição (padrão Mercearia) |
+
+Linhas sem descrição são ignoradas. A resposta traz `items` normalizados, `provider`
+(`gemini` ou `local`), `model` e `warning` quando a IA não pôde ser usada.
+
+## Relatório do ERP em PDF (até 15 MB)
+
+```bash
+curl http://localhost:3000/v1/promotions/imports/erp-report \
+  -H "authorization: Bearer $TOKEN" -F "file=@planejamento.pdf"
+```
+
+Lê o relatório "Planejamento de promoções" (um bloco por `PROMOÇÃO:`) com a IA e devolve
+`promotions: [{ name, startsOn, endsOn, items }]`. Itens sem descrição ou com preço zero
+são descartados. Precisa de `GEMINI_API_KEY`; sem ela, `503` "IA não configurada…".
+Nada encontrado: `422` "Nenhuma promoção foi identificada no relatório."
+
+## Normalizar descrições
+
+`POST /v1/promotions/normalize` com `{ "items": [...] }` reescreve as descrições em
+português claro (`CERV HEIN LN 330ML` → `Cerveja Heineken Long Neck 330ml`) e corrige a
+categoria quando é evidente.
+
+<Callout type="info">
+A IA recebe só o código, a descrição e a categoria. **Preço, unidade, código e descrição
+original sempre vêm do arquivo**, nunca da IA. Sem chave configurada, um normalizador
+local (dicionário de abreviações) é usado e a resposta avisa em `warning`.
+</Callout>

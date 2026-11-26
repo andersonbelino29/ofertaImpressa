@@ -1,0 +1,246 @@
+{
+	"Kiosks": {
+		"meta": {
+			"title": "Totens",
+			"description": "Sua operação, seus dispositivos e a experiência do cliente.",
+			"newTitle": "Novo Totem",
+			"editTitle": "Editar Totem",
+			"detailTitle": "Totem",
+			"storeLayoutTitle": "Padrão visual da loja",
+			"kioskLayoutTitle": "Layout do Totem",
+			"simulateTitle": "Simulação Totem"
+		},
+		"status": {
+			"pending_activation": "Aguardando ativação",
+			"active": "Habilitado",
+			"inactive": "Inativo"
+		},
+		"plans": {
+			"monthly": "Plano Mensal",
+			"annual": "Plano Anual"
+		},
+		"payments": {
+			"pix": "PIX",
+			"credit_card": "Cartão de crédito",
+			"debit_card": "Cartão de débito"
+		},
+		"orientations": {
+			"vertical": "Vertical",
+			"horizontal": "Horizontal"
+		},
+		"styles": {
+			"classic": "Clássico · destaque nas ofertas",
+			"minimal": "Essencial · fundo claro",
+			"contrast": "Impacto · fundo escuro"
+		},
+		"list": {
+			"eyebrow": "GESTÃO DA SUA REDE",
+			"title": "Totens",
+			"description": "Sua operação, seus dispositivos e a experiência do cliente.",
+			"simulate": "Simular Totem",
+			"new": "Novo Totem",
+			"storeLayout": "Padrão visual da loja",
+			"metrics": {
+				"total": "Totens cadastrados",
+				"totalMeta": "Dispositivos cadastrados",
+				"active": "Totens habilitados",
+				"activeMeta": "Habilitação administrativa",
+				"pending": "Aguardando ativação",
+				"pendingMeta": "Sem licença e sem código",
+				"inactive": "Inativos",
+				"inactiveMeta": "Não operam até reativar",
+				"share": "{share}% do total"
+			},
+			"devices": {
+				"title": "Meus Totens",
+				"count": "{count, plural, one {# dispositivo} other {# dispositivos}}",
+				"hint": "Atualização automática a cada 30 segundos. Habilitação e última comunicação aparecem separadamente."
+			},
+			"search": "Buscar Totem",
+			"allStatuses": "Todas as situações",
+			"empty": {
+				"title": "Nenhum Totem cadastrado",
+				"description": "Nenhum Totem cadastrado. Use Novo Totem para começar.",
+				"filtered": "Nenhum Totem com esses filtros.",
+				"clear": "Limpar filtros"
+			},
+			"noStore": "Cadastre uma loja antes de cadastrar um Totem.",
+			"loadMore": "Carregar mais"
+		},
+		"card": {
+			"lastSeen": "Última comunicação: {date}",
+			"never": "Sem registro",
+			"code": "Código {code}",
+			"noCode": "Código gerado na ativação",
+			"configureLayout": "Configurar layout",
+			"simulate": "Simular",
+			"edit": "Editar",
+			"view": "Visualizar",
+			"activate": "Ativar Totem",
+			"inactivate": "Inativar",
+			"reactivate": "Ativar",
+			"delete": "Excluir",
+			"more": "Mais ações",
+			"paper": "Papel {width} mm",
+			"unknownStore": "Loja não encontrada"
+		},
+		"statusChange": {
+			"inactivated": "Totem inativado.",
+			"activated": "Totem habilitado.",
+			"inactivateTitle": "Inativar {name}?",
+			"inactivateDescription": "O equipamento deixa de operar até o Totem ser ativado novamente. O histórico de impressões é mantido.",
+			"confirm": "Inativar",
+			"cancel": "Cancelar"
+		},
+		"delete": {
+			"title": "Excluir {name}?",
+			"description": "O cadastro será removido. Só Totens aguardando ativação podem ser excluídos.",
+			"confirm": "SIM, EXCLUIR",
+			"cancel": "NÃO",
+			"done": "Cadastro excluído com sucesso."
+		},
+		"activation": {
+			"title": "Ativar Totem",
+			"description": "Licença de teste de {name}. O código permanente é gerado na confirmação.",
+			"warning": "AMBIENTE DE HOMOLOGAÇÃO — nenhuma cobrança real será realizada nesta etapa.",
+			"plan": "Plano",
+			"payment": "Forma de pagamento",
+			"cancel": "Cancelar",
+			"confirm": "CONFIRMAR ATIVAÇÃO DE TESTE",
+			"confirming": "Ativando…",
+			"done": "Totem ativado em homologação. Código gerado: {code}",
+			"note": "Totem ativo significa habilitado, não conectado em tempo real."
+		},
+		"install": {
+			"title": "Instalar no equipamento",
+			"description": "Abra o aplicativo OfertaHub Totem no equipamento e use um código de instalação. É diferente do código permanente do Totem.",
+			"generate": "Gerar código de instalação",
+			"generating": "Gerando…",
+			"regenerate": "Gerar novo código",
+			"codeLabel": "Código de instalação",
+			"validUntil": "Válido até {time}. Um equipamento por Totem.",
+			"copy": "Copiar código",
+			"copied": "Código copiado.",
+			"copyFailed": "Selecione o código acima e copie manualmente.",
+			"release": "Liberar para troca de equipamento",
+			"releaseTitle": "Desvincular o equipamento atual?",
+			"releaseDescription": "Ele deixará de operar até uma nova ativação.",
+			"releaseConfirm": "Liberar equipamento",
+			"releaseCancel": "Cancelar",
+			"released": "Equipamento liberado. Gere um novo código de instalação.",
+			"linked": "Equipamento vinculado em {date}",
+			"version": "versão {version}",
+			"notLinked": "Nenhum equipamento vinculado.",
+			"requiresActive": "Ative o Totem para gerar o código de instalação."
+		},
+		"form": {
+			"newTitle": "Novo Totem",
+			"editTitle": "Editar Totem",
+			"newDescription": "Cadastre o dispositivo da loja. A ativação (licença) vem depois.",
+			"editDescription": "Dados do dispositivo. O código do Totem não muda.",
+			"sectionDevice": "Dispositivo",
+			"sectionHardware": "Impressora e tela",
+			"name": "Nome do Totem",
+			"namePlaceholder": "Ex.: Totem da entrada",
+			"store": "Loja (Nome Fantasia)",
+			"printerModel": "Modelo da impressora",
+			"screenInches": "Polegadas do Totem",
+			"orientation": "Posição",
+			"orientationHint": "A tela do Totem é sempre exibida na vertical (9:16).",
+			"paperWidth": "Largura do papel",
+			"paper": "{width} mm",
+			"code": "Código do Totem",
+			"codePending": "Será gerado na ativação",
+			"note": "O Totem será criado aguardando ativação e sem código. O código será gerado somente após a ativação/licenciamento.",
+			"cancel": "Cancelar",
+			"create": "Cadastrar Totem",
+			"save": "Salvar alterações",
+			"saving": "Salvando…",
+			"created": "Totem cadastrado aguardando ativação.",
+			"saved": "Totem salvo.",
+			"validation": {
+				"name": "Informe o nome do Totem.",
+				"nameMax": "Use até 40 caracteres.",
+				"store": "Selecione a loja.",
+				"inches": "Informe entre 7 e 100 polegadas."
+			}
+		},
+		"detail": {
+			"back": "Voltar aos Totens",
+			"device": "Dispositivo",
+			"license": "Licença",
+			"fields": {
+				"store": "Loja",
+				"code": "Código",
+				"status": "Situação",
+				"printer": "Impressora",
+				"screen": "Tela",
+				"orientation": "Posição",
+				"paper": "Papel",
+				"plan": "Plano",
+				"payment": "Pagamento",
+				"activatedAt": "Ativado em",
+				"lastSeen": "Última comunicação",
+				"createdAt": "Cadastrado em"
+			},
+			"noLicense": "Sem licença. Use Ativar Totem para habilitar o dispositivo."
+		},
+		"layout": {
+			"storeTitle": "Padrão visual da loja",
+			"storeDescription": "Configure o layout usado pela simulação e pelos dispositivos sem personalização própria.",
+			"kioskTitle": "Layout do Totem",
+			"kioskDescription": "Personalização deste dispositivo.",
+			"back": "Voltar aos Totens",
+			"selectStore": "Selecione uma loja para editar o layout.",
+			"noStore": "Cadastre uma loja para configurar o layout do Totem.",
+			"editor": {
+				"identity": "Identidade do Totem",
+				"storeDefault": "Padrão da loja para a simulação e totens sem layout próprio.",
+				"device": "Personalização deste dispositivo.",
+				"store": "Loja",
+				"style": "Composição",
+				"title": "Título principal",
+				"message": "Mensagem de abertura",
+				"button": "Texto do botão",
+				"primary": "Cor principal",
+				"secondary": "Cor de apoio",
+				"colorsHint": "As cores personalizam o Totem com a identidade da loja. O restante da tela usa os mesmos componentes do equipamento.",
+				"useStoreColors": "Usar cores da loja",
+				"logo": "Logo da loja",
+				"logoHint": "PNG, JPEG ou WEBP. Sem logo própria, o Totem usa a logo da loja.",
+				"upload": "Enviar logo",
+				"uploading": "Enviando…",
+				"logoUploaded": "Logo enviada. Salve o layout para aplicar.",
+				"useStoreLogo": "Usar logo padrão da loja",
+				"save": "Salvar layout do Totem",
+				"saving": "Salvando…",
+				"saved": "Layout salvo. O Totem recebe a alteração na próxima atualização.",
+				"required": "Preencha o título e o botão.",
+				"max": "Use até {max} caracteres.",
+				"color": "Use uma cor no formato #RRGGBB.",
+				"chars": "{count}/{max}",
+				"preview": "Prévia do layout",
+				"previewCaption": "Prévia visual do layout salvo",
+				"simulate": "Simular Totem",
+				"source": {
+					"kiosk": "Layout próprio deste Totem",
+					"store": "Usando o padrão da loja",
+					"default": "Usando as cores da loja e os textos padrão"
+				}
+			}
+		},
+		"simulate": {
+			"title": "Simulação Totem",
+			"description": "Pré-visualização das ofertas vigentes. Não depende de um Totem físico cadastrado.",
+			"store": "Simular loja",
+			"kiosk": "Totem da simulação",
+			"storeDefault": "Padrão da loja · sem dispositivo",
+			"frameTitle": "Simulação vertical do Totem",
+			"noStore": "Cadastre uma loja para usar a simulação",
+			"noStoreDescription": "A simulação utiliza a identidade visual e as promoções vigentes da loja escolhida.",
+			"restart": "Reiniciar simulação",
+			"layout": "Configurar layout",
+			"hint": "As impressões da simulação são registradas com a origem Simulação e os cadastros com a origem Simulação Totem."
+		}
+	}
+}

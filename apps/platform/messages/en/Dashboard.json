@@ -1,0 +1,226 @@
+{
+	"Dashboard": {
+		"title": "Executive Dashboard",
+		"description": "Track the performance, engagement and conversion of your kiosks.",
+		"toolbar": {
+			"period": "Period",
+			"store": "Store",
+			"origin": "Print origin",
+			"from": "From",
+			"to": "To",
+			"maxDays": "Up to 366 days",
+			"invalidRange": "Select a valid range of up to 366 days.",
+			"refresh": "Refresh",
+			"export": "Export",
+			"exportError": "Could not export the indicators.",
+			"alerts": "See operational alerts",
+			"alertsTitle": "Operational alerts",
+			"alertsBody": "{stores} stores without active offers · {kiosks} inactive kiosks.",
+			"alertsLink": "See recommended actions →"
+		},
+		"status": {
+			"loading": "Updating indicators…",
+			"updated": "Updated at {time} · refreshes every 30s",
+			"offline": "Waiting for connection",
+			"range": "{from} to {to} · Brasília"
+		},
+		"loadError": {
+			"title": "The indicators were not updated.",
+			"fallback": "Failed to load the indicators.",
+			"retry": "Try again"
+		},
+		"loading": "Loading your stores' performance…",
+		"flow": {
+			"eyebrow": "Store traffic · today",
+			"unit": "fiscal receipts",
+			"allStores": "All stores",
+			"note": "Last value entered per store/date. Saving again replaces the previous one.",
+			"insert": "Enter store traffic"
+		},
+		"flowDialog": {
+			"title": "Enter store traffic",
+			"description": "Enter the number of fiscal receipts issued by the store on the day. It is the base to compute the traffic-to-print conversion.",
+			"store": "Store",
+			"storePlaceholder": "Select a store",
+			"day": "Date",
+			"coupons": "Number of customers / fiscal receipts",
+			"placeholder": "E.g.: 1420",
+			"loadingValue": "Checking…",
+			"existing": "There is already a value for this store and date. Saving will replace it, not add to it.",
+			"hint": "Each fiscal receipt is one checkout pass; it does not identify unique customers.",
+			"afterSave": " After saving, the dashboard shows this store and date.",
+			"loadError": "Could not check the existing traffic.",
+			"saveError": "Could not save the traffic.",
+			"saved": "Store traffic saved.",
+			"cancel": "Cancel",
+			"save": "Save traffic",
+			"saving": "Saving…"
+		},
+		"kpi": {
+			"vsPrevious": "vs. previous period",
+			"ofFlow": "of store traffic",
+			"ofImpressions": "of prints",
+			"flowIncomplete": "Enter the traffic of every selected store/day",
+			"flowZero": "Traffic entered as zero",
+			"open": "Open",
+			"impressions": {
+				"title": "Kiosk prints",
+				"tooltip": "Prints ÷ fiscal receipts of the same stores and dates. Unavailable when the traffic is incomplete or zero. Does not confirm the paper came out."
+			},
+			"newContacts": {
+				"title": "New sign-ups",
+				"tooltip": "New sign-ups ÷ kiosk prints. Repeated contacts are not new sign-ups."
+			},
+			"declined": {
+				"title": "Prints without sign-up",
+				"tooltip": "Prints answered NO ÷ total prints. Excludes ALREADY REGISTERED and old journeys without an answer."
+			},
+			"registered": {
+				"title": "Prints from registered customers",
+				"tooltip": "Prints from customers who chose ALREADY REGISTERED ÷ total kiosk prints."
+			},
+			"activeOffers": {
+				"title": "Active offers",
+				"note": "{items, plural, one {# item active today} other {# items active today}}",
+				"tooltip": "Promotions active today in the selected stores, regardless of the historical period."
+			},
+			"stores": {
+				"title": "Monitored stores",
+				"note": "Active stores in the selection",
+				"tooltip": "Stores registered and active in the settings."
+			},
+			"kiosks": {
+				"title": "Active kiosks",
+				"note": "Enabled / registered",
+				"tooltip": "Administrative enablement. Does not mean a live connection. Simulations are not physical devices."
+			},
+			"base": {
+				"title": "Captured contacts",
+				"tooltip": "Non-deleted CRM base of the selected stores, accumulated up to the last day of the period; includes other CRM origins."
+			}
+		},
+		"evolution": {
+			"title": "Prints and sign-ups over time",
+			"details": "See details →",
+			"impressions": "Prints",
+			"newContacts": "New sign-ups",
+			"empty": "No activity in the period"
+		},
+		"funnel": {
+			"title": "Kiosk conversion funnel",
+			"impressions": "Prints",
+			"answered": "Answered",
+			"accepted": "Accepted sign-up",
+			"newContacts": "New contacts",
+			"footnote": "{count} “Already registered” answers. Historical sign-ups may not be individually linked to the print."
+		},
+		"ranking": {
+			"title": "Performance by store",
+			"seeAll": "See all →",
+			"filter": "Filter {name}",
+			"emptyTitle": "Your network starts here",
+			"emptyText": "Register a store to track results.",
+			"emptyAction": "Get started →"
+		},
+		"behavior": {
+			"title": "Customer behavior",
+			"info": "Distribution of the answers before the print. Journeys without an answer appear separately.",
+			"answers": "answers",
+			"accepted": "Accepted sign-up",
+			"registered": "Already registered",
+			"declined": "Did not want to sign up",
+			"unanswered": "No answer"
+		},
+		"insights": {
+			"title": "Top insights and recommended actions",
+			"emptyTitle": "Ready to generate results",
+			"emptyText": "Publish offers and test a print in the Kiosk Simulation.",
+			"emptyAction": "Get started →"
+		},
+		"hours": {
+			"title": "Interactions by hour",
+			"info": "Print requests grouped by Brasília hour, including those without a sign-up answer.",
+			"tooltip": "{hour}h · {count} prints",
+			"footnote": "Print requests · Brasília time"
+		},
+		"heatmap": {
+			"title": "Engagement by day and store",
+			"info": "Total requests per weekday, summed over the selected period.",
+			"cell": "{store} · {weekday}: {count} prints",
+			"low": "Low",
+			"high": "High",
+			"empty": "Register your stores to track engagement."
+		},
+		"details": {
+			"title": "Period results",
+			"subtitle": "{from} to {to} · {store}",
+			"day": "Day",
+			"store": "Store",
+			"impressions": "Prints",
+			"newContacts": "New sign-ups",
+			"activeOffers": "Active offers",
+			"byDay": "By day",
+			"byStore": "By store",
+			"export": "Export comparison by store"
+		},
+		"performance": {
+			"store": "Store",
+			"from": "From",
+			"to": "To",
+			"origin": "Origin",
+			"hint": "Brasília dates and times",
+			"invalidRange": "Choose a valid range of up to 366 days.",
+			"loading": "Updating indicators…",
+			"impressions": "Prints",
+			"impressionsNote": "Requests in the period",
+			"newContacts": "New sign-ups",
+			"newContactsNote": "Captured by the kiosk",
+			"conversion": "Conversion",
+			"conversionNote": "Sign-ups ÷ prints",
+			"evolution": "Prints and sign-ups over time",
+			"contacts": "Sign-ups",
+			"noRecords": "No records for this filter."
+		},
+		"storesPerformance": {
+			"stores": "Stores in the selection",
+			"storesNote": "Active units",
+			"tableTitle": "Performance by store",
+			"units": "{count, plural, one {# unit} other {# units}}",
+			"store": "Store",
+			"kiosks": "Kiosks",
+			"actions": "Actions",
+			"edit": "Edit →",
+			"empty": "No active store. Register your first unit to track performance.",
+			"impressionsByStore": "Prints by store",
+			"contactsByStore": "New sign-ups by store",
+			"distribution": "Print distribution",
+			"impressionsUnit": "prints"
+		},
+		"kiosksPerformance": {
+			"installed": "Installed kiosks",
+			"installedNote": "Registered devices",
+			"enabled": "Enabled kiosks",
+			"enabledNote": "Administrative enablement",
+			"myKiosks": "My kiosks",
+			"devices": "{count, plural, one {# device} other {# devices}}",
+			"autoRefresh": "Refreshes automatically every 30 seconds. Enablement and last communication are shown separately.",
+			"active": "Enabled",
+			"inactive": "Inactive",
+			"pending": "Awaiting enablement",
+			"lastSeen": "Last communication: {value}",
+			"noRecord": "No record",
+			"rowStats": "{impressions} prints · {contacts} new sign-ups",
+			"empty": "No kiosk registered. Use New kiosk / manage to get started.",
+			"impressionsByKiosk": "Prints by kiosk",
+			"contactsByKiosk": "New contacts by kiosk",
+			"unattributed": "{count} prints without an identified device in the period. Old simulations cannot be safely attributed to a kiosk.",
+			"recent": "Recent activity",
+			"recentSimulation": "Print in the simulation",
+			"recentStation": "Print request",
+			"recentEmpty": "No activity in the period.",
+			"attention": "Operational attention",
+			"inactiveCount": "{count, plural, one {# inactive kiosk.} other {# inactive kiosks.}}",
+			"attentionNote": "No paper telemetry, continuous connectivity or maintenance. Check the equipment at the store."
+		}
+	}
+}

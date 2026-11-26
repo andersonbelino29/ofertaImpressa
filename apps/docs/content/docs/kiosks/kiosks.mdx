@@ -1,0 +1,52 @@
+---
+title: Totens
+description: Cadastro do Totem, habilitação (licença de homologação) e situação do equipamento.
+---
+
+O **Totem** é o quiosque da loja que imprime as ofertas do dia. Ele nasce **aguardando
+ativação**, sem código; ao ser **habilitado** ganha o código de licença e pode receber
+um equipamento ([estação](/docs/kiosks/station)).
+
+Permissões: `kiosk:read`, `kiosk:create`, `kiosk:update`, `kiosk:delete`.
+
+## Cadastrar
+
+```bash
+curl http://localhost:3000/v1/kiosks \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -d '{ "storeId": "<loja ativa>", "name": "Totem Entrada", "printerModel": "Epson TM-T20X", "screenInches": 15.6, "orientation": "vertical", "paperWidth": 80 }'
+```
+
+| Campo | Regra |
+| --- | --- |
+| `storeId` | loja ativa do mercado |
+| `name` | até 40 caracteres |
+| `printerModel` | `Epson TM-T20X` (padrão), `Elgin i9`, `Bematech MP-4200 TH` |
+| `screenInches` | 7 a 100 (padrão 15,6) |
+| `orientation` | `vertical` (padrão) ou `horizontal`; a tela é sempre desenhada em 9:16 |
+| `paperWidth` | `58` ou `80` mm (padrão 80), a bobina da impressora térmica |
+
+## Situação
+
+```
+pending_activation ──activate──▶ active ◀──status──▶ inactive
+```
+
+- **Habilitar** (licença de homologação, sem cobrança real):
+  `POST /v1/kiosks/:id/activate` com `{ "plan": "monthly" | "annual", "paymentMethod": "pix" | "credit_card" | "debit_card" }`.
+  Gera o `code` permanente (10 caracteres hexadecimais).
+- **Inativar / reativar**: `POST /v1/kiosks/:id/status` com `{ "status": "inactive" | "active" }`.
+  Um Totem inativo para de operar na próxima consulta do equipamento.
+- **Excluir** (`DELETE /v1/kiosks/:id`): só enquanto `pending_activation`; depois disso
+  `409` com `fix` para inativar.
+
+## Listar e consultar
+
+| Rota | O que faz |
+| --- | --- |
+| `GET /v1/kiosks?storeId=&status=&search=` | lista com `lastSeenAt` (última comunicação do equipamento) |
+| `GET /v1/kiosks/summary` | `{ total, active, pendingActivation, inactive }` |
+| `GET /v1/kiosks/:id` · `PATCH /v1/kiosks/:id` | consultar · alterar dados do cadastro |
+
+"Habilitado" é uma decisão administrativa; **não** significa que o equipamento está
+conectado agora. Para isso, olhe `lastSeenAt`.

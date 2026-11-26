@@ -1,0 +1,70 @@
+---
+title: API keys
+description: Gerar, usar, limitar e revogar chaves para integrações.
+---
+
+API keys servem para **integrações sem usuário** (ERP, BI, scripts agendados). O Totem **não** usa API key: ele tem a credencial própria do equipamento (veja [Estação do Totem](/docs/kiosks/station)).
+Cada chave pertence a uma organização e carrega as próprias permissões.
+
+| Prefixo | Pertence a | Age como |
+| --- | --- | --- |
+| `org_…` | a organização | a própria chave, com as permissões do **perfil** escolhido |
+| `usr_…` | um usuário | o dono da chave, limitado ao papel atual dele na organização |
+
+## Perfis
+
+| Perfil | Permissões | Use para |
+| --- | --- | --- |
+| `readonly` (padrão) | leitura de membros, empresas, lojas, Totens, promoções, contatos e indicadores | BI, conferência, sincronização de cadastro |
+| `standard` | tudo de um `admin`, **exceto** gerenciar API keys | integrações que cadastram ou alteram |
+
+## Gerar uma chave da organização
+
+Só **usuários** com `apiKey:create` (owner ou admin) geram chaves; uma API key
+não gera outra. O valor da chave aparece **uma única vez**: guarde-o num cofre.
+
+```bash
+curl http://localhost:3002/v1/organization/api-keys \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -d '{"name":"erp-integracao","profile":"readonly"}'
+```
+
+```json
+{
+  "data": {
+    "id": "0190…",
+    "name": "erp-integracao",
+    "key": "org_AbC…",
+    "start": "org_AbC",
+    "profile": "readonly",
+    "permissions": { "member": ["read"], "company": ["read"], "store": ["read"], "kiosk": ["read"], "promotion": ["read"], "contact": ["read"], "report": ["read"] }
+  },
+  "meta": { "requestId": "…", "traceId": "…" }
+}
+```
+
+## Usar a chave
+
+Envie no cabeçalho `x-api-key`, em qualquer API:
+
+```bash
+curl "http://localhost:3000/v1/promotions?tab=active" -H "x-api-key: org_AbC…"
+curl http://localhost:3002/v1/me -H "x-api-key: org_AbC…"
+```
+
+## Limites
+
+Cada chave tem **600 requisições por minuto**. Acima disso a resposta é
+`429 rate_limited` com o cabeçalho `Retry-After` (segundos).
+
+## Listar e revogar
+
+A gestão das chaves usa os endpoints do Better Auth na Auth API
+(seção **API Keys** em `http://localhost:3002/docs`): `GET /api/auth/api-key/list`
+e `POST /api/auth/api-key/delete` com `{ "keyId": "…" }`. Revogue a chave de uma
+integração desligada e gere outra quando trocar de fornecedor.
+
+<Callout type="warn">
+Nunca coloque uma API key no front-end nem num repositório. A chave dá acesso à
+organização inteira dentro das permissões do perfil.
+</Callout>

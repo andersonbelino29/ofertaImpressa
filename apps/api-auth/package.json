@@ -1,0 +1,31 @@
+{
+	"name": "api-auth",
+	"type": "module",
+	"main": "src/index.ts",
+	"scripts": {
+		"build": "tsdown",
+		"check-types": "tsc --noEmit",
+		"test": "bun test --timeout 30000 && bun ../../tooling/coverage-gate.ts --min 90",
+		"compile": "bun build --compile --no-compile-autoload-dotenv --minify --sourcemap --bytecode ./src/index.ts --outfile api-auth",
+		"dev": "bun run --hot src/index.ts",
+		"start": "bun run dist/index.mjs",
+		"env:generate": "varlock codegen",
+		"auth:generate": "varlock run -- bun x --bun auth@latest generate --config src/services.ts --output ../../packages/db/.generated/auth-schema.ts --yes"
+	},
+	"dependencies": {
+		"@offer-hub/auth": "workspace:*",
+		"@offer-hub/db": "workspace:*",
+		"@offer-hub/http": "workspace:*",
+		"@offer-hub/openapi": "workspace:*",
+		"@offer-hub/redis": "workspace:*",
+		"@offer-hub/telemetry": "workspace:*",
+		"elysia": "^1.4.30",
+		"varlock": "catalog:"
+	},
+	"devDependencies": {
+		"@offer-hub/config": "workspace:*",
+		"@types/bun": "catalog:",
+		"tsdown": "^0.23.0",
+		"typescript": "catalog:"
+	}
+}

@@ -1,0 +1,115 @@
+{
+	"Members": {
+		"page": {
+			"eyebrow": "ADMINISTRATION",
+			"title": "Users",
+			"description": "Who accesses your market's OfertaHub and what each person can do.",
+			"invite": "Invite user"
+		},
+		"roles": {
+			"adminDescription": "Manages stores, kiosks, promotions, contacts, users and settings.",
+			"memberDescription": "Publishes offers, updates contacts and the store flow. Doesn't delete or change settings."
+		},
+		"list": {
+			"title": "Market team",
+			"count": "{count, plural, =0 {No users} one {# user} other {# users}}",
+			"loading": "Loading users…",
+			"search": "Search by name or e-mail",
+			"columnUser": "User",
+			"columnRole": "Role",
+			"columnSince": "Since",
+			"columnActions": "Actions",
+			"you": "You",
+			"roleOf": "Role of {name}",
+			"actionsOf": "Actions for {name}",
+			"roleChanged": "{name} is now {role}.",
+			"remove": "Remove",
+			"removed": "{name} no longer has access to the market.",
+			"removeTitle": "Remove {name}?",
+			"removeDescription": "The person loses access to the market right away. You can invite them again later.",
+			"cancel": "Cancel",
+			"emptyTitle": "No users found",
+			"emptyDescription": "Review the search or invite someone to the team."
+		},
+		"invite": {
+			"title": "Invite user",
+			"description": "The person gets the invitation by e-mail and joins your market with the chosen role.",
+			"email": "E-mail",
+			"emailPlaceholder": "name@market.com",
+			"emailInvalid": "Enter a valid e-mail.",
+			"role": "Role",
+			"submit": "Send invitation",
+			"sending": "Sending…",
+			"cancel": "Cancel",
+			"sent": "Invitation sent to {email}."
+		},
+		"invitations": {
+			"title": "Pending invitations",
+			"description": "Waiting for the person to accept with the invited e-mail.",
+			"expires": "Expires on {date}",
+			"cancel": "Cancel invitation",
+			"canceled": "Invitation to {email} canceled."
+		},
+		"errors": {
+			"alreadyMember": "This person is already part of the market.",
+			"alreadyInvited": "There is already a pending invitation for this e-mail.",
+			"lastOwner": "The market needs at least one owner.",
+			"forbidden": "You don't have permission for this action.",
+			"generic": "We couldn't finish. Try again."
+		}
+	},
+	"ApiKeys": {
+		"page": {
+			"eyebrow": "ADMINISTRATION",
+			"title": "API keys",
+			"description": "Connect ERP, BI and other systems to your market's OfertaHub.",
+			"create": "New key",
+			"usage": "Send the key in the <code>{header}</code> header of API calls. Each key acts on behalf of the market, with the permissions of the chosen profile."
+		},
+		"profiles": {
+			"readonly": {
+				"label": "Read only",
+				"description": "Reads stores, kiosks, promotions, contacts and reports."
+			},
+			"standard": {
+				"label": "Standard",
+				"description": "Reads and changes the market's data, like an administrator. Doesn't create or revoke keys."
+			}
+		},
+		"list": {
+			"title": "Market keys",
+			"description": "Revoke any key that is no longer used right away.",
+			"emptyTitle": "No keys yet",
+			"emptyDescription": "Create a key to integrate OfertaHub with another system.",
+			"create": "Create key",
+			"createdAt": "Created on {date}",
+			"lastUsed": "Last used on {date}",
+			"neverUsed": "Not used yet",
+			"revoke": "Revoke",
+			"revokeTitle": "Revoke the key {name}?",
+			"revokeDescription": "Systems using this key stop accessing OfertaHub immediately.",
+			"cancel": "Cancel",
+			"revoked": "Key {name} revoked.",
+			"revokeError": "We couldn't revoke the key."
+		},
+		"create": {
+			"title": "New API key",
+			"description": "Give it a name that reminds you where the key will be used.",
+			"name": "Name",
+			"namePlaceholder": "e.g. Head office ERP",
+			"nameRequired": "Enter the key name.",
+			"nameMax": "Use up to 32 characters.",
+			"profile": "Access profile",
+			"submit": "Create key",
+			"creating": "Creating…",
+			"cancel": "Cancel",
+			"createdTitle": "Key created",
+			"createdDescription": "Use it in the {header} header of API calls.",
+			"onceWarning": "Copy it now: for security, the key won't be shown again.",
+			"keyLabel": "API key",
+			"copy": "Copy",
+			"copied": "Copied",
+			"done": "Done"
+		}
+	}
+}

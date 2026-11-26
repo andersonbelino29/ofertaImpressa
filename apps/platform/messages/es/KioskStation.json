@@ -1,0 +1,61 @@
+{
+	"KioskStation": {
+		"activation": {
+			"documentTitle": "Estación del tótem",
+			"eyebrow": "ESTACIÓN DEL TÓTEM",
+			"title": "Conectemos este equipo",
+			"instructions": "En el panel administrativo, abre <b>Tótems → Instalar en el equipo → Generar código de instalación</b>. El código es válido por 10 minutos.",
+			"codeLabel": "Código de instalación",
+			"codePlaceholder": "Pega el código generado en el panel administrativo",
+			"submit": "Activar este tótem",
+			"submitting": "Conectando equipo…",
+			"footer": "Activa solo en el equipo de la tienda. No es necesario ingresar con la cuenta administrativa.",
+			"failed": "No fue posible activar el equipo."
+		},
+		"runtime": {
+			"documentTitle": "Tótem",
+			"previewDocumentTitle": "Simulación del tótem",
+			"loading": "Cargando ofertas...",
+			"unavailable": "Tótem no disponible",
+			"unavailableDefault": "No fue posible cargar el tótem.",
+			"retry": "Intentar de nuevo",
+			"noOffersTitle": "Ninguna oferta activa ahora",
+			"noOffersDescription": "Registra una promoción para esta tienda en el panel administrativo.",
+			"counter": "{promotions, plural, one {# oferta} other {# ofertas}} • {items, plural, one {# artículo} other {# artículos}}",
+			"footer": "{store} • Tótem {code}",
+			"simulation": "Simulación",
+			"missingStore": "Selecciona una tienda para simular el tótem.",
+			"busy": "REGISTRANDO...",
+			"question": "¿TE GUSTARÍA RECIBIR LAS OFERTAS DIARIAS ANTES QUE NADIE?",
+			"yes": "SÍ",
+			"no": "NO",
+			"registered": "YA ESTOY REGISTRADO",
+			"back": "← VOLVER",
+			"formTitle": "RECIBE NUESTRAS OFERTAS",
+			"nameLabel": "Nombre",
+			"namePlaceholder": "Toca aquí para escribir",
+			"phoneLabel": "WhatsApp",
+			"phonePlaceholder": "(48) 99999-9999",
+			"consent": "Deseo recibir ofertas y promociones de esta tienda por WhatsApp.",
+			"typeName": "ESCRIBE TU NOMBRE",
+			"typePhone": "ESCRIBE TU WHATSAPP",
+			"phoneEmpty": "(  ) _____-____",
+			"space": "ESPACIO",
+			"delete": "BORRAR",
+			"ok": "OK",
+			"closeKeyboard": "Cerrar teclado",
+			"successTitle": "¡LISTO!",
+			"successMessage": "Tus ofertas se están imprimiendo.",
+			"successFooter": "¡Buenas compras!"
+		},
+		"alerts": {
+			"saveFailed": "No fue posible guardar tu respuesta. Inténtalo de nuevo.",
+			"offersChanged": "Las ofertas se actualizaron. Toca de nuevo para imprimir las ofertas actuales.",
+			"recordFailed": "No fue posible registrar esta impresión.",
+			"printFailed": "No fue posible preparar la impresión.",
+			"noOffers": "La tienda no tiene ofertas vigentes para imprimir.",
+			"unauthorized": "Estación no autorizada. Revisa el vínculo en el panel administrativo.",
+			"dismiss": "Cerrar aviso"
+		}
+	}
+}

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+:root {
+	/* OfertaHub: verde da marca (#078738) e apoio (#0bb34b) */
+	--color-fd-background: #f5f7f6;
+	--color-fd-foreground: #10241a;
+	--color-fd-muted: #eef3f0;
+	--color-fd-muted-foreground: #556a5e;
+	--color-fd-popover: #ffffff;
+	--color-fd-popover-foreground: #10241a;
+	--color-fd-card: #ffffff;
+	--color-fd-card-foreground: #10241a;
+	--color-fd-border: #dde6e0;
+	--color-fd-primary: #078738;
+	--color-fd-primary-foreground: #ffffff;
+	--color-fd-secondary: #e3f6ea;
+	--color-fd-secondary-foreground: #065f2a;
+	--color-fd-accent: #e3f6ea;
+	--color-fd-accent-foreground: #065f2a;
+	--color-fd-ring: #0bb34b;
+}
+
+.dark {
+	--color-fd-background: #08130d;
+	--color-fd-foreground: #eef6f1;
+	--color-fd-muted: #16291e;
+	--color-fd-muted-foreground: #9fb5a8;
+	--color-fd-popover: #0f1f16;
+	--color-fd-popover-foreground: #eef6f1;
+	--color-fd-card: #0f1f16;
+	--color-fd-card-foreground: #eef6f1;
+	--color-fd-border: #24402f;
+	--color-fd-primary: #3fd178;
+	--color-fd-primary-foreground: #04170b;
+	--color-fd-secondary: #163a26;
+	--color-fd-secondary-foreground: #b7f0cc;
+	--color-fd-accent: #163a26;
+	--color-fd-accent-foreground: #b7f0cc;
+	--color-fd-ring: #3fd178;
+}
+
+html {
+	scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+	margin-right: 0px !important;
+	--removed-body-scroll-bar-size: 0px !important;
+}

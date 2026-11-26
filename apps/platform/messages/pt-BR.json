@@ -1,0 +1,303 @@
+{
+	"Auth": {
+		"signIn": {
+			"documentTitle": "Entrar",
+			"title": "Acesse sua conta",
+			"description": "Entre para gerenciar promoções, clientes, lojas e seus Totens.",
+			"forgotPassword": "Esqueci minha senha",
+			"submit": "ENTRAR",
+			"submitting": "ENTRANDO...",
+			"noAccount": "Ainda não conhece o OfertaHub?",
+			"trial": "Teste grátis por 3 dias"
+		},
+		"signUp": {
+			"documentTitle": "Teste grátis",
+			"badge": "TESTE GRÁTIS POR 3 DIAS",
+			"title": "Conheça o OfertaHub",
+			"description": "Crie sua conta em poucos segundos. Sem cartão e sem compromisso.",
+			"consent": "Concordo com o uso dos meus dados para criação da conta, contato comercial e funcionamento do período de teste.",
+			"submit": "COMEÇAR MEU TESTE GRÁTIS",
+			"submitting": "CRIANDO SUA CONTA...",
+			"hasAccount": "Já possui uma conta?",
+			"signIn": "Entrar",
+			"toastSuccess": "Conta criada! Seu teste grátis de 3 dias começou."
+		},
+		"forgot": {
+			"documentTitle": "Recuperar senha",
+			"title": "Recuperar senha",
+			"description": "Informe o e-mail cadastrado no OfertaHub para receber as instruções de recuperação.",
+			"submit": "ENVIAR LINK DE RECUPERAÇÃO",
+			"submitting": "ENVIANDO...",
+			"sentTitle": "Confira seu e-mail",
+			"sentDescription": "Enviamos as instruções para redefinir sua senha para:",
+			"backToLogin": "Voltar para o login"
+		},
+		"reset": {
+			"documentTitle": "Nova senha",
+			"badge": "RECUPERAÇÃO DE ACESSO",
+			"title": "Crie uma nova senha",
+			"description": "Digite sua nova senha para voltar a acessar o OfertaHub.",
+			"submit": "SALVAR NOVA SENHA",
+			"submitting": "SALVANDO...",
+			"backToLogin": "Voltar para o login",
+			"failed": "Não foi possível redefinir sua senha. Solicite um novo link de recuperação.",
+			"invalidTitle": "Link de recuperação inválido",
+			"requestNew": "SOLICITAR NOVO LINK",
+			"doneTitle": "Senha alterada!",
+			"doneDescription": "Sua nova senha foi salva com sucesso.",
+			"doneRedirect": "Você será direcionado para o login.",
+			"goToLogin": "IR PARA O LOGIN"
+		},
+		"fields": {
+			"email": "E-mail",
+			"emailPlaceholder": "voce@mercado.com.br",
+			"signUpEmailPlaceholder": "voce@mercado.com.br",
+			"password": "Senha",
+			"confirmPassword": "Confirmar senha",
+			"newPassword": "Nova senha",
+			"repeatPassword": "Repita a nova senha",
+			"fullName": "Nome completo",
+			"fullNamePlaceholder": "Ex.: João da Silva",
+			"marketName": "Nome do mercado",
+			"marketNamePlaceholder": "Ex.: Mercado Central",
+			"whatsapp": "WhatsApp",
+			"whatsappPlaceholder": "(48) 99999-9999",
+			"showPassword": "Mostrar senha",
+			"hidePassword": "Ocultar senha"
+		},
+		"validation": {
+			"fullNameMin": "Informe seu nome completo.",
+			"marketNameMin": "Informe o nome do mercado.",
+			"emailInvalid": "Informe um e-mail válido.",
+			"whatsappInvalid": "Informe um WhatsApp válido.",
+			"passwordRequired": "Informe sua senha.",
+			"passwordMin": "A senha precisa ter pelo menos {min} caracteres.",
+			"passwordRules": "Use letra maiúscula, minúscula, número e caractere especial.",
+			"confirmRequired": "Repita a senha.",
+			"confirmMismatch": "As duas senhas não são iguais.",
+			"consentRequired": "Aceite o uso dos dados para começar o teste."
+		},
+		"errors": {
+			"invalidCredentials": "E-mail ou senha inválidos.",
+			"emailTaken": "Este e-mail já possui cadastro no OfertaHub.",
+			"passwordTooShort": "A senha está curta demais. Use pelo menos 10 caracteres.",
+			"passwordTooLong": "A senha está longa demais.",
+			"invalidPassword": "A senha atual está incorreta.",
+			"invalidToken": "Link de recuperação inválido ou expirado. Solicite um novo.",
+			"rateLimited": "Muitas tentativas. Aguarde um minuto e tente de novo.",
+			"resetDisabled": "A recuperação de senha ainda não está disponível. Fale com a equipe OfertaHub.",
+			"generic": "Não foi possível concluir. Tente novamente.",
+			"signUpFailed": "Não foi possível criar sua conta.",
+			"organizationFailed": "Sua conta foi criada, mas não conseguimos iniciar seu acesso automaticamente."
+		},
+		"passwordRules": {
+			"title": "Requisitos da senha",
+			"pending": "Pendente",
+			"strengthVeryWeak": "Muito fraca",
+			"strengthWeak": "Fraca",
+			"strengthGood": "Boa",
+			"strengthStrong": "Forte",
+			"length": "Pelo menos {min} caracteres",
+			"lower": "1 letra minúscula",
+			"upper": "1 letra maiúscula",
+			"number": "1 número",
+			"special": "1 caractere especial"
+		},
+		"chrome": {
+			"loading": "Carregando..."
+		},
+		"theme": {
+			"toLight": "Ativar tema claro",
+			"toDark": "Ativar tema escuro"
+		},
+		"language": {
+			"label": "Idioma",
+			"pt-BR": "Português",
+			"en": "English",
+			"es": "Español"
+		},
+		"invitation": {
+			"documentTitle": "Aceitar convite",
+			"badge": "CONVITE",
+			"title": "Você foi convidado para o OfertaHub",
+			"description": "Aceite o convite para entrar na equipe do mercado e acessar promoções, Totens e contatos.",
+			"signedOut": "Entre ou crie sua conta com o e-mail que recebeu o convite para continuar.",
+			"login": "Entrar",
+			"register": "Criar conta",
+			"accept": "ACEITAR CONVITE",
+			"accepting": "ACEITANDO...",
+			"reject": "Recusar",
+			"error": "Não foi possível aceitar o convite. Ele pode ter expirado ou sido enviado para outro e-mail.",
+			"rejected": "Convite recusado.",
+			"acceptedTitle": "Convite aceito!",
+			"acceptedText": "Você já faz parte da equipe.",
+			"goToPanel": "IR PARA O PAINEL"
+		}
+	},
+	"AuthShell": {
+		"tagline": "Comunicação comercial para supermercados.",
+		"copyright": "© 2026 OfertaHub",
+		"showcase": {
+			"eyebrow": "Ofertas do dia no Totem",
+			"title": "Suas ofertas do dia, impressas na mão do cliente.",
+			"description": "Publique as promoções uma vez: o Totem imprime a lista na loja e convida o cliente a receber novidades pelo WhatsApp.",
+			"kioskTitle": "OFERTAS DO DIA",
+			"kioskMessage": "Confira as ofertas que preparamos para você.",
+			"kioskButton": "IMPRIMIR OFERTAS",
+			"receiptLabel": "Lista de ofertas impressa pelo Totem",
+			"receiptTitle": "MERCADO CENTRAL",
+			"receiptDate": "Ofertas válidas hoje",
+			"receiptFooter": "Cadastre-se e receba ofertas pelo WhatsApp",
+			"receipt": {
+				"item1": {
+					"name": "PICANHA BOVINA KG",
+					"price": "R$ 79,90"
+				},
+				"item2": {
+					"name": "CERVEJA LONG NECK 330ML",
+					"price": "R$ 5,99"
+				},
+				"item3": {
+					"name": "BANANA CATURRA KG",
+					"price": "R$ 4,49"
+				},
+				"item4": {
+					"name": "ARROZ PARBOILIZADO 1KG",
+					"price": "R$ 2,99"
+				},
+				"item5": {
+					"name": "PÃO FRANCÊS KG",
+					"price": "R$ 12,99"
+				}
+			},
+			"benefits": {
+				"print": "Lista impressa em segundos",
+				"consent": "Cadastro com consentimento",
+				"results": "Resultados por loja e por Totem"
+			}
+		}
+	},
+	"Organization": {
+		"create": {
+			"documentTitle": "Seu mercado",
+			"badge": "QUASE LÁ",
+			"title": "Cadastre seu mercado",
+			"description": "Informe o nome do mercado para criar sua conta no OfertaHub. Suas lojas e Totens ficam dentro dela.",
+			"nameLabel": "Nome do mercado",
+			"namePlaceholder": "Ex.: Mercado Central",
+			"submit": "CRIAR MINHA CONTA",
+			"submitting": "CRIANDO...",
+			"toastSuccess": "Mercado cadastrado.",
+			"toastError": "Não foi possível cadastrar o mercado.",
+			"nameMin": "Informe o nome do mercado.",
+			"loading": "Carregando...",
+			"checkError": "Não foi possível verificar sua conta.",
+			"retry": "Tentar de novo"
+		},
+		"switcher": {
+			"label": "Mercado",
+			"list": "Seus mercados",
+			"open": "Trocar de mercado",
+			"create": "Novo mercado",
+			"empty": "Sem mercado",
+			"switchError": "Não foi possível trocar de mercado."
+		}
+	},
+	"Status": {
+		"home": "Ir para o início",
+		"retry": "Tentar de novo",
+		"403": {
+			"title": "Sem permissão",
+			"description": "Você não tem acesso a esta página."
+		},
+		"404": {
+			"title": "Página não encontrada",
+			"description": "O endereço não existe ou foi movido."
+		},
+		"500": {
+			"title": "Algo deu errado",
+			"description": "Não foi possível carregar esta página. Tente de novo em instantes."
+		}
+	},
+	"ApiErrors": {
+		"supportCode": "Código de suporte: {code}",
+		"copy": "Copiar código",
+		"codes": {
+			"unauthenticated": "Sua sessão expirou. Entre novamente.",
+			"forbidden": "Você não tem permissão para esta ação.",
+			"not_found": "Registro não encontrado.",
+			"conflict": "Não foi possível salvar: conflito com outro cadastro.",
+			"invalid_transition": "Essa mudança de status não é permitida.",
+			"invalid_input": "Revise os campos destacados.",
+			"rate_limited": "Muitas requisições. Tente novamente em instantes.",
+			"internal": "Erro inesperado no servidor.",
+			"network_error": "Sem conexão com o servidor."
+		}
+	},
+	"Common": {
+		"searchOptions": "Buscar...",
+		"emptyOptions": "Nenhum resultado",
+		"all": "Todos",
+		"allFeminine": "Todas",
+		"grid": {
+			"columns": "Colunas",
+			"rowsPerPage": "Linhas por página",
+			"of": "de",
+			"previousPage": "Página anterior",
+			"nextPage": "Próxima página",
+			"page": "Página {page}"
+		},
+		"fieldErrors": {
+			"taken": "Já está em uso por outro cadastro.",
+			"invalid": "Valor inválido.",
+			"inactive": "Está inativa.",
+			"not_found": "Não encontrado.",
+			"not_member": "Não é membro da organização."
+		},
+		"discard": {
+			"title": "Descartar alterações?",
+			"description": "As alterações que não foram salvas serão perdidas.",
+			"confirm": "Descartar",
+			"cancel": "Continuar editando"
+		},
+		"forbidden": {
+			"title": "Sem permissão",
+			"description": "Você não tem acesso a esta tela. Peça acesso a um administrador da organização."
+		},
+		"loadError": {
+			"title": "Não foi possível carregar",
+			"description": "Tente novamente em instantes.",
+			"retry": "Tentar novamente"
+		},
+		"regions": {
+			"national": "Nacional",
+			"north": "Norte",
+			"northeast": "Nordeste",
+			"midwest": "Centro-Oeste",
+			"southeast": "Sudeste",
+			"south": "Sul"
+		},
+		"period": "Período",
+		"quarter": "{quarter}º tri {year}",
+		"shell": {
+			"toggleMenu": "Abrir ou fechar o menu",
+			"account": {
+				"open": "Abrir menu da conta",
+				"profile": "Meu perfil",
+				"security": "Segurança da conta",
+				"settings": "Configurações",
+				"signOut": "Sair da conta"
+			},
+			"search": {
+				"open": "Buscar telas e ações",
+				"placeholder": "Buscar…",
+				"title": "Buscar",
+				"description": "Vá para uma tela ou comece uma ação.",
+				"input": "Ir para uma tela ou ação...",
+				"empty": "Nenhum resultado.",
+				"goTo": "Ir para",
+				"actions": "Ações"
+			}
+		}
+	}
+}

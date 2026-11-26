@@ -1,0 +1,17 @@
+---
+title: Simulação
+description: Teste a jornada do Totem pelo painel, sem equipamento.
+---
+
+A simulação usa a **sessão do painel** (permissão `kiosk:read`) em vez da credencial do
+equipamento. A tela **Totens › Simular Totem** usa estas rotas.
+
+| Rota | O que faz |
+| --- | --- |
+| `GET /v1/kiosks/simulation/snapshot?storeId=&kioskId=` | o mesmo snapshot da estação, para a loja (e, opcionalmente, um Totem dela) |
+| `POST /v1/kiosks/simulation/journeys` | a mesma jornada da estação, com `storeId` e `kioskId` opcional no corpo |
+| `POST /v1/kiosks/simulation/journeys/:id/print-status` | resultado da impressão, com `storeId` (e `kioskId`) no corpo |
+
+As impressões da simulação entram nos indicadores com origem **Simulações** (`simulation`)
+e os contatos com origem **Simulação Totem**. Um `kioskId` de outra loja é recusado:
+"Totem não pertence à loja da simulação."

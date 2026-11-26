@@ -1,0 +1,8 @@
+env = false
+
+[test]
+coverage = true
+coverageReporter = ["text", "lcov"]
+coverageDir = "node_modules/.cache/coverage"
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["../**", "src/testing/**", "src/env.ts"]

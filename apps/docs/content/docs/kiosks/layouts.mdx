@@ -1,0 +1,44 @@
+---
+title: Layout da tela
+description: Título, mensagem, botão, cores e logo que o cliente vê no Totem.
+---
+
+O layout é resolvido **campo a campo** nesta ordem: layout do Totem → layout padrão da
+loja → cores e logo da [loja](/docs/stores/stores) → padrões do OfertaHub.
+
+```bash
+curl "http://localhost:3000/v1/kiosk-layouts?storeId=<loja>&kioskId=<totem opcional>" \
+  -H "authorization: Bearer $TOKEN"
+```
+
+A resposta traz o layout já resolvido e `source`: `kiosk`, `store` ou `default`.
+
+## Salvar
+
+Sem `kioskId`, salva o **padrão da loja** (usado pela simulação e pelos Totens sem
+layout próprio); com `kioskId`, só aquele Totem.
+
+```bash
+curl -X PUT http://localhost:3000/v1/kiosk-layouts \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -d '{
+    "storeId": "<loja>",
+    "style": "classic",
+    "title": "OFERTAS DO DIA",
+    "message": "Confira as ofertas que preparamos para você.",
+    "buttonLabel": "IMPRIMIR OFERTAS",
+    "primaryColor": "#078738",
+    "secondaryColor": "#0bb34b",
+    "logoUrl": null
+  }'
+```
+
+| Campo | Regra |
+| --- | --- |
+| `style` | `classic` (fundo na cor principal), `minimal` (fundo claro), `contrast` (fundo escuro) |
+| `title`, `buttonLabel` | obrigatórios, até 48 caracteres ("Preencha o título e o botão.") |
+| `message` | até 160 caracteres |
+| cores | `#RRGGBB`; a cor do texto do botão é calculada para ter contraste |
+| `logoUrl` | URL do [upload de logo](/docs/stores/files) ou `null` (usa o logo da loja) |
+
+Permissão: `kiosk:update`. O equipamento recebe a mudança na próxima consulta (30 s).

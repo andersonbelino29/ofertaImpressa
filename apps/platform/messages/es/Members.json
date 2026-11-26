@@ -1,0 +1,115 @@
+{
+	"Members": {
+		"page": {
+			"eyebrow": "ADMINISTRACIÓN",
+			"title": "Usuarios",
+			"description": "Quién accede al OfertaHub de tu mercado y qué puede hacer cada persona.",
+			"invite": "Invitar usuario"
+		},
+		"roles": {
+			"adminDescription": "Gestiona tiendas, Tótems, promociones, contactos, usuarios y configuración.",
+			"memberDescription": "Publica ofertas, actualiza contactos y el flujo de la tienda. No elimina ni cambia la configuración."
+		},
+		"list": {
+			"title": "Equipo del mercado",
+			"count": "{count, plural, =0 {Ningún usuario} one {# usuario} other {# usuarios}}",
+			"loading": "Cargando usuarios…",
+			"search": "Buscar por nombre o e-mail",
+			"columnUser": "Usuario",
+			"columnRole": "Rol",
+			"columnSince": "Desde",
+			"columnActions": "Acciones",
+			"you": "Tú",
+			"roleOf": "Rol de {name}",
+			"actionsOf": "Acciones de {name}",
+			"roleChanged": "{name} ahora es {role}.",
+			"remove": "Quitar",
+			"removed": "{name} ya no tiene acceso al mercado.",
+			"removeTitle": "¿Quitar a {name}?",
+			"removeDescription": "La persona pierde el acceso al mercado en el acto. Puedes invitarla de nuevo después.",
+			"cancel": "Cancelar",
+			"emptyTitle": "Ningún usuario encontrado",
+			"emptyDescription": "Revisa la búsqueda o invita a alguien al equipo."
+		},
+		"invite": {
+			"title": "Invitar usuario",
+			"description": "La persona recibe la invitación por e-mail y entra en tu mercado con el rol elegido.",
+			"email": "E-mail",
+			"emailPlaceholder": "nombre@mercado.com",
+			"emailInvalid": "Informa un e-mail válido.",
+			"role": "Rol",
+			"submit": "Enviar invitación",
+			"sending": "Enviando…",
+			"cancel": "Cancelar",
+			"sent": "Invitación enviada a {email}."
+		},
+		"invitations": {
+			"title": "Invitaciones pendientes",
+			"description": "Esperando que la persona acepte con el e-mail invitado.",
+			"expires": "Vence el {date}",
+			"cancel": "Cancelar invitación",
+			"canceled": "Invitación a {email} cancelada."
+		},
+		"errors": {
+			"alreadyMember": "Esta persona ya forma parte del mercado.",
+			"alreadyInvited": "Ya existe una invitación pendiente para este e-mail.",
+			"lastOwner": "El mercado necesita al menos un propietario.",
+			"forbidden": "No tienes permiso para esta acción.",
+			"generic": "No fue posible concluir. Inténtalo de nuevo."
+		}
+	},
+	"ApiKeys": {
+		"page": {
+			"eyebrow": "ADMINISTRACIÓN",
+			"title": "Claves de API",
+			"description": "Conecta ERP, BI y otros sistemas al OfertaHub de tu mercado.",
+			"create": "Nueva clave",
+			"usage": "Envía la clave en el encabezado <code>{header}</code> de las llamadas a la API. Cada clave actúa en nombre del mercado, con los permisos del perfil elegido."
+		},
+		"profiles": {
+			"readonly": {
+				"label": "Solo lectura",
+				"description": "Consulta tiendas, Tótems, promociones, contactos e informes."
+			},
+			"standard": {
+				"label": "Estándar",
+				"description": "Lee y cambia los datos del mercado, como un administrador. No crea ni revoca claves."
+			}
+		},
+		"list": {
+			"title": "Claves del mercado",
+			"description": "Revoca en el acto cualquier clave que ya no se use.",
+			"emptyTitle": "Ninguna clave creada",
+			"emptyDescription": "Crea una clave para integrar OfertaHub con otro sistema.",
+			"create": "Crear clave",
+			"createdAt": "Creada el {date}",
+			"lastUsed": "Último uso el {date}",
+			"neverUsed": "Aún no usada",
+			"revoke": "Revocar",
+			"revokeTitle": "¿Revocar la clave {name}?",
+			"revokeDescription": "Los sistemas que usan esta clave dejan de acceder a OfertaHub de inmediato.",
+			"cancel": "Cancelar",
+			"revoked": "Clave {name} revocada.",
+			"revokeError": "No fue posible revocar la clave."
+		},
+		"create": {
+			"title": "Nueva clave de API",
+			"description": "Dale un nombre que recuerde dónde se usará la clave.",
+			"name": "Nombre",
+			"namePlaceholder": "Ej.: ERP de la matriz",
+			"nameRequired": "Informa el nombre de la clave.",
+			"nameMax": "Usa hasta 32 caracteres.",
+			"profile": "Perfil de acceso",
+			"submit": "Crear clave",
+			"creating": "Creando…",
+			"cancel": "Cancelar",
+			"createdTitle": "Clave creada",
+			"createdDescription": "Úsala en el encabezado {header} de las llamadas a la API.",
+			"onceWarning": "Cópiala ahora: por seguridad, la clave no aparece de nuevo.",
+			"keyLabel": "Clave de API",
+			"copy": "Copiar",
+			"copied": "Copiada",
+			"done": "Listo"
+		}
+	}
+}

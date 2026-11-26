@@ -1,0 +1,69 @@
+---
+title: Contatos
+description: As pessoas que aceitaram receber ofertas — captadas no Totem, importadas ou cadastradas à mão.
+---
+
+Um **contato** pertence a uma loja e tem nome, WhatsApp (11 dígitos), consentimento,
+origem, situação, tags e observações. O WhatsApp é **único por loja** entre os
+contatos não excluídos.
+
+Permissões: `contact:read`, `contact:create`, `contact:update`, `contact:delete`.
+
+| Origem (`source`) | Tela | Quando |
+| --- | --- | --- |
+| `kiosk` | Totem | cliente respondeu SIM no Totem |
+| `simulation` | Simulação Totem | SIM na simulação do painel |
+| `import` | Importação | planilha de contatos |
+| `manual` | Manual | cadastro pelo painel ou pela API |
+
+## Cadastrar e alterar
+
+```bash
+curl http://localhost:3000/v1/contacts \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -d '{ "storeId": "<loja>", "name": "Carlos Santos", "whatsapp": "(48) 99776-1122", "consent": true, "tags": ["Bebidas"], "notes": "Prefere ofertas de churrasco" }'
+```
+
+- Número repetido na mesma loja: `409` no campo `whatsapp` ("Este WhatsApp já está cadastrado nesta loja.").
+- `PATCH /v1/contacts/:id` altera nome, WhatsApp, consentimento, situação, tags e observações.
+- `POST /v1/contacts/:id/status` com `{ "status": "active" | "inactive" }`.
+- `DELETE /v1/contacts/:id` exclui (o contato some das listas e das campanhas).
+
+## Listar
+
+`GET /v1/contacts?tab=new&storeId=&search=&listId=&sort=createdAt:desc`
+
+| `tab` | Regra |
+| --- | --- |
+| `all` | todos |
+| `new` | criados nas **últimas 72 h** ("aguardando boas-vindas") |
+| `active` | ativos e não novos |
+| `inactive` | inativos |
+
+`search` procura no nome, nos dígitos do WhatsApp e nas tags. `GET /v1/contacts/summary?storeId=`
+devolve `{ total, new72h, active, consent, inactive, tabs }` para os cartões e as abas.
+`GET /v1/contacts/export.csv` exporta com os mesmos filtros.
+
+## Ações em massa
+
+`POST /v1/contacts/bulk`:
+
+```json
+{ "action": "add_to_list", "contactIds": ["…", "…"], "newListName": "Clientes do açougue" }
+```
+
+`action`: `inactivate`, `delete` (precisa de `contact:delete`) ou `add_to_list` (com
+`listId` de uma lista existente ou `newListName` para criar).
+
+## Importar planilha
+
+```bash
+curl http://localhost:3000/v1/contacts/imports \
+  -H "authorization: Bearer $TOKEN" -F "file=@contatos.xlsx" -F "storeId=<loja>"
+```
+
+Colunas: `NOME` (ou `Nome`), `WHATSAPP` (ou `TELEFONE`) e `TAGS` (separadas por `,`
+`;` ou `|`). Linhas sem nome ou com número inválido são ignoradas. Número que já existe
+na loja é **atualizado** (as tags são somadas), não duplicado. A resposta traz
+`{ imported, updated, skipped: [{ row, reason }] }`. Importados entram com consentimento
+e origem `import`.

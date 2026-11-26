@@ -1,0 +1,51 @@
+---
+title: Empresas
+description: A razão social do mercado, com CNPJ e contatos. Toda loja pertence a uma empresa.
+---
+
+A **empresa** é a entidade jurídica do mercado (razão social e CNPJ). Um mercado pode
+ter mais de uma; cada [loja](/docs/stores/stores) pertence a uma empresa **ativa**.
+
+Permissões: `company:read`, `company:create`, `company:update`, `company:delete`.
+
+## Cadastrar
+
+```bash
+curl http://localhost:3000/v1/companies \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -d '{
+    "legalName": "Mercado Central Comércio de Alimentos Ltda",
+    "tradeName": "Mercado Central",
+    "cnpj": "11.222.333/0001-81",
+    "email": "contato@mercadocentral.com.br",
+    "whatsapp": "(48) 99999-1234",
+    "phone": "(48) 3333-4444",
+    "zipCode": "88010-000",
+    "street": "Rua Felipe Schmidt",
+    "number": "100",
+    "neighborhood": "Centro",
+    "city": "Florianópolis",
+    "state": "SC"
+  }'
+```
+
+| Campo | Regra |
+| --- | --- |
+| `legalName`, `tradeName` | obrigatórios |
+| `cnpj` | obrigatório, válido, **único no mercado** (`409` no campo `cnpj`) |
+| `email`, `whatsapp` | obrigatórios ("E-mail e WhatsApp são obrigatórios.") |
+| `phone`, endereço | opcionais |
+
+Dica: [`GET /v1/geo/cnpj/:cnpj`](/docs/stores/lookups) preenche razão social, nome
+fantasia, telefone e endereço a partir do CNPJ.
+
+## Listar, consultar e alterar
+
+| Rota | O que faz |
+| --- | --- |
+| `GET /v1/companies?search=&status=active&sort=tradeName:asc` | lista com `storeCount` (lojas de cada empresa). Ordenação: `tradeName`, `legalName`, `createdAt` |
+| `GET /v1/companies/summary` | `{ active, inactive, total }` para os cartões |
+| `GET /v1/companies/:id` | uma empresa |
+| `PATCH /v1/companies/:id` | altera só os campos enviados |
+| `POST /v1/companies/:id/status` | `{ "status": "active" \| "inactive" }` |
+| `DELETE /v1/companies/:id` | só sem lojas; senão `409` com `fix` |

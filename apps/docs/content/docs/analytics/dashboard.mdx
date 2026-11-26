@@ -1,0 +1,51 @@
+---
+title: Dashboard
+description: Os indicadores do Dashboard Executivo, de Lojas e de Totens — como cada número é calculado.
+---
+
+Permissão: `report:read`. Todas as datas e horas são de **Brasília**. Período de até
+**366 dias** ("Selecione um intervalo válido de até 366 dias.").
+
+```bash
+curl "http://localhost:3000/v1/analytics/dashboard?from=2026-11-04&to=2026-11-10&origin=all" \
+  -H "authorization: Bearer $TOKEN"
+```
+
+| Parâmetro | Valores |
+| --- | --- |
+| `from`, `to` | `YYYY-MM-DD` (padrão: últimos 7 dias) |
+| `storeId` | uma loja; sem ele, todas |
+| `origin` | `all` (Todas as origens), `station` (Totens físicos), `simulation` (Simulações) |
+
+## Indicadores
+
+| Indicador | Cálculo |
+| --- | --- |
+| **Impressões do Totem** | jornadas do período (toda impressão pedida, com ou sem resposta) |
+| taxa do fluxo | impressões ÷ soma dos [cupons fiscais](/docs/analytics/store-flow) — só quando **toda** loja tem valor em **todo** dia do período e a soma é maior que zero; pode passar de 100% |
+| **Novos cadastros** | contatos criados no período. Origem `all`: vindos do Totem/simulação **ou** ligados a um SIM; origem específica: só os ligados a um SIM daquela origem |
+| conversão | novos cadastros ÷ impressões |
+| **Impressões sem cadastro** | respostas NÃO ÷ impressões |
+| **Impressões já cadastrados** | respostas JÁ SOU CADASTRADO ÷ impressões |
+| **Ofertas ativas** | promoções vigentes **hoje** (+ itens), independente do período |
+| **Lojas monitoradas** | lojas ativas da seleção |
+| **Totens ativos** | habilitados / cadastrados |
+| **Contatos captados** | base de contatos até o fim do período |
+
+Cada indicador compara com o **período anterior de mesmo tamanho**: variação em %,
+"Novo movimento" (antes era zero) ou "Sem variação"; os de estado atual não comparam.
+
+A resposta também traz: evolução diária, funil (impressões → responderam → aceitaram
+cadastro → novos contatos), comportamento (SIM, JÁ SOU CADASTRADO, NÃO, sem resposta),
+impressões por hora, mapa de calor loja × dia da semana (até 6 lojas), ranking de lojas
+e até 4 ações recomendadas (loja sem oferta vigente, Totem inativo, horário de pico,
+loja líder).
+
+## Outras rotas
+
+| Rota | O que faz |
+| --- | --- |
+| `GET /v1/analytics/dashboard/export.csv` | `Loja;Impressões;Novos cadastros;Ofertas vigentes` (UTF-8 com BOM), arquivo `OfertaHub_<from>_<to>.csv` |
+| `GET /v1/analytics/stores-performance?from=&to=&storeId=&origin=` | desempenho por loja (tela Lojas; padrão 30 dias) |
+| `GET /v1/analytics/kiosks-performance?from=&to=&storeId=&origin=` | desempenho por Totem (tela Totens) |
+| `GET /v1/analytics/engagement-today?storeId=` | hoje: `{ interactions, yes, registered, conversionRate, recurrenceRate }` (percentuais de 0 a 100) — cartões "Conversão hoje" e "Recorrência hoje" de Contatos |

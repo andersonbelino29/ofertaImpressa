@@ -1,0 +1,95 @@
+---
+title: Convenções
+description: Envelope, erros, paginação, filtros, ordenação e rastreamento — iguais em todas as APIs.
+---
+
+## Envelope
+
+Toda resposta de sucesso tem `data` e `meta`:
+
+```json
+{ "data": { "id": "…" }, "meta": { "requestId": "…", "traceId": "…" } }
+```
+
+Listas trazem a página em `meta.page`:
+
+```json
+{
+  "data": [ … ],
+  "meta": { "requestId": "…", "traceId": "…", "page": { "limit": 20, "nextCursor": "eyJ…", "hasMore": true } }
+}
+```
+
+Criação responde `201`; exclusão, `204` sem corpo.
+
+## Erros (RFC 9457)
+
+Erros chegam como `application/problem+json`:
+
+```json
+{
+  "type": "https://docs.ofertahub.com/errors/conflict",
+  "code": "conflict",
+  "title": "Já existe uma empresa com este CNPJ.",
+  "status": 409,
+  "fix": "Confira o CNPJ: cada empresa é cadastrada uma vez.",
+  "errors": [{ "path": "cnpj", "message": "Já existe uma empresa com este CNPJ.", "code": "taken" }],
+  "requestId": "…",
+  "traceId": "…"
+}
+```
+
+- `code` é estável: trate por ele, não pelo `title`.
+- `fix` diz o que fazer.
+- `errors[]` aponta o **campo** (`path`) e um motivo estável (`code`: `taken`, `invalid`, `inactive`, `not_found`, `not_member`) para você mostrar a mensagem no lugar certo do formulário.
+
+| `code` | Status |
+| --- | --- |
+| `invalid_input` | 400 |
+| `unauthenticated`, `invalid_api_key` | 401 |
+| `forbidden`, `no_active_organization`, `not_a_member` | 403 |
+| `not_found`, `route_not_found` | 404 |
+| `conflict`, `invalid_transition` | 409 |
+| `rate_limited` | 429 |
+| `ai_not_configured`, `ai_unavailable`, `lookup_unavailable` | 503 (mensagem em português, pode mostrar ao usuário) |
+| `internal` | 500 (sem detalhes) |
+
+## Paginação por cursor
+
+- `limit` de 1 a 100 (padrão 20).
+- Para a próxima página, envie `cursor=<meta.page.nextCursor>` **sem alterar** os outros parâmetros.
+- `nextCursor: null` é a última página.
+- Um cursor adulterado, ou gerado com outra ordenação, é `400 invalid_input` no campo `cursor`.
+
+## Filtros e ordenação
+
+- Valores múltiplos vão separados por vírgula: `status=active,inactive`.
+- `search` busca por trecho, sem diferenciar maiúsculas.
+- `sort=campo:asc|desc`, com os campos permitidos de cada rota. Um campo fora da lista é `400`.
+
+```bash
+curl "http://localhost:3000/v1/contacts?tab=new&storeId=<loja>&search=maria&sort=createdAt:desc&limit=24" \
+  -H "authorization: Bearer $TOKEN"
+```
+
+## Rastreamento e suporte
+
+Envie em cada requisição:
+
+| Cabeçalho | Para quê |
+| --- | --- |
+| `traceparent` | W3C Trace Context: a chamada entra no **mesmo trace** do seu sistema |
+| `x-request-id` | seu id de correlação (`[A-Za-z0-9._-]`, até 64 caracteres) |
+
+Toda resposta, inclusive de erro, devolve `x-request-id` e `x-trace-id`. Ao abrir
+um chamado, envie o **código de suporte** `requestId · traceId`: com ele, o time
+encontra o trace no Tempo e os logs no Loki.
+
+## Dinheiro, datas e telefones
+
+- **Dinheiro** é sempre inteiro em **centavos** (`priceCents: 7990` = R$ 79,90).
+- **Datas** de calendário (`startsOn`, `day`) são `YYYY-MM-DD` no horário de **Brasília**;
+  instantes (`createdAt`, `scheduledAt`) são ISO 8601 com fuso.
+- **WhatsApp e telefone** são guardados só com os dígitos (DDD + número): envie com ou
+  sem máscara, a resposta volta com dígitos (`48999991234`).
+- **CNPJ** volta com 14 caracteres, sem máscara (aceita o formato alfanumérico de 2026).

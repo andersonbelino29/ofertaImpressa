@@ -1,0 +1,50 @@
+---
+title: Campanhas
+description: Uma mensagem para os contatos de uma loja ou lista — agora ou agendada, com texto escrito pela IA.
+---
+
+<Callout type="warn">
+O envio externo ainda **não está conectado**: as mensagens ficam registradas na conversa
+de cada contato (canal simulado) até a integração com o WhatsApp.
+</Callout>
+
+Permissões: `messaging:read` (ler), `messaging:send` (criar, agendar, enviar),
+`messaging:manage` (excluir).
+
+## Criar (rascunho)
+
+```bash
+curl http://localhost:3000/v1/message-campaigns \
+  -H "authorization: Bearer $TOKEN" -H "content-type: application/json" \
+  -d '{ "name": "Quinta da Carne", "storeId": null, "listId": null, "body": "Olá [NOME]! Amanhã é *Quinta da Carne* no [LOJA] 🥩 Te esperamos!" }'
+```
+
+- `storeId: null` = todas as lojas; `listId: null` = todos os contatos.
+- `body` até 4096 caracteres; `[NOME]` e `[LOJA]` são trocados pelo nome do contato e da loja.
+- Recebem **somente contatos ativos, com consentimento**.
+
+## Enviar, agendar, cancelar
+
+```
+draft ──send──▶ sent
+draft ──schedule──▶ scheduled ──(na hora)──▶ sent
+                    scheduled ──cancel──▶ canceled
+```
+
+| Rota | O que faz |
+| --- | --- |
+| `POST /v1/message-campaigns/:id/send` | envia agora: "Mensagem enviada no simulador para N contato(s)."; sem destinatários, `409` `empty_audience` ("Nenhum contato ativo com consentimento foi encontrado.") e a campanha continua rascunho |
+| `POST /v1/message-campaigns/:id/schedule` | `{ "scheduledAt": "2026-11-12T08:00:00-03:00" }`, sempre no futuro |
+| `POST /v1/message-campaigns/:id/cancel` | cancela uma agendada |
+| `PATCH /v1/message-campaigns/:id` | altera enquanto rascunho ou agendada |
+| `DELETE /v1/message-campaigns/:id` | só rascunho ou cancelada |
+| `GET /v1/message-campaigns?status=&search=` · `/summary` | lista · totais por situação |
+
+As agendadas são enviadas por um temporizador da API (a cada minuto), **uma vez só**.
+
+## Texto com IA
+
+`POST /v1/message-campaigns/copy` com `{ "context": "Quinta da Carne, picanha e costela em destaque, aberto até as 21h" }`
+devolve `{ body }`: texto curto de WhatsApp, `*negrito*`, poucos emojis, convidando para a
+loja. A IA **não inventa** preços, produtos, datas ou condições. Sem `GEMINI_API_KEY`:
+`503` "IA não configurada…".

@@ -1,0 +1,214 @@
+{
+	"Settings": {
+		"header": {
+			"eyebrow": "OPERATION PREFERENCES",
+			"title": "Settings",
+			"description": "Organize your company and personalize every touch point.",
+			"referenceStore": "Reference store"
+		},
+		"tabs": {
+			"general": "General",
+			"kiosks": "Kiosks",
+			"marketing": "Marketing",
+			"users": "Users",
+			"integrations": "Integrations",
+			"security": "Security",
+			"plans": "Plans"
+		},
+		"company": {
+			"title": "Company data",
+			"description": "Registration details of your operation.",
+			"fields": {
+				"tradeName": "Company name",
+				"legalName": "Legal name",
+				"cnpj": "CNPJ",
+				"phone": "Phone",
+				"whatsapp": "WhatsApp",
+				"email": "E-mail"
+			},
+			"tradeNameRequired": "Enter the company name.",
+			"legalNameRequired": "Enter the legal name.",
+			"contactRequired": "E-mail and WhatsApp are required.",
+			"save": "Save changes",
+			"saving": "Saving…",
+			"saved": "Company data saved.",
+			"fullData": "Address and full data",
+			"empty": "Register your company to complete the operation data.",
+			"create": "Register company",
+			"loadError": "We couldn't load the company data.",
+			"retry": "Try again"
+		},
+		"stores": {
+			"title": "Your stores",
+			"description": "{count, plural, =0 {No active stores.} one {# active store.} other {# active stores.}}",
+			"manage": "Manage",
+			"noAddress": "Address not informed",
+			"empty": "Register a store to get started.",
+			"create": "Register store",
+			"more": "{count, plural, one {+ # store} other {+ # stores}}"
+		},
+		"hours": {
+			"title": "Opening hours",
+			"description": "Reference schedule of the store. It doesn't block printing.",
+			"weekdays": {
+				"monday": "Monday",
+				"tuesday": "Tuesday",
+				"wednesday": "Wednesday",
+				"thursday": "Thursday",
+				"friday": "Friday",
+				"saturday": "Saturday",
+				"sunday": "Sunday"
+			},
+			"openOn": "{day}: open",
+			"fromOn": "{day}: opening",
+			"toOn": "{day}: closing",
+			"invalid": "Enter an opening time before the closing time for each open day.",
+			"save": "Save hours",
+			"saving": "Saving…",
+			"saved": "Hours saved for the selected store.",
+			"noStore": "Register a store to set the opening hours.",
+			"loadError": "We couldn't load the store hours.",
+			"retry": "Try again"
+		},
+		"shortcuts": {
+			"print": {
+				"title": "Kiosk printing",
+				"description": "Full list of the current offers. The print dialog opens after the customer answers.",
+				"cta": "Test printing"
+			},
+			"marketing": {
+				"title": "Relationship and marketing",
+				"description": "Welcome message and campaign creation.",
+				"cta": "Set up marketing"
+			},
+			"integrations": {
+				"title": "Integrations",
+				"description": "See the AI setup and the available channels.",
+				"cta": "See integrations"
+			}
+		},
+		"kiosks": {
+			"manage": {
+				"title": "Registration and activation",
+				"description": "Register kiosks, generate the installation code and follow each device in the store.",
+				"cta": "Open kiosks"
+			},
+			"simulate": {
+				"title": "Kiosk simulation",
+				"description": "See the customer journey with the store's offers and layout, without a device.",
+				"cta": "Test printing"
+			}
+		},
+		"marketing": {
+			"campaigns": {
+				"title": "Campaigns and lists",
+				"description": "Create audiences, write with AI and follow your campaigns in the Customers module.",
+				"cta": "Open campaigns"
+			},
+			"consent": {
+				"title": "Consent",
+				"description": "The kiosk sign-up asks for permission to receive offers. The default is kept in every layout."
+			}
+		},
+		"profile": {
+			"title": "Your profile",
+			"current": "Current account",
+			"description": "Access to the company, its stores and linked devices.",
+			"fallbackName": "Administrator",
+			"name": "Display name",
+			"nameRequired": "Enter your name.",
+			"nameMax": "Use up to 80 characters.",
+			"save": "Save profile",
+			"saving": "Saving…",
+			"saved": "Name updated.",
+			"saveError": "We couldn't update the name."
+		},
+		"team": {
+			"title": "Team",
+			"description": "Invite administrators and operators to look after the stores and kiosks.",
+			"manage": "Manage users",
+			"count": "{count, plural, one {# person with access to the market.} other {# people with access to the market.}}",
+			"invite": "Invite user",
+			"loadError": "We couldn't load the team."
+		},
+		"integrations": {
+			"ai": {
+				"title": "Artificial intelligence",
+				"pill": {
+					"configured": "Key configured",
+					"pending": "Setup pending",
+					"loading": "Checking setup"
+				},
+				"automatic": "Automatic selection",
+				"hint": "The key lives on the server, in GEMINI_API_KEY in the API .env. Restart the server after changing it. Having a key doesn't prove credit or access to the provider.",
+				"error": "We couldn't check the AI setup.",
+				"check": "Check setup",
+				"copy": "Write copy with AI"
+			},
+			"erp": {
+				"title": "ERP and import",
+				"pill": "File import",
+				"description": "Offer import from PDF/spreadsheet or straight from Sysmo.",
+				"cta": "Import promotions"
+			},
+			"messaging": {
+				"title": "Messaging channels",
+				"pill": "External sending not connected",
+				"description": "Campaigns and welcome messages stay in the system. WhatsApp/Meta and e-mail need a sending integration before delivery can be proven.",
+				"cta": "Manage messages"
+			},
+			"sysmo": {
+				"title": "Sysmo (HubIntegrações)",
+				"pill": {
+					"connected": "Active",
+					"disabled": "Disabled",
+					"pending": "Not configured",
+					"loading": "Checking"
+				},
+				"description": "Fetches promotions and products straight from the Sysmo API.",
+				"baseUrl": "API URL",
+				"baseUrlHint": "E.g. https://server:8443/sysmo-integrador-api/api/integradorService",
+				"username": "User",
+				"password": "Password",
+				"passwordSaved": "Password saved. Leave empty to keep it.",
+				"partnerKey": "Partner key",
+				"partnerKeyHint": "Sent as partner_key on every call (default: sysmo).",
+				"enabled": "Integration active",
+				"storesTitle": "Stores × Sysmo companies",
+				"storesHint": "Enter each store's Sysmo company code. Stores without a code get no promotions.",
+				"storeCode": "Company code — {name}",
+				"noStores": "Register a store to link it.",
+				"test": "Test connection",
+				"testing": "Testing...",
+				"save": "Save integration",
+				"saving": "Saving...",
+				"saved": "Sysmo integration saved.",
+				"loadError": "Could not load the Sysmo integration.",
+				"forbidden": "Only owners and admins configure the integration.",
+				"import": "Fetch promotions"
+			}
+		},
+		"password": {
+			"title": "Change password",
+			"account": "Account: {email}",
+			"current": "Current password",
+			"new": "New password",
+			"confirm": "Confirm password",
+			"revokeOthers": "End the other sessions when saving",
+			"save": "Save new password",
+			"saving": "Saving…",
+			"saved": "Password changed."
+		},
+		"sessions": {
+			"title": "Sessions",
+			"description": "Devices with access to your account right now.",
+			"current": "This session",
+			"unknownDevice": "Unknown device",
+			"since": "since {date}",
+			"revokeOthers": "End other sessions",
+			"revoked": "The other sessions were ended.",
+			"error": "We couldn't finish.",
+			"loadError": "We couldn't load the sessions."
+		}
+	}
+}

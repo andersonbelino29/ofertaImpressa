@@ -1,0 +1,179 @@
+{
+	"Stores": {
+		"meta": {
+			"title": "Tiendas",
+			"newTitle": "Nueva tienda",
+			"detailTitle": "Tienda",
+			"editTitle": "Editar tienda",
+			"description": "Unidades de su red: registro, identidad visual y horarios."
+		},
+		"status": {
+			"active": "Activa",
+			"inactive": "Inactiva"
+		},
+		"weekdays": {
+			"0": "Lunes",
+			"1": "Martes",
+			"2": "Miércoles",
+			"3": "Jueves",
+			"4": "Viernes",
+			"5": "Sábado",
+			"6": "Domingo"
+		},
+		"shared": {
+			"address": {
+				"zipCode": "Código postal (CEP)",
+				"street": "Dirección",
+				"number": "Número",
+				"complement": "Complemento",
+				"neighborhood": "Barrio",
+				"city": "Ciudad",
+				"state": "Estado",
+				"search": "Buscar CEP",
+				"zipIncomplete": "Informe un CEP completo.",
+				"zipNotFound": "CEP no encontrado.",
+				"filled": "Dirección completada por el CEP. Revísela e informe el número."
+			},
+			"cnpj": {
+				"required": "Error: informe o consulte el CNPJ.",
+				"incomplete": "Informe un CNPJ completo.",
+				"notFound": "CNPJ no encontrado en la base de consulta.",
+				"unavailable": "El servicio de consulta de CNPJ no está disponible ahora.",
+				"search": "Consultar CNPJ",
+				"searchShort": "Consultar",
+				"searching": "Consultando..."
+			}
+		},
+		"list": {
+			"title": "Tiendas",
+			"description": "Compare resultados y acompañe cada unidad.",
+			"new": "Nueva tienda",
+			"export": "Exportar CSV",
+			"exporting": "Exportando…",
+			"exported": "Exportación concluida.",
+			"search": "Buscar por nombre, ciudad o CNPJ",
+			"noAddress": "Dirección no informada",
+			"columns": {
+				"store": "Tienda",
+				"company": "Empresa",
+				"city": "Ciudad / Estado",
+				"status": "Estado",
+				"actions": "Acciones"
+			},
+			"filters": {
+				"status": "Estado",
+				"allStatuses": "Todos los estados"
+			},
+			"empty": {
+				"title": "Ninguna tienda registrada",
+				"description": "Registre su primera unidad para acompañar el desempeño.",
+				"filtered": "Ninguna tienda con esos filtros.",
+				"clear": "Limpiar filtros"
+			},
+			"metrics": {
+				"active": "Tiendas activas",
+				"activeMeta": "en operación",
+				"inactive": "Inactivas",
+				"inactiveMeta": "conservan el historial",
+				"total": "Total",
+				"totalMeta": "unidades registradas",
+				"share": "{share}% de la red",
+				"companies": "Empresas",
+				"companiesMeta": "{active} activas",
+				"companiesHint": "razones sociales de la red"
+			}
+		},
+		"actions": {
+			"more": "Más acciones de {name}",
+			"view": "Ver",
+			"edit": "Editar",
+			"activate": "Activar",
+			"inactivate": "Desactivar",
+			"delete": "Eliminar",
+			"statusChanged": "{name} ahora está {status}.",
+			"deleted": "{name} eliminada.",
+			"deleteBlocked": "No se pudo eliminar {name}.",
+			"deleteBlockedFix": "Desactive la tienda: conserva el historial.",
+			"deleteTitle": "Confirmar eliminación",
+			"deleteDescription": "¿Eliminar {name}? Esta acción no se puede deshacer.",
+			"deleteConfirm": "Sí, eliminar",
+			"deleteCancel": "No"
+		},
+		"form": {
+			"newTitle": "Registrar nueva tienda",
+			"editTitle": "Editar tienda",
+			"newDescription": "Datos de la unidad, identidad visual del Tótem y horario de atención.",
+			"editDescription": "Actualice los datos, la identidad visual y los horarios de la unidad.",
+			"validation": {
+				"company": "Seleccione la empresa de la tienda.",
+				"legalName": "Informe la razón social.",
+				"name": "Informe el nombre comercial.",
+				"cnpj": "CNPJ inválido. Revise los 14 caracteres.",
+				"phone": "Teléfono inválido. Use código de área + número.",
+				"zipCode": "CEP inválido.",
+				"state": "Estado con 2 letras.",
+				"color": "Use un color #RRGGBB."
+			},
+			"hours": {
+				"invalid": "Informe una apertura anterior al cierre para cada día abierto.",
+				"hint": "Agenda de referencia de la tienda. No bloquea la impresión.",
+				"openOn": "Abierto el {day}",
+				"from": "Apertura del {day}",
+				"to": "Cierre del {day}",
+				"until": "a",
+				"closed": "Cerrado"
+			},
+			"saved": "Tienda guardada.",
+			"created": "Tienda creada.",
+			"sections": {
+				"identification": "Identificación",
+				"contacts": "Contactos",
+				"address": "Dirección",
+				"hours": "Horario de atención",
+				"brand": "Identidad visual"
+			},
+			"cnpj": "CNPJ",
+			"cnpjFound": "CNPJ consultado. Revise la razón social e informe el nombre comercial de la unidad.",
+			"company": "Empresa (razón social)",
+			"noCompany": "Registre la empresa antes de registrar una tienda.",
+			"newCompany": "Registrar empresa",
+			"companyPlaceholder": "Seleccione la empresa",
+			"legalName": "Razón social",
+			"name": "Nombre comercial",
+			"phone": "Teléfono",
+			"whatsapp": "WhatsApp",
+			"primaryColor": "Color principal",
+			"secondaryColor": "Color secundario",
+			"previewName": "Su tienda",
+			"previewTitle": "OFERTAS DEL DÍA",
+			"previewButton": "IMPRIMIR OFERTAS",
+			"previewCaption": "Misma pantalla del tótem, con los colores de la tienda",
+			"shortcut": "Guarde con",
+			"cancel": "Cancelar",
+			"saving": "Guardando…",
+			"save": "Guardar cambios",
+			"create": "Crear tienda",
+			"logo": {
+				"label": "Logo del Tótem",
+				"custom": "Logo de la tienda",
+				"default": "Estándar OfertaHub",
+				"hint": "PNG, JPEG, WebP o SVG de hasta 2 MB.",
+				"uploading": "Enviando…",
+				"change": "Cambiar logo",
+				"upload": "Enviar logo",
+				"remove": "Quitar logo",
+				"type": "Use una imagen PNG, JPEG, WebP o SVG.",
+				"size": "El logo debe tener hasta 2 MB."
+			}
+		},
+		"detail": {
+			"noAddress": "Dirección no informada",
+			"createdAt": "Registrada el",
+			"updatedAt": "Actualizada el",
+			"zipCode": "CEP",
+			"address": "Dirección",
+			"cityState": "Ciudad/Estado",
+			"hoursRange": "{from} a {to}"
+		}
+	}
+}

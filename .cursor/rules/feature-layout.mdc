@@ -1,0 +1,43 @@
+---
+description: Feature folders follow the sidebar groups and list screens share one layout
+globs: apps/platform/src/features/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Feature layout
+
+Folder names are English. The tree follows the sidebar, one folder per menu group and one feature per item. Routes stay in `app/` with the public URL.
+
+The signed-in company (switcher, creation, and gate) lives in `features/shell/company`. The menu group Organização is `features/registry/organization`.
+
+```
+features/dashboards/
+  loyalty/
+  customers/
+  stores/
+  campaigns/
+features/apps/
+  customers/
+    list/
+    audiences/
+    personas/
+  loyalty/
+  marketing/
+  reports/
+features/registry/
+  organization/
+    stores/
+    networks/
+  customers/
+  products/
+features/ai/
+features/admin/
+```
+
+Shell, auth, and settings stay in `features/shell`, `features/auth`, and `features/settings`.
+
+# List screens
+
+Record lists use `ListScreen` from `features/shell/list-screen.tsx`. Indicator cards use `MetricCards` from `features/shell/metric-cards.tsx`. Pass data in; do not copy the card markup into a new screen.
+
+A list is: page header, metric cards, `DataTable`, then optional extra blocks. Create pages keep `PageHeader` and do not repeat the metric row.

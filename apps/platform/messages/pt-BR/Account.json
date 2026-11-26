@@ -1,0 +1,24 @@
+{
+	"Account": {
+		"gate": {
+			"checking": "Validando acesso…",
+			"blockedTitle": "Acesso indisponível",
+			"signOut": "Sair da conta",
+			"signOutError": "Não foi possível sair da conta. Tente novamente."
+		},
+		"plan": {
+			"current": "Ambiente atual",
+			"title": "OfertaHub · Homologação",
+			"plan": "Plano",
+			"status": "Situação",
+			"trialEnds": "Fim do teste grátis",
+			"summary": "Empresa com {stores, plural, =0 {0 lojas} one {# loja} other {# lojas}} e {kiosks, plural, =0 {0 Totens cadastrados} one {# Totem cadastrado} other {# Totens cadastrados}}.",
+			"enabled": "{count, plural, =0 {0 Totens habilitados} one {# Totem habilitado} other {# Totens habilitados}}. As ativações atuais são de teste, sem cobrança real.",
+			"manage": "Gerenciar ativações →",
+			"billingTitle": "Assinatura e pagamento",
+			"billingText": "SaaS é o modelo definido para o produto. Cobrança, faturas e troca de plano dependem da futura integração de pagamento.",
+			"billingNote": "Nenhum valor ou plano comercial fictício é exibido.",
+			"devices": "Ver dispositivos →"
+		}
+	}
+}

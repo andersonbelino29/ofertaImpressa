@@ -1,0 +1,17 @@
+---
+title: Fluxo da loja
+description: Os cupons fiscais do dia, a base para comparar com as impressões do Totem.
+---
+
+O **fluxo da loja** é a quantidade de cupons fiscais emitidos por uma loja em um dia.
+Cada cupom é uma passagem pelo caixa; não identifica clientes únicos.
+
+| Rota | O que faz |
+| --- | --- |
+| `GET /v1/analytics/store-flows?storeId=&day=2026-11-10` | `{ storeId, day, coupons }` — `coupons: null` quando nunca foi informado |
+| `PUT /v1/analytics/store-flows` | `{ "storeId": "…", "day": "2026-11-10", "coupons": 1420 }` |
+
+- Um valor por loja e dia: salvar de novo **substitui**, nunca soma.
+- `coupons` inteiro de 0 a 2.147.483.647 ("Selecione a loja, a data e uma quantidade
+  inteira válida."). Dia sem movimento deve ser informado como `0`.
+- Permissões: `storeFlow:read` e `storeFlow:update` (o Operador também pode informar).
