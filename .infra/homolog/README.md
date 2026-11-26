@@ -42,7 +42,7 @@ Rebuild o **platform** sempre que mudar `API_URL` / `AUTH_URL` (ficam no bundle 
 | `API_URL` | Dokploy + build args | URL HTTPS da API de negócio / station |
 | `AUTH_URL` | Dokploy + build args | URL HTTPS do Better Auth (`BETTER_AUTH_URL`) |
 | `CORS_ORIGIN` | APIs | Em geral = `WEB_URL` |
-| `POSTGRES_PASSWORD` | Postgres + `DATABASE_URL` | senha forte |
+| `POSTGRES_PASSWORD` | Postgres + `DATABASE_URL` | use `openssl rand -hex 32` (URL-safe) |
 | `BETTER_AUTH_SECRET` | api-auth, api-platform, worker | ≥ 32 chars, **igual** nos três |
 | `GRAFANA_ADMIN_PASSWORD` | serviço `otel` | senha do login Grafana |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | APIs + worker | padrão `http://otel:4318` |
@@ -61,6 +61,8 @@ Não há seed automático. Fluxo mínimo:
 4. Publique promoções na loja para testar impressão / simulação.
 
 Backup: volume Docker `postgres_data` (e `api_storage` para logos).
+
+Se o `db-migrate` falhar com erro de autenticação depois de mudar `POSTGRES_PASSWORD`, o volume `postgres_data` ainda tem a senha antiga: volte a senha anterior **ou** apague esse volume no Dokploy (reset do banco hml).
 
 ## Conferir saúde
 

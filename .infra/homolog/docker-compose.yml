@@ -19,7 +19,9 @@ x-healthcheck-timing: &healthcheck-timing
   retries: 8
   start_period: 20s
 
-x-otel-endpoint: &otel-endpoint
+# Prefer hex passwords (openssl rand -hex 32) so DATABASE_URL stays valid.
+x-api-runtime-env: &api-runtime-env
+  DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-oferta_impressa_hml}
   OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel:4318}
   OTEL_METRIC_EXPORT_INTERVAL: ${OTEL_METRIC_EXPORT_INTERVAL:-10000}
 
@@ -82,7 +84,13 @@ services:
       dockerfile: packages/db/Dockerfile
     image: oferta-impressa-hml-migrator
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-oferta_impressa_hml}
+      # Build URL inside the migrator (encodeURIComponent) — avoids broken URLs when
+      # POSTGRES_PASSWORD has +, /, =, @, etc.
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-oferta_impressa_hml}
+      MIGRATIONS_FOLDER: /app/migrations
     depends_on:
       postgres:
         condition: service_healthy
@@ -104,11 +112,10 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
       BETTER_AUTH_URL: ${AUTH_URL:?set AUTH_URL}
       CORS_ORIGIN: ${CORS_ORIGIN:?set CORS_ORIGIN}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-oferta_impressa_hml}
+      <<: *api-runtime-env
       REDIS_URL: redis://redis:6379
       OTEL_SERVICE_NAME: platform-auth
       OTEL_SERVICE_VERSION: ${OTEL_SERVICE_VERSION:-0.0.0-hml}
-      <<: *otel-endpoint
     healthcheck:
       test:
         [
@@ -144,7 +151,7 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
       BETTER_AUTH_URL: ${AUTH_URL}
       CORS_ORIGIN: ${CORS_ORIGIN}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-oferta_impressa_hml}
+      <<: *api-runtime-env
       REDIS_URL: redis://redis:6379
       PUBLIC_API_URL: ${API_URL:?set API_URL}
       STORAGE_DIR: ${STORAGE_DIR:-/app/apps/api-platform/.storage}
@@ -153,7 +160,6 @@ services:
       GEMINI_MODEL: ${GEMINI_MODEL:-}
       OTEL_SERVICE_NAME: platform-api
       OTEL_SERVICE_VERSION: ${OTEL_SERVICE_VERSION:-0.0.0-hml}
-      <<: *otel-endpoint
     volumes:
       - api_storage:/app/apps/api-platform/.storage
     healthcheck:
@@ -189,10 +195,9 @@ services:
     environment:
       NODE_ENV: production
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-oferta_impressa_hml}
+      <<: *api-runtime-env
       OTEL_SERVICE_NAME: platform-worker
       OTEL_SERVICE_VERSION: ${OTEL_SERVICE_VERSION:-0.0.0-hml}
-      <<: *otel-endpoint
     depends_on:
       postgres:
         condition: service_healthy
