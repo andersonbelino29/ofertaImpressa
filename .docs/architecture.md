@@ -17,6 +17,7 @@ offer-hub/
 ├── .cursor/rules/                 feature-layout.mdc · data-table.mdc
 ├── .husky/                        pre-commit (Biome) · pre-push (bun run verify)
 ├── .infra/                        OTel collector + Grafana dashboards/alerts
+│   └── homolog/                   compose + envs de homologação (Dokploy) — ver README
 ├── tooling/                       coverage-gate.ts · require-tests.ts (+ tests)
 ├── docker-compose.yml             postgres · redis · otel (Grafana: Tempo, Loki, Prometheus) · apps
 ├── turbo.json · biome.json · bunfig.toml · package.json (scripts: dev, verify, test, infra:up, db:*)
