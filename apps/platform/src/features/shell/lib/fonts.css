@@ -1,0 +1,43 @@
+/* Self-hosted via fontsource — no Google Fonts fetch during `next build`. */
+
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "@fontsource-variable/montserrat/wght.css";
+@import "@fontsource-variable/outfit/wght.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/overpass-mono/400.css";
+@import "@fontsource/overpass-mono/500.css";
+@import "@fontsource/overpass-mono/700.css";
+@import "@fontsource/pt-sans/400.css";
+@import "@fontsource/pt-sans/700.css";
+@import "@fontsource/hedvig-letters-serif/latin-400.css";
+@import "@fontsource/kumbh-sans/400.css";
+
+:root {
+	--font-inter: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-geist: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+	--font-source-serif-4:
+		"Source Serif 4 Variable", "Source Serif 4", ui-serif, Georgia, serif;
+	--font-jetbrains-mono:
+		"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+	--font-roboto: "Roboto", ui-sans-serif, system-ui, sans-serif;
+	--font-plus-jakarta-sans:
+		"Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui,
+		sans-serif;
+	--font-montserrat:
+		"Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+	--font-poppins: "Poppins", ui-sans-serif, system-ui, sans-serif;
+	--font-overpass-mono: "Overpass Mono", ui-monospace, monospace;
+	--font-pt-sans: "PT Sans", ui-sans-serif, system-ui, sans-serif;
+	--font-hedvig-letters-serif: "Hedvig Letters Serif", ui-serif, Georgia, serif;
+	--font-kumbh-sans: "Kumbh Sans", ui-sans-serif, system-ui, sans-serif;
+	--font-outfit: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
