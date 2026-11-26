@@ -21,6 +21,8 @@ COPY --from=builder /app/package.json /app/bun.lock ./
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages ./packages
 COPY --from=builder /app/apps/api-auth/package.json ./apps/api-auth/package.json
+# Workspace links (elysia, varlock, …) live here → ../../../node_modules/.bun
+COPY --from=builder /app/apps/api-auth/node_modules ./apps/api-auth/node_modules
 COPY --from=builder /app/apps/api-auth/.env.schema ./apps/api-auth/.env.schema
 # varlock/auto-load regenerates src/env.ts if missing; bake it in (USER bun can't mkdir).
 COPY --from=builder --chown=bun:bun /app/apps/api-auth/src/env.ts ./apps/api-auth/src/env.ts
