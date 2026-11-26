@@ -20,11 +20,13 @@ Totem físico (Capacitor) **não** entra neste compose: aponta `NEXT_PUBLIC_API_
 3. Compose path: `.infra/homolog/docker-compose.yml`.
 4. Base directory / context: raiz do repo (`/`).
 5. Cole as variáveis de [`.env.example`](./.env.example) no Environment (preencha senhas e domínios reais).
-6. Domínios no Dokploy:
+6. Domínios no Dokploy (porta **do container**, sem publicar no host):
    - `WEB_URL` → serviço `platform` porta **3001**
    - `API_URL` → serviço `api-platform` porta **3000**
    - `AUTH_URL` → serviço `api-auth` porta **3002**
 7. Deploy. O `db-migrate` aplica as migrations antes das APIs subirem.
+
+O compose **não** faz bind em `0.0.0.0:3000/3001/3002` — evita conflito com outros apps no mesmo servidor. O proxy do Dokploy alcança as portas pela rede do compose.
 
 Rebuild o **platform** sempre que mudar `API_URL` / `AUTH_URL` (ficam no bundle `NEXT_PUBLIC_*`).
 
@@ -66,12 +68,4 @@ Docs OpenAPI (homolog): `$AUTH_URL/docs` e `$API_URL/docs`.
 
 ## Local (opcional)
 
-Na raiz do monorepo:
-
-```bash
-cp .infra/homolog/.env.example .infra/homolog/.env
-# edite .env com URLs localhost se for teste local
-docker compose -f .infra/homolog/docker-compose.yml --env-file .infra/homolog/.env up -d --build
-```
-
-Para local puro de desenvolvimento continue usando o `docker-compose.yml` da raiz (`bun run infra:up` / `stack:up`).
+Este compose é para Dokploy (sem `ports:` no host). Para subir homolog localmente e acessar via localhost, acrescente temporariamente `ports` nos serviços HTTP, ou use o `docker-compose.yml` da raiz (`bun run infra:up` / `stack:up`).
