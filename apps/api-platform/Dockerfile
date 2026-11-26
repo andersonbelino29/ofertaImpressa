@@ -24,6 +24,8 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages ./packages
 COPY --from=builder /app/apps/api-platform/package.json ./apps/api-platform/package.json
 COPY --from=builder /app/apps/api-platform/.env.schema ./apps/api-platform/.env.schema
+# varlock/auto-load regenerates src/env.ts if missing; bake it in (USER bun can't mkdir).
+COPY --from=builder --chown=bun:bun /app/apps/api-platform/src/env.ts ./apps/api-platform/src/env.ts
 COPY --from=builder /app/apps/api-platform/dist ./apps/api-platform/dist
 
 EXPOSE 3000

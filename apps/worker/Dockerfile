@@ -22,6 +22,8 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages ./packages
 COPY --from=builder /app/apps/worker/package.json ./apps/worker/package.json
 COPY --from=builder /app/apps/worker/.env.schema ./apps/worker/.env.schema
+# varlock/auto-load regenerates src/env.ts if missing; bake it in (USER bun can't mkdir).
+COPY --from=builder --chown=bun:bun /app/apps/worker/src/env.ts ./apps/worker/src/env.ts
 COPY --from=builder /app/apps/worker/dist ./apps/worker/dist
 
 WORKDIR /app/apps/worker
