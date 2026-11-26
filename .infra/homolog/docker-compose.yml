@@ -112,6 +112,7 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
       BETTER_AUTH_URL: ${AUTH_URL:?set AUTH_URL}
       CORS_ORIGIN: ${CORS_ORIGIN:?set CORS_ORIGIN}
+      AUTH_COOKIE_DOMAIN: ${AUTH_COOKIE_DOMAIN:-}
       <<: *api-runtime-env
       REDIS_URL: redis://redis:6379
       OTEL_SERVICE_NAME: platform-auth
@@ -151,6 +152,7 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
       BETTER_AUTH_URL: ${AUTH_URL}
       CORS_ORIGIN: ${CORS_ORIGIN}
+      AUTH_COOKIE_DOMAIN: ${AUTH_COOKIE_DOMAIN:-}
       <<: *api-runtime-env
       REDIS_URL: redis://redis:6379
       PUBLIC_API_URL: ${API_URL:?set API_URL}

@@ -102,6 +102,14 @@ export function createAuth(config: AuthConfig, deps: AuthDeps) {
 				secure: true,
 				httpOnly: true,
 			},
+			...(config.AUTH_COOKIE_DOMAIN
+				? {
+						crossSubDomainCookies: {
+							enabled: true,
+							domain: config.AUTH_COOKIE_DOMAIN,
+						},
+					}
+				: {}),
 		},
 		hooks: {
 			before: uuidGuard,

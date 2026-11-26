@@ -42,6 +42,7 @@ Rebuild o **platform** sempre que mudar `API_URL` / `AUTH_URL` (ficam no bundle 
 | `API_URL` | Dokploy + build args | URL HTTPS da API de negócio / station |
 | `AUTH_URL` | Dokploy + build args | URL HTTPS do Better Auth (`BETTER_AUTH_URL`) |
 | `CORS_ORIGIN` | APIs | Em geral = `WEB_URL` |
+| `AUTH_COOKIE_DOMAIN` | api-auth + api-platform | `.ofertaimpressa.com.br` (login cross-subdomain) |
 | `POSTGRES_PASSWORD` | Postgres + `DATABASE_URL` | use `openssl rand -hex 32` (URL-safe) |
 | `BETTER_AUTH_SECRET` | api-auth, api-platform, worker | ≥ 32 chars, **igual** nos três |
 | `GRAFANA_ADMIN_PASSWORD` | serviço `otel` | senha do login Grafana |
