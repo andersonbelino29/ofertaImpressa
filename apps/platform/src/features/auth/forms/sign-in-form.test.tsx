@@ -77,11 +77,15 @@ describe("SignInForm", () => {
 		expect(routerSpy.push).not.toHaveBeenCalled();
 	});
 
-	it("signs in with the e-mail lowercased and follows the callback", async () => {
+	it("signs in with the e-mail lowercased and sends to market selection", async () => {
 		search.value = "callbackUrl=/stores";
 		renderWithProviders(<SignInForm />);
 		await fill("  Ana@Mercado.com.br", "Mercado@2026");
-		await waitFor(() => expect(routerSpy.push).toHaveBeenCalledWith("/stores"));
+		await waitFor(() =>
+			expect(routerSpy.push).toHaveBeenCalledWith(
+				"/select-organization?callbackUrl=%2Fstores",
+			),
+		);
 		expect(authClientMock.signIn.email).toHaveBeenCalledWith({
 			email: "ana@mercado.com.br",
 			password: "Mercado@2026",

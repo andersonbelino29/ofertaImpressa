@@ -7,7 +7,7 @@ import { AuthCardHeader } from "@/features/auth/components/auth-card-chrome";
 import { CreateOrganizationForm } from "@/features/shell/company/forms/create-organization-form";
 import { useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
-import { APP_HOME_PATH } from "../lib/paths";
+import { SELECT_ORGANIZATION_PATH } from "../lib/paths";
 
 type ScreenState = "loading" | "ready" | "error";
 
@@ -29,15 +29,8 @@ export function CreateOrganizationScreen() {
 				return;
 			}
 			const organizations = listed.data ?? [];
-			const first = organizations[0];
-			if (first) {
-				const session = await authClient.getSession();
-				if (!session.data?.session.activeOrganizationId) {
-					await authClient.organization.setActive({
-						organizationId: first.id,
-					});
-				}
-				if (!cancelled) router.replace(APP_HOME_PATH);
+			if (organizations.length > 0) {
+				router.replace(SELECT_ORGANIZATION_PATH);
 				return;
 			}
 			setState("ready");

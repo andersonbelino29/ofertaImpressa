@@ -3,15 +3,16 @@
 import { Button } from "@offer-hub/ui/components/button";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useState } from "react";
-import { useRouter } from "@/i18n/navigation";
-import { ensureActiveOrganization } from "../lib/ensure-active-organization";
-import { CREATE_ORGANIZATION_PATH } from "../lib/paths";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { CREATE_ORGANIZATION_PATH, selectOrganizationPath } from "../lib/paths";
+import { resolveOrganizationAccess } from "../lib/resolve-organization-access";
 
 type GateState = "loading" | "ready" | "error";
 
 export function OrganizationGate({ children }: { children: ReactNode }) {
 	const t = useTranslations("Organization.create");
 	const router = useRouter();
+	const pathname = usePathname();
 	const [state, setState] = useState<GateState>("loading");
 	const [attempt, setAttempt] = useState(0);
 
@@ -20,14 +21,22 @@ export function OrganizationGate({ children }: { children: ReactNode }) {
 		async function check() {
 			if (attempt < 0) return;
 			setState("loading");
-			const ensured = await ensureActiveOrganization();
+			const access = await resolveOrganizationAccess();
 			if (cancelled) return;
-			if (ensured.ok) {
+			if (access.status === "ready") {
 				setState("ready");
 				return;
 			}
-			if (ensured.reason === "none") {
+			if (access.status === "none") {
 				router.replace(CREATE_ORGANIZATION_PATH);
+				return;
+			}
+			if (access.status === "needs_select") {
+				const returnTo =
+					pathname && !pathname.includes("/select-organization")
+						? pathname
+						: null;
+				router.replace(selectOrganizationPath(returnTo));
 				return;
 			}
 			setState("error");
@@ -36,7 +45,7 @@ export function OrganizationGate({ children }: { children: ReactNode }) {
 		return () => {
 			cancelled = true;
 		};
-	}, [router, attempt]);
+	}, [router, attempt, pathname]);
 
 	if (state === "ready") return children;
 

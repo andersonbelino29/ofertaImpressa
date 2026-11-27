@@ -194,6 +194,18 @@
 			"checkError": "We couldn't check your account.",
 			"retry": "Try again"
 		},
+		"select": {
+			"documentTitle": "Choose market",
+			"badge": "WELCOME",
+			"title": "Which market do you want to open?",
+			"description": "Pick a market to continue. You can switch later from the menu.",
+			"select": "Open",
+			"selecting": "Opening...",
+			"selectError": "We couldn't open this market.",
+			"loading": "Loading your markets...",
+			"checkError": "We couldn't load your markets.",
+			"retry": "Try again"
+		},
 		"switcher": {
 			"label": "Market",
 			"list": "Your markets",

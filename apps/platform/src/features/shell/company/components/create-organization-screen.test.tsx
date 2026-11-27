@@ -19,10 +19,10 @@ vi.mock(
 beforeEach(resetAuthClientMock);
 
 describe("CreateOrganizationScreen", () => {
-	it("goes to the dashboard when the user already has a market", async () => {
+	it("goes to market selection when the user already has a market", async () => {
 		renderWithProviders(<CreateOrganizationScreen />);
 		await waitFor(() =>
-			expect(routerSpy.replace).toHaveBeenCalledWith("/dashboard"),
+			expect(routerSpy.replace).toHaveBeenCalledWith("/select-organization"),
 		);
 	});
 

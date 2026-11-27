@@ -194,6 +194,18 @@
 			"checkError": "Não foi possível verificar sua conta.",
 			"retry": "Tentar de novo"
 		},
+		"select": {
+			"documentTitle": "Escolher mercado",
+			"badge": "BEM-VINDO",
+			"title": "Qual mercado você quer acessar?",
+			"description": "Escolha o mercado para continuar. Você pode trocar depois pelo menu.",
+			"select": "Entrar",
+			"selecting": "Entrando...",
+			"selectError": "Não foi possível abrir este mercado.",
+			"loading": "Carregando seus mercados...",
+			"checkError": "Não foi possível carregar seus mercados.",
+			"retry": "Tentar de novo"
+		},
 		"switcher": {
 			"label": "Mercado",
 			"list": "Seus mercados",

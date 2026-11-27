@@ -4,7 +4,7 @@ import createMiddleware from "next-intl/middleware";
 import { type AppLocale, routing } from "@/i18n/routing";
 
 const ROOT_ROUTE = "/";
-const LANDING_ROUTE = "/dashboard";
+const LANDING_ROUTE = "/select-organization";
 
 const GUEST_ROUTES = [
 	"/login",

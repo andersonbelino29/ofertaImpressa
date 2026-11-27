@@ -52,25 +52,10 @@ export function OrganizationSwitcher() {
 			authClient.organization.list(),
 			authClient.getSession(),
 		]);
-		const nextOrganizations = listed.data ?? [];
-		let nextActiveId = session.data?.session.activeOrganizationId ?? null;
-		const first = nextOrganizations[0];
-		// Session may have no active org while the list is non-empty — activate one
-		// instead of painting the first row as selected (that blocked a manual fix).
-		if (!nextActiveId && first) {
-			const result = await authClient.organization.setActive({
-				organizationId: first.id,
-			});
-			if (result.error) {
-				toast.error(result.error.message || t("switchError"));
-			} else {
-				nextActiveId = first.id;
-			}
-		}
-		setOrganizations(nextOrganizations);
-		setActiveId(nextActiveId);
+		setOrganizations(listed.data ?? []);
+		setActiveId(session.data?.session.activeOrganizationId ?? null);
 		setLoaded(true);
-	}, [t]);
+	}, []);
 
 	useEffect(() => {
 		void load();

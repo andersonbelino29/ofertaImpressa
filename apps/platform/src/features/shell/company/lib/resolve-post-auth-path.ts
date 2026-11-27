@@ -1,11 +1,10 @@
-import { ensureActiveOrganization } from "./ensure-active-organization";
-import { APP_HOME_PATH, CREATE_ORGANIZATION_PATH } from "./paths";
+import { selectOrganizationPath } from "./paths";
 
+/**
+ * After sign-in, send the user to pick a market.
+ * Do not call organization.list here — the session cookie may not be ready yet
+ * and a UNAUTHORIZED response bounces the flow back to /login.
+ */
 export async function resolvePostAuthPath(callbackUrl: string | null) {
-	const ensured = await ensureActiveOrganization();
-	if (!ensured.ok && ensured.reason === "none") {
-		return CREATE_ORGANIZATION_PATH;
-	}
-	// list/setActive errors: still enter the app — OrganizationGate retries and surfaces them
-	return callbackUrl ?? APP_HOME_PATH;
+	return selectOrganizationPath(callbackUrl);
 }
