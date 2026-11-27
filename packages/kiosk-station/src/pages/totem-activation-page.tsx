@@ -22,14 +22,50 @@ const defaultGoKiosk = () => {
 	if (typeof location !== "undefined") location.assign("/kiosk");
 };
 
+/** Human-readable activation failure; `debug` adds status/code/API for device QA. */
+export function formatActivationFailure(
+	err: unknown,
+	opts: { debug?: boolean; apiUrl?: string; fallback: string },
+): string {
+	const debug = opts.debug === true;
+	if (!(err instanceof ApiError)) {
+		if (!debug) return opts.fallback;
+		return [
+			opts.fallback,
+			String(err),
+			opts.apiUrl ? `API=${opts.apiUrl}` : null,
+		]
+			.filter(Boolean)
+			.join("\n");
+	}
+	const userMessage =
+		err.status > 0 ? (err.errors[0]?.message ?? err.message) : opts.fallback;
+	if (!debug) return userMessage;
+	return [
+		userMessage,
+		`status=${err.status} code=${err.code}`,
+		err.fix ? `fix=${err.fix}` : null,
+		err.supportCode ? `support=${err.supportCode}` : null,
+		opts.apiUrl ? `API=${opts.apiUrl}` : null,
+	]
+		.filter(Boolean)
+		.join("\n");
+}
+
 /** `/totem`: the device exchanges the installation code for its own credential. */
 export function TotemActivationPage({
 	api = createStationApi(),
+	apiUrl,
+	debugErrors = false,
 	onActivated = defaultGoKiosk,
 	onAlreadyActivated,
 	Logo = DefaultStationLogo,
 }: {
 	api?: ReturnType<typeof createStationApi>;
+	/** Shown in debug error text (usually NEXT_PUBLIC_API_URL). */
+	apiUrl?: string;
+	/** Temporary: surface status/code/API on activation failure (QA APK). */
+	debugErrors?: boolean;
 	onActivated?: () => void;
 	onAlreadyActivated?: () => void;
 	Logo?: ComponentType<{ className?: string }>;
@@ -66,9 +102,11 @@ export function TotemActivationPage({
 			onActivated();
 		} catch (err) {
 			setError(
-				err instanceof ApiError && err.status > 0
-					? (err.errors[0]?.message ?? err.message)
-					: t("failed"),
+				formatActivationFailure(err, {
+					debug: debugErrors,
+					apiUrl,
+					fallback: t("failed"),
+				}),
 			);
 		} finally {
 			setPending(false);
@@ -122,7 +160,7 @@ export function TotemActivationPage({
 				{error ? (
 					<p
 						role="alert"
-						className="rounded-xl bg-[#fff0eb] px-4 py-3 font-semibold text-[#a34429] text-sm"
+						className="whitespace-pre-wrap rounded-xl bg-[#fff0eb] px-4 py-3 font-semibold text-[#a34429] text-sm"
 					>
 						{error}
 					</p>

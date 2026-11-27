@@ -41,7 +41,7 @@ Rebuild o **platform** sempre que mudar `API_URL` / `AUTH_URL` (ficam no bundle 
 | `WEB_URL` | Dokploy | URL HTTPS do painel |
 | `API_URL` | Dokploy + build args | URL HTTPS da API de negócio / station |
 | `AUTH_URL` | Dokploy + build args | URL HTTPS do Better Auth (`BETTER_AUTH_URL`) |
-| `CORS_ORIGIN` | APIs | Em geral = `WEB_URL` |
+| `CORS_ORIGIN` | **api-auth e api-platform** | Lista com vírgula: `WEB_URL` + origens do APK (`https://localhost,capacitor://localhost`). As duas APIs precisam do mesmo valor. |
 | `AUTH_COOKIE_DOMAIN` | api-auth + api-platform | `.ofertaimpressa.com.br` (login cross-subdomain) |
 | `POSTGRES_PASSWORD` | Postgres + `DATABASE_URL` | use `openssl rand -hex 32` (URL-safe) |
 | `BETTER_AUTH_SECRET` | api-auth, api-platform, worker | ≥ 32 chars, **igual** nos três |

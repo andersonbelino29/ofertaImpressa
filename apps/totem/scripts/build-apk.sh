@@ -57,8 +57,11 @@ unset CAP_LIVE_RELOAD_URL || true
 
 export NEXT_PUBLIC_API_URL="$API_URL"
 export NEXT_PUBLIC_APP_VERSION="${NEXT_PUBLIC_APP_VERSION:-totem-$(date +%Y%m%d)}"
+# Detalhe de erro na tela de ativação (status/code/API). Remover / zerar depois do teste.
+export NEXT_PUBLIC_STATION_DEBUG_ERRORS="${NEXT_PUBLIC_STATION_DEBUG_ERRORS:-1}"
 
 echo "==> next build (static export → out/)"
+echo "==> STATION_DEBUG_ERRORS=$NEXT_PUBLIC_STATION_DEBUG_ERRORS"
 bun run build
 
 echo "==> cap sync android"

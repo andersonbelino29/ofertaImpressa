@@ -2,6 +2,7 @@ import { apiKey } from "@better-auth/api-key";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import type { Database } from "@offer-hub/db";
 import * as schema from "@offer-hub/db/schema/auth";
+import { corsOriginList, primaryCorsOrigin } from "@offer-hub/http";
 import { betterAuth } from "better-auth";
 import { openAPI } from "better-auth/plugins";
 import { bearer } from "better-auth/plugins/bearer";
@@ -70,7 +71,10 @@ export function createAuth(config: AuthConfig, deps: AuthDeps) {
 			usePlural: true,
 		}),
 		secondaryStorage: storage,
-		trustedOrigins: [config.CORS_ORIGIN, ...(config.trustedOrigins ?? [])],
+		trustedOrigins: [
+			...corsOriginList(config.CORS_ORIGIN),
+			...(config.trustedOrigins ?? []),
+		],
 		emailAndPassword: {
 			enabled: true,
 			minPasswordLength: 10,
@@ -126,7 +130,7 @@ export function createAuth(config: AuthConfig, deps: AuthDeps) {
 						kind: "invitation",
 						to: data.email,
 						subject: `OfertaHub: convite para ${data.organization.name}`,
-						url: `${config.CORS_ORIGIN.replace(/\/$/, "")}/accept-invitation/${data.id}`,
+						url: `${primaryCorsOrigin(config.CORS_ORIGIN).replace(/\/$/, "")}/accept-invitation/${data.id}`,
 					}),
 				organizationHooks: {
 					afterRemoveMember: async ({ member }) =>

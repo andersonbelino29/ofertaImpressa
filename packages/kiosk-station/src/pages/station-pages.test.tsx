@@ -76,6 +76,30 @@ describe("TotemActivationPage", () => {
 		expect(localStorage.getItem(STATION_STORAGE_KEY)).toBeNull();
 	});
 
+	it("surfaces status, code and API when debugErrors is on", async () => {
+		const api = createStationApi("http://station.test");
+		vi.spyOn(api, "activate").mockRejectedValue(
+			new ApiError({ status: 0, code: "network_error", title: "x" }),
+		);
+		renderWithProviders(
+			<TotemActivationPage
+				api={api}
+				apiUrl="https://api-hml.example"
+				debugErrors
+			/>,
+		);
+		fireEvent.change(await screen.findByLabelText("Código de instalação"), {
+			target: { value: "X" },
+		});
+		fireEvent.click(screen.getByRole("button", { name: "Ativar este Totem" }));
+		expect(
+			await screen.findByText(/status=0 code=network_error/),
+		).toBeInTheDocument();
+		expect(
+			screen.getByText(/API=https:\/\/api-hml\.example/),
+		).toBeInTheDocument();
+	});
+
 	it("activates with an uppercased code and stores the credential", async () => {
 		const onActivated = vi.fn();
 		const api = createStationApi("http://station.test");

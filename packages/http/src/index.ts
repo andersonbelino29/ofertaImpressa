@@ -4,6 +4,11 @@ export {
 	DEFAULT_ALLOWED_HEADERS,
 	EXPOSED_HEADERS,
 } from "./app/cors";
+export {
+	corsOriginList,
+	parseCorsOrigins,
+	primaryCorsOrigin,
+} from "./app/cors-origins";
 export type { CreateApiOptions } from "./app/create-api";
 export { createApi } from "./app/create-api";
 export type { OpenApiTag } from "./app/default-tags";

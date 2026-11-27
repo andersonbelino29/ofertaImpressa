@@ -1,7 +1,7 @@
 import "./instrumentation";
 
+const { parseCorsOrigins } = await import("@offer-hub/http");
 const { createPlatformApi } = await import("./create-platform-api");
-const { parseCorsOrigins } = await import("./cors-origins");
 const { ENV } = await import("./env.server");
 const { auth, areas, checks, geo, storage, textModel } = await import(
 	"./services"

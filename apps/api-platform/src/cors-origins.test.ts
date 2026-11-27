@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { parseCorsOrigins } from "./cors-origins";
+import { parseCorsOrigins } from "@offer-hub/http";
 
 describe("parseCorsOrigins", () => {
 	it("keeps a single origin as a string", () => {
