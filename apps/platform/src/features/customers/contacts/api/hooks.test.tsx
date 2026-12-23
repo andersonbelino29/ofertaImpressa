@@ -125,7 +125,7 @@ describe("contacts hooks", () => {
 				storeId: "s1",
 				file: new File(["x"], "a.csv"),
 			});
-			await result.current.send.mutateAsync("Olá");
+			await result.current.send.mutateAsync({ body: "Olá" });
 			await result.current.welcome.mutateAsync({
 				storeId: "s1",
 				body: "Oi [NOME]",

@@ -11,8 +11,18 @@ import type {
 	MessageCampaignStatus,
 	NewMessageCampaign,
 } from "./campaigns/message-campaign";
-import type { Message, NewMessage } from "./conversations/message";
+import type {
+	Message,
+	MessageStatus,
+	NewMessage,
+} from "./conversations/message";
 import type { WelcomeMessage } from "./welcome/welcome-message";
+import type { WhatsappConnection } from "./whatsapp/whatsapp-connection";
+import type {
+	NewWhatsappTemplate,
+	WhatsappTemplate,
+	WhatsappTemplatePatch,
+} from "./whatsapp/whatsapp-template";
 
 export type { Clock, Page, PageResult, SortDirection };
 
@@ -85,12 +95,57 @@ export interface MessageRepository {
 		contactId: string,
 		limit: number,
 	): Promise<Message[]>;
+	findByExternalId(
+		organizationId: string,
+		externalId: string,
+	): Promise<Message | null>;
+	updateStatus(
+		organizationId: string,
+		id: string,
+		status: MessageStatus,
+	): Promise<Message | null>;
+	/** When the contact last wrote to us (opens the 24h free-text window). */
+	lastInboundAt(
+		organizationId: string,
+		contactId: string,
+	): Promise<Date | null>;
+}
+
+export interface WhatsappConnectionRepository {
+	find(organizationId: string): Promise<WhatsappConnection | null>;
+	/** By the SHA-256 of the webhook URL secret. */
+	findByTokenHash(tokenHash: string): Promise<WhatsappConnection | null>;
+	/** Insert or replace the organization's connection. */
+	save(connection: WhatsappConnection): Promise<WhatsappConnection>;
+}
+
+export interface WhatsappTemplateRepository {
+	/** Newest first. */
+	list(organizationId: string): Promise<WhatsappTemplate[]>;
+	findById(
+		organizationId: string,
+		id: string,
+	): Promise<WhatsappTemplate | null>;
+	findByName(
+		organizationId: string,
+		name: string,
+		language: string,
+	): Promise<WhatsappTemplate | null>;
+	insert(template: NewWhatsappTemplate): Promise<WhatsappTemplate>;
+	update(
+		organizationId: string,
+		id: string,
+		patch: WhatsappTemplatePatch,
+	): Promise<WhatsappTemplate>;
+	delete(organizationId: string, id: string): Promise<void>;
 }
 
 export type CommunicationRepositories = {
 	welcome: WelcomeMessageRepository;
 	campaigns: MessageCampaignRepository;
 	messages: MessageRepository;
+	whatsappConnections: WhatsappConnectionRepository;
+	whatsappTemplates: WhatsappTemplateRepository;
 };
 
 export interface UnitOfWork {
@@ -109,6 +164,11 @@ export type CommunicationEvents = {
 	"message_campaign.sent": { campaignId: string; recipientsCount: number };
 	"message_campaign.deleted": { campaignId: string };
 	"message.queued": { messageId: string; contactId: string };
+	"message.received": { messageId: string; contactId: string };
+	"whatsapp.connected": { mode: string };
+	"whatsapp.disconnected": Record<string, never>;
+	"whatsapp_template.created": { templateId: string; name: string };
+	"whatsapp_template.deleted": { templateId: string; name: string };
 };
 
 export type CommunicationEventType = keyof CommunicationEvents;
@@ -140,6 +200,11 @@ export interface ContactDirectory {
 		contactIds: string[],
 		at: Date,
 	): Promise<void>;
+	/** The contact with this national number (DDD + 9 digits) in any store. */
+	findByWhatsapp(
+		organizationId: string,
+		whatsapp: string,
+	): Promise<AudienceMember | null>;
 }
 
 export type StoreRef = { id: string; name: string };
@@ -151,23 +216,82 @@ export interface StoreLookup {
 
 // ---------------------------------------------------------------- channel
 
+export type OutgoingTemplate = {
+	name: string;
+	language: string;
+	/** The `{{n}}` values, in order. */
+	variables: string[];
+};
+
 export type OutgoingMessage = {
 	contactId: string;
+	/** National number: DDD + 9 digits. */
 	whatsapp: string;
 	body: string;
+	/** Sent as this template instead of free text (outside the 24h window). */
+	template?: OutgoingTemplate;
 };
 
 export type DeliveryStatus = "queued" | "sent" | "failed";
 
+export type DeliveryResult = {
+	status: DeliveryStatus;
+	/** The provider's message id, to match delivery receipts. */
+	externalId: string | null;
+};
+
 /**
- * Where messages leave the platform. Today a simulator (every message is
- * `sent`, nothing leaves); a WhatsApp provider later.
+ * Where messages leave the platform: the organization's WhatsApp number when
+ * connected, otherwise a simulator (every message is `sent`, nothing leaves).
  */
 export interface MessageChannel {
 	readonly name: string;
-	/** One status per message, same order. */
+	/** One result per message, same order. */
 	deliver(
 		organizationId: string,
 		messages: OutgoingMessage[],
-	): Promise<DeliveryStatus[]>;
+	): Promise<DeliveryResult[]>;
+}
+
+// ---------------------------------------------------------------- WhatsApp provider
+
+export type RemoteTemplate = {
+	name: string;
+	language: string;
+	/** Meta's review status, as reported. */
+	status: string;
+};
+
+export type NewRemoteTemplate = {
+	name: string;
+	language: string;
+	category: "MARKETING" | "UTILITY";
+	bodyText: string;
+	bodyExample: string[];
+};
+
+/** What communication uses of D-API (the official WhatsApp API provider). */
+export interface WhatsappGateway {
+	sendText(input: {
+		connectionId: string;
+		/** International digits, no `+`. */
+		to: string;
+		text: string;
+	}): Promise<{ externalId: string | null }>;
+	sendTemplate(input: {
+		connectionId: string;
+		to: string;
+		name: string;
+		language: string;
+		variables: string[];
+	}): Promise<{ externalId: string | null }>;
+	listTemplates(connectionId: string): Promise<RemoteTemplate[]>;
+	/** Submits to Meta's review; answers the initial status. */
+	createTemplate(
+		connectionId: string,
+		template: NewRemoteTemplate,
+	): Promise<{ status: string }>;
+	deleteTemplate(connectionId: string, name: string): Promise<void>;
+	/** Removes the connection on D-API's side. */
+	disconnect(connectionId: string): Promise<void>;
 }

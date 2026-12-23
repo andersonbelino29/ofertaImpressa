@@ -23,6 +23,7 @@ import {
 import { PasswordInput } from "@/features/auth/components/password-input";
 import { PasswordRequirements } from "@/features/auth/components/password-requirements";
 import { authErrorKey } from "@/features/auth/model/auth-errors";
+import { savePendingSignup } from "@/features/auth/model/pending-signup";
 import {
 	maskWhatsapp,
 	normalizeEmail,
@@ -31,18 +32,13 @@ import {
 	signUpSchema,
 	whatsappDigits,
 } from "@/features/auth/model/sign-up";
-import { createMarketOrganization } from "@/features/shell/company/lib/create-market-organization";
-import {
-	APP_HOME_PATH,
-	CREATE_ORGANIZATION_PATH,
-} from "@/features/shell/company/lib/paths";
 import { Link, useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
 
 /**
- * "Conheça o OfertaHub": creates the user, then the market's organization
- * (named after "Nome do mercado") and opens the dashboard. The trial starts
- * with the account (billing).
+ * "Conheça o OfertaHub": creates the user, then asks for the e-mail OTP before
+ * creating the market organization. The free trial starts on first access
+ * after activation (billing).
  */
 export function SignUpForm() {
 	const t = useTranslations("Auth.signUp");
@@ -80,18 +76,14 @@ export function SignUpForm() {
 			setFailure(errors(key === "generic" ? "signUpFailed" : key));
 			return;
 		}
-		try {
-			await createMarketOrganization({
-				name: values.marketName,
-				metadata: { whatsapp: whatsappDigits(values.whatsapp) },
-			});
-		} catch {
-			toast.error(errors("organizationFailed"));
-			router.push(CREATE_ORGANIZATION_PATH);
-			return;
-		}
+		const email = normalizeEmail(values.email);
+		savePendingSignup({
+			email,
+			marketName: values.marketName.trim(),
+			whatsapp: whatsappDigits(values.whatsapp),
+		});
 		toast.success(t("toastSuccess"));
-		router.push(APP_HOME_PATH);
+		router.push(`/activate?email=${encodeURIComponent(email)}`);
 	}
 
 	const { isSubmitting, isValid } = form.formState;

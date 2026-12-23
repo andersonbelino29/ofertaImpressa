@@ -1,6 +1,11 @@
 import { afterAll, describe, expect, it } from "bun:test";
 import { createUnavailableTextModel } from "@offer-hub/ai";
 import { FakeTextModel } from "@offer-hub/ai/testing";
+import {
+	connectWhatsapp,
+	createTestCommunicationOnDb,
+	type TestCommunicationOnDb,
+} from "@offer-hub/communication/testing";
 import type { Problem } from "@offer-hub/http";
 import { createAreaFixture } from "../../testing/area-fixture";
 import { integrationsModule, integrationsTags } from "./integrations.module";
@@ -8,11 +13,22 @@ import type { IntegrationsStatus } from "./integrations.schemas";
 
 type Body<T> = { data: T; meta: { requestId: string } };
 
-const configured = await createAreaFixture((t) =>
-	integrationsModule({ auth: t.auth, ai: new FakeTextModel() }),
-);
+let comm: TestCommunicationOnDb;
+const configured = await createAreaFixture((t) => {
+	comm = createTestCommunicationOnDb(t.db);
+	return integrationsModule({
+		auth: t.auth,
+		ai: new FakeTextModel(),
+		communication: comm,
+	});
+});
 const missing = await createAreaFixture(
-	(t) => integrationsModule({ auth: t.auth, ai: createUnavailableTextModel() }),
+	(t) =>
+		integrationsModule({
+			auth: t.auth,
+			ai: createUnavailableTextModel(),
+			communication: createTestCommunicationOnDb(t.db),
+		}),
 	"beta",
 );
 afterAll(async () => {
@@ -42,6 +58,18 @@ describe("GET /v1/integrations/status", () => {
 			messaging: "simulated",
 		});
 		expect(body.meta.requestId).toBeTruthy();
+	});
+
+	it("reports `whatsapp` once the organization's number is connected", async () => {
+		await connectWhatsapp(comm, configured.owner.organizationId);
+		const res = await configured.send(
+			"GET",
+			"/v1/integrations/status",
+			configured.owner.bearer,
+		);
+		expect(
+			((await res.json()) as Body<IntegrationsStatus>).data.messaging,
+		).toBe("whatsapp");
 	});
 
 	it("says the AI is pending when no key is configured", async () => {

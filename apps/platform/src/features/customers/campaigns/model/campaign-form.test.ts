@@ -5,6 +5,7 @@ import {
 	campaignFormOf,
 	campaignFormSchema,
 	emptyCampaignForm,
+	NO_TEMPLATE,
 	scheduledAtOf,
 	toCampaignInput,
 } from "./campaign-form";
@@ -22,6 +23,7 @@ describe("campaign form", () => {
 			storeId: "all",
 			listId: ALL_CONTACTS,
 			body: "",
+			templateId: NO_TEMPLATE,
 			scheduledAt: "",
 			aiGenerated: false,
 		});
@@ -61,6 +63,7 @@ describe("campaign form", () => {
 			body: "Oi",
 			storeId: STORE_A,
 			listId: LIST_A,
+			templateId: null,
 			aiGenerated: true,
 		});
 		expect(toCampaignInput(emptyCampaignForm())).toMatchObject({

@@ -26,6 +26,8 @@ export type Message = {
 	body: string;
 	status: MessageStatus;
 	aiGenerated: boolean;
+	/** The provider's id of the message (WhatsApp); null on the simulated channel. */
+	externalId: string | null;
 	createdAt: Date;
 };
 

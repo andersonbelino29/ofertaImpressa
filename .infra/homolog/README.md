@@ -1,10 +1,11 @@
 # Homologação (Dokploy)
 
-Stack de staging da **Oferta Impressa**: Postgres + Redis + OTEL/Grafana + migrate + api-auth + api-platform + worker + platform (admin).
+Stack de staging da **Oferta Impressa**: Postgres + Redis + OTEL/Grafana + migrate + api-auth + api-platform + worker + platform + **admin** (console ops interno).
 
 | Serviço | Porta no container | Domínio sugerido |
 | --- | --- | --- |
 | `platform` | 3001 | `https://hml.…` (`WEB_URL`) |
+| `admin` | 3003 | `https://admin-hml.…` (`ADMIN_URL`) |
 | `api-platform` | 3000 | `https://api-hml.…` (`API_URL`) |
 | `api-auth` | 3002 | `https://auth-hml.…` (`AUTH_URL`) |
 | `otel` (Grafana LGTM) | 3000 | `https://grafana-hml.…` (`GRAFANA_URL`) |
@@ -25,6 +26,7 @@ Totem físico (Capacitor) **não** entra neste compose: aponta `NEXT_PUBLIC_API_
 5. Cole as variáveis de [`.env.example`](./.env.example) no Environment (preencha senhas e domínios reais).
 6. Domínios no Dokploy (porta **do container**, sem publicar no host):
    - `WEB_URL` → serviço `platform` porta **3001**
+   - `ADMIN_URL` → serviço `admin` porta **3003**
    - `API_URL` → serviço `api-platform` porta **3000**
    - `AUTH_URL` → serviço `api-auth` porta **3002**
    - `GRAFANA_URL` → serviço `otel` porta **3000**
@@ -32,16 +34,22 @@ Totem físico (Capacitor) **não** entra neste compose: aponta `NEXT_PUBLIC_API_
 
 O compose **não** faz bind em `0.0.0.0:3000/3001/3002` — evita conflito com outros apps no mesmo servidor. O proxy do Dokploy alcança as portas pela rede do compose.
 
-Rebuild o **platform** sempre que mudar `API_URL` / `AUTH_URL` (ficam no bundle `NEXT_PUBLIC_*`).
+Rebuild **platform** e **admin** quando mudar `API_URL` / `AUTH_URL` (ficam no bundle `NEXT_PUBLIC_*`).
+
+O **admin** usa login próprio (`ADMIN_EMAIL` / `ADMIN_PASSWORD` na api-platform, rota `/v1/ops/*`). Inclua `ADMIN_URL` em `CORS_ORIGIN` nas duas APIs.
 
 ## Envs obrigatórios
 
 | Variável | Onde | O que é |
 | --- | --- | --- |
-| `WEB_URL` | Dokploy | URL HTTPS do painel |
+| `WEB_URL` | Dokploy | URL HTTPS do app cliente (platform) |
+| `ADMIN_URL` | Dokploy | URL HTTPS do console ops |
 | `API_URL` | Dokploy + build args | URL HTTPS da API de negócio / station |
 | `AUTH_URL` | Dokploy + build args | URL HTTPS do Better Auth (`BETTER_AUTH_URL`) |
-| `CORS_ORIGIN` | **api-auth e api-platform** | Lista com vírgula: `WEB_URL` + origens do APK (`https://localhost,capacitor://localhost`). As duas APIs precisam do mesmo valor. |
+| `CORS_ORIGIN` | **api-auth e api-platform** | Lista com vírgula: `WEB_URL`, `ADMIN_URL` + origens do APK (`https://localhost,capacitor://localhost`). As duas APIs precisam do mesmo valor. |
+| `ADMIN_EMAIL` | api-platform | E-mail do login ops |
+| `ADMIN_PASSWORD` | api-platform | Senha do login ops |
+| `ADMIN_SESSION_SECRET` | api-platform | Segredo do token Bearer ops (default: `BETTER_AUTH_SECRET`) |
 | `AUTH_COOKIE_DOMAIN` | api-auth + api-platform | `.ofertaimpressa.com.br` (login cross-subdomain) |
 | `POSTGRES_PASSWORD` | Postgres + `DATABASE_URL` | use `openssl rand -hex 32` (URL-safe) |
 | `BETTER_AUTH_SECRET` | api-auth, api-platform, worker | ≥ 32 chars, **igual** nos três |
@@ -71,6 +79,7 @@ Se o `db-migrate` falhar com erro de autenticação depois de mudar `POSTGRES_PA
 curl -sf "$AUTH_URL/ready"
 curl -sf "$API_URL/ready"
 curl -sf "$WEB_URL/"
+curl -sf "$ADMIN_URL/"
 ```
 
 Grafana: `$GRAFANA_URL` (user `GRAFANA_ADMIN_USER` / `GRAFANA_ADMIN_PASSWORD`).

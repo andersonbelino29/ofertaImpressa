@@ -9,6 +9,7 @@ import {
 	uuid,
 } from "drizzle-orm/pg-core";
 import { messageCampaignStatusEnum } from "./enums";
+import { whatsappTemplates } from "./whatsapp-templates";
 
 /** Campanha: one message sent to the contacts of a store or list. */
 export const messageCampaigns = pgTable(
@@ -24,6 +25,10 @@ export const messageCampaigns = pgTable(
 		/** crm list id: stored, never joined. */
 		listId: uuid("list_id"),
 		body: text("body").notNull(),
+		/** WhatsApp template sent to every recipient (required to send on WhatsApp). */
+		templateId: uuid("template_id").references(() => whatsappTemplates.id, {
+			onDelete: "set null",
+		}),
 		status: messageCampaignStatusEnum("status").notNull().default("draft"),
 		scheduledAt: timestamp("scheduled_at", { withTimezone: true }),
 		sentAt: timestamp("sent_at", { withTimezone: true }),

@@ -7,11 +7,13 @@ import {
 } from "./in-memory";
 import { messageRepositoryContract } from "./message-repository.contract";
 import { welcomeRepositoryContract } from "./welcome-repository.contract";
+import { whatsappRepositoryContract } from "./whatsapp-repository.contract";
 
 const setup = async () => createInMemoryRepositories(emptyState());
 campaignRepositoryContract("in-memory", setup);
 messageRepositoryContract("in-memory", setup);
 welcomeRepositoryContract("in-memory", setup);
+whatsappRepositoryContract("in-memory", setup);
 
 describe("InMemoryUnitOfWork", () => {
 	it("restores the state when the work throws", async () => {

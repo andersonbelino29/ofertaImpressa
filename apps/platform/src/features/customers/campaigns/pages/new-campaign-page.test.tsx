@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { CONNECTED, whatsappTemplate } from "@/features/shell/whatsapp/testing";
 import { list, mockFetch, ok, problem } from "@/testing/fetch-mock";
 import { renderWithProviders } from "@/testing/render";
 import { routerSpy } from "@/testing/setup";
@@ -19,8 +20,22 @@ vi.mock("sonner", () => ({ toast }));
 
 const path = `/v1/message-campaigns/${CAMPAIGN_ID}`;
 
-function setup(me: object = MESSAGING_ME.owner) {
+function setup(me: object = MESSAGING_ME.owner, whatsapp?: object) {
 	const api = mockFetch({
+		...(whatsapp
+			? {
+					"GET /v1/whatsapp": () => ok(whatsapp),
+					"GET /v1/whatsapp/templates": () =>
+						ok([
+							whatsappTemplate(),
+							whatsappTemplate({
+								id: "0190a000-0000-7000-8000-0000000000t2",
+								name: "ainda_em_analise",
+								status: "pending",
+							}),
+						]),
+				}
+			: {}),
 		"GET /v1/me": () => ok(me),
 		"GET /v1/stores": () => list(STORES),
 		"GET /v1/contact-lists": () => list(LISTS),
@@ -137,6 +152,7 @@ describe("NewCampaignPage", () => {
 			storeId: null,
 			listId: null,
 			body: "*Quinta da Carne* 🥩 Venha!",
+			templateId: null,
 			aiGenerated: true,
 		});
 		expect(routerSpy.push).toHaveBeenCalledWith(
@@ -306,5 +322,38 @@ describe("NewCampaignPage", () => {
 	it("is forbidden without messaging:send", async () => {
 		setup(MESSAGING_ME.member);
 		expect(await screen.findByText("Sem permissão")).toBeInTheDocument();
+	});
+
+	it("has no template choice while WhatsApp is not connected", async () => {
+		setup();
+		await screen.findByPlaceholderText("Ex.: Quinta da Carne");
+		expect(screen.queryByText("Modelo do WhatsApp")).not.toBeInTheDocument();
+		expect(
+			screen.getByText(/ficam registradas no simulador/),
+		).toBeInTheDocument();
+	});
+
+	it("connected: says it sends through the number and offers approved templates only", async () => {
+		const api = setup(MESSAGING_ME.owner, CONNECTED);
+		await fill("Quinta", "Olá!");
+		expect(
+			await screen.findByText(/Enviado pelo WhatsApp conectado/),
+		).toBeInTheDocument();
+		const user = userEvent.setup();
+		await user.click(
+			await screen.findByRole("combobox", { name: /Modelo do WhatsApp/ }),
+		);
+		expect(
+			screen.queryByRole("option", { name: "ainda_em_analise" }),
+		).not.toBeInTheDocument();
+		await user.click(
+			await screen.findByRole("option", { name: "quinta_da_carne" }),
+		);
+		await user.click(screen.getByRole("button", { name: "Salvar rascunho" }));
+		await waitFor(() =>
+			expect(api.last("POST", /message-campaigns$/)?.body).toMatchObject({
+				templateId: whatsappTemplate().id,
+			}),
+		);
 	});
 });

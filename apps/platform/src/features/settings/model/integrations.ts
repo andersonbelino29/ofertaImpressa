@@ -2,7 +2,7 @@
 export type IntegrationsStatus = {
 	ai: { configured: boolean; provider: string; model: string | null };
 	erpImport: "files";
-	messaging: "simulated";
+	messaging: "simulated" | "whatsapp";
 };
 
 export type AiPill = "configured" | "pending" | "loading";

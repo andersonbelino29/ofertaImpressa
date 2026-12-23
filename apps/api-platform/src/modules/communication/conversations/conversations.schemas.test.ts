@@ -16,6 +16,7 @@ describe("toMessageResponse", () => {
 				body: "Oi",
 				status: "sent",
 				aiGenerated: true,
+				externalId: "wamid.1",
 				createdAt: at,
 			}),
 		).toEqual({

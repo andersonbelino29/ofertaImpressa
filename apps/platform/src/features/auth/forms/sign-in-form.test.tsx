@@ -48,7 +48,7 @@ describe("SignInForm", () => {
 			screen.getByRole("link", { name: "Esqueci minha senha" }),
 		).toHaveAttribute("href", "/forgot-password");
 		expect(
-			screen.getByRole("link", { name: "Teste grátis por 3 dias" }),
+			screen.getByRole("link", { name: "Teste grátis por 30 dias" }),
 		).toHaveAttribute("href", "/register");
 	});
 

@@ -20,6 +20,8 @@ export type MessageCampaign = {
 	scheduledAt: string | null;
 	sentAt: string | null;
 	recipientsCount: number;
+	/** Approved WhatsApp template every contact receives; null = none. */
+	templateId: string | null;
 	createdAt: string;
 	updatedAt: string;
 };
@@ -33,6 +35,7 @@ export type CampaignInputBody = {
 	storeId: string | null;
 	listId: string | null;
 	body: string;
+	templateId: string | null;
 	aiGenerated: boolean;
 };
 

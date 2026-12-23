@@ -1,5 +1,6 @@
 import type { TextModel } from "@offer-hub/ai";
 import type { Auth } from "@offer-hub/auth";
+import type { Database } from "@offer-hub/db";
 import type { GeoService } from "@offer-hub/geo";
 import {
 	createApi,
@@ -26,6 +27,8 @@ import {
 	integrationsTags,
 } from "./modules/integrations/integrations.module";
 import { kiosksModule, kiosksTags } from "./modules/kiosks/kiosks.module";
+import type { OpsCredentials } from "./modules/ops/auth/ops-session";
+import { opsModule, opsTags } from "./modules/ops/ops.module";
 import {
 	promotionsModule,
 	promotionsTags,
@@ -56,6 +59,8 @@ export type PlatformApiDeps = {
 	ai: TextModel;
 	checks: HealthCheck[];
 	config: PlatformApiConfig;
+	db: Database;
+	ops: OpsCredentials;
 };
 
 export async function createPlatformApi({
@@ -66,6 +71,8 @@ export async function createPlatformApi({
 	ai,
 	checks,
 	config,
+	db,
+	ops,
 }: PlatformApiDeps) {
 	return createApi({
 		name: config.serviceName,
@@ -92,6 +99,7 @@ export async function createPlatformApi({
 				...filesTags,
 				...billingTags,
 				...integrationsTags,
+				...opsTags,
 			],
 		}),
 		checks,
@@ -105,5 +113,12 @@ export async function createPlatformApi({
 		.use(communicationModule({ auth, communication: areas.communication }))
 		.use(analyticsModule({ auth, analytics: areas.analytics }))
 		.use(billingModule({ auth, billing: areas.billing }))
-		.use(integrationsModule({ auth, ai }));
+		.use(integrationsModule({ auth, ai, communication: areas.communication }))
+		.use(
+			opsModule({
+				db,
+				billing: areas.billing,
+				credentials: ops,
+			}),
+		);
 }

@@ -122,7 +122,10 @@
 				"bodyMax": "Usa hasta 4.096 caracteres en el mensaje.",
 				"scheduleRequired": "Elige fecha y hora para la programación.",
 				"schedulePast": "Elige una fecha y hora en el futuro."
-			}
+			},
+			"template": "Plantilla de WhatsApp",
+			"templateNone": "Sin plantilla",
+			"templateHint": "Obligatoria para enviar por WhatsApp: aquí solo aparecen plantillas aprobadas por Meta."
 		},
 		"ai": {
 			"title": "Crear campaña con IA",
@@ -167,6 +170,10 @@
 				"pending": "Envío pendiente"
 			},
 			"disclaimer": "Campañas: estado interno; no comprueba entrega por WhatsApp, clics ni ingresos."
+		},
+		"whatsapp": {
+			"title": "Enviado por WhatsApp",
+			"description": "Enviado por el WhatsApp conectado: cada contacto recibe la plantilla aprobada elegida en la campaña."
 		}
 	}
 }

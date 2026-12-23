@@ -8,7 +8,7 @@
 			"submit": "SIGN IN",
 			"submitting": "SIGNING IN...",
 			"noAccount": "New to OfertaHub?",
-			"trial": "Try it free for 3 days"
+			"trial": "Try it free for 30 days"
 		},
 		"signUp": {
 			"documentTitle": "Free trial",
@@ -20,7 +20,7 @@
 			"submitting": "CREATING YOUR ACCOUNT...",
 			"hasAccount": "Already have an account?",
 			"signIn": "Sign in",
-			"toastSuccess": "Account created! Your free 3-day trial has started."
+			"toastSuccess": "Account created! Enter the code sent to your e-mail to activate the trial."
 		},
 		"forgot": {
 			"documentTitle": "Recover password",
@@ -88,7 +88,8 @@
 			"resetDisabled": "Password recovery isn't available yet. Contact the OfertaHub team.",
 			"generic": "We couldn't finish. Try again.",
 			"signUpFailed": "We couldn't create your account.",
-			"organizationFailed": "Your account was created, but we couldn't start your access automatically."
+			"organizationFailed": "Your account was created, but we couldn't start your access automatically.",
+			"activationFailed": "Could not activate the account with this code."
 		},
 		"passwordRules": {
 			"title": "Password requirements",
@@ -132,6 +133,21 @@
 			"acceptedTitle": "Invitation accepted!",
 			"acceptedText": "You are now part of the team.",
 			"goToPanel": "GO TO THE PANEL"
+		},
+		"activate": {
+			"documentTitle": "Activate account",
+			"badge": "ACTIVATION",
+			"title": "Confirm your e-mail",
+			"description": "We sent a 6-digit code to {email}. Enter it below to unlock the free trial.",
+			"code": "Activation code",
+			"submit": "Activate and continue",
+			"submitting": "Validating...",
+			"resend": "Resend code",
+			"resending": "Resending...",
+			"resent": "A new code was sent.",
+			"toastSuccess": "E-mail confirmed! Your 30-day free trial has started.",
+			"missingEmail": "Go back to sign-up and enter a valid e-mail.",
+			"invalidCode": "Invalid or expired code. Request a new one."
 		}
 	},
 	"AuthShell": {

@@ -1,6 +1,7 @@
 import { expect } from "bun:test";
 import { FakeTextModel } from "@offer-hub/ai/testing";
 import { createTestAuth, TEST_PASSWORD } from "@offer-hub/auth/testing";
+import { FakeWhatsappGateway } from "@offer-hub/communication/testing";
 import { GeoService } from "@offer-hub/geo";
 import { FakeAddressLookup, FakeCompanyLookup } from "@offer-hub/geo/testing";
 import { RecordingEventPublisher } from "@offer-hub/kernel/testing";
@@ -25,13 +26,19 @@ export async function createPlatformFixture(slug = "acme") {
 	const addresses = new FakeAddressLookup();
 	const companies = new FakeCompanyLookup();
 	const erp = new FakeErpClient();
+	const whatsapp = new FakeWhatsappGateway();
 	const areas = createAreas({
 		db: t.db,
 		events: auditEvents(recorded, { audit: (entry) => audits.push(entry) }),
 		model,
-		trialDays: 3,
+		trialDays: 30,
 		secret: "platform-fixture-secret-0123456789abcdef",
 		erpClient: erp,
+		whatsapp: {
+			publishableKey: "pk_live_test",
+			webhookBaseUrl: "https://api.example.com",
+		},
+		whatsappGateway: whatsapp,
 	});
 	const app = await createPlatformApi({
 		auth: t.auth,
@@ -40,11 +47,21 @@ export async function createPlatformFixture(slug = "acme") {
 		storage,
 		ai: model,
 		checks: [{ name: "db", check: async () => {} }],
+		db: t.db,
+		ops: {
+			email: "ops@ofertahub.test",
+			password: "ops-fixture-password",
+			sessionSecret: "platform-fixture-secret-0123456789abcdef",
+		},
 		config: {
 			serviceName: "platform-api",
 			version: "0.0.0-test",
 			environment: "test",
-			corsOrigin: ["http://localhost:3001", "http://localhost:5173"],
+			corsOrigin: [
+				"http://localhost:3001",
+				"http://localhost:3003",
+				"http://localhost:5173",
+			],
 			publicUrl: "http://localhost:3000",
 		},
 	});
@@ -131,6 +148,7 @@ export async function createPlatformFixture(slug = "acme") {
 		signUpWithOrg,
 		joinAs,
 		erp,
+		whatsapp,
 		owner,
 		areas,
 		events: recorded,

@@ -28,7 +28,7 @@ const f = await createAreaFixture((t) =>
 			uow: createUnitOfWork(t.db),
 			events: new RecordingEventPublisher(),
 			clock,
-			trialDays: 3,
+			trialDays: 30,
 		}),
 	}),
 );
@@ -73,22 +73,22 @@ describe("GET /v1/account", () => {
 			data: {
 				status: "trialing",
 				plan: "trial",
-				trialEndsAt: "2026-11-13T15:00:00.000Z",
-				daysLeft: 3,
+				trialEndsAt: "2026-12-10T15:00:00.000Z",
+				daysLeft: 30,
 				hasAccess: true,
-				trialDays: 3,
+				trialDays: 30,
 			},
 		});
 		clock.advance(86_400_000);
 		expect((await account(f.owner.bearer)).data).toMatchObject({
-			trialEndsAt: "2026-11-13T15:00:00.000Z",
-			daysLeft: 2,
+			trialEndsAt: "2026-12-10T15:00:00.000Z",
+			daysLeft: 29,
 		});
 		expect((await account(apiKey)).status).toBe(200);
 	});
 
 	it("trial_expired after the trial, without access", async () => {
-		clock.advance(3 * 86_400_000);
+		clock.advance(29 * 86_400_000);
 		expect((await account(f.owner.bearer)).data).toMatchObject({
 			status: "trial_expired",
 			daysLeft: null,

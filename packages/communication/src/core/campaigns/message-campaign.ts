@@ -18,6 +18,8 @@ export type MessageCampaign = {
 	/** crm list; null = every contact of the store (or of every store). */
 	listId: string | null;
 	body: string;
+	/** WhatsApp template sent to every recipient; required to send on WhatsApp. */
+	templateId: string | null;
 	status: MessageCampaignStatus;
 	/** The body was written with AI; copied to every message sent. */
 	aiGenerated: boolean;
@@ -37,6 +39,7 @@ export type MessageCampaignPatch = Partial<
 		| "storeId"
 		| "listId"
 		| "body"
+		| "templateId"
 		| "aiGenerated"
 		| "status"
 		| "scheduledAt"

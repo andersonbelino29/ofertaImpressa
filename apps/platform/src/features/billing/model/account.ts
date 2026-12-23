@@ -35,7 +35,7 @@ export const STATUS_LABELS: Record<AccountStatus, string> = {
 export function blockedMessage(account: Account): string {
 	switch (account.status) {
 		case "trial_expired":
-			return `Seu período gratuito de ${account.trialDays} dias terminou. Em breve você poderá ativar seu plano por esta tela.`;
+			return `Seu período gratuito de ${account.trialDays} dias terminou. Sua conta e seus dados permanecem salvos — fale com a equipe OfertaHub para reabrir o teste ou ativar um plano.`;
 		case "suspended":
 			return "Esta conta está suspensa. Entre em contato com a equipe OfertaHub.";
 		default:

@@ -6,7 +6,7 @@ import { PageHeader } from "@/features/shell/page-header";
 import { ForbiddenState } from "@/features/shell/states/screen-state";
 import { useRouter } from "@/i18n/navigation";
 import { CampaignForm } from "../components/campaign-form";
-import { SimulatorBanner } from "../components/simulator-banner";
+import { ChannelBanner } from "../components/channel-banner";
 import { emptyCampaignForm } from "../model/campaign-form";
 import { CAMPAIGNS_HREF, campaignHref } from "../model/filters";
 
@@ -26,7 +26,7 @@ export function NewCampaignPage() {
 				crumbs={[{ title: t("title"), href: CAMPAIGNS_HREF }]}
 				current={t("form.newTitle")}
 			/>
-			<SimulatorBanner />
+			<ChannelBanner />
 			<CampaignForm
 				defaultValues={emptyCampaignForm()}
 				onDone={(saved) => router.push(campaignHref(saved.id))}

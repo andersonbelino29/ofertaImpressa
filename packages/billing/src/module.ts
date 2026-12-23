@@ -6,7 +6,7 @@ export type BillingDeps = {
 	uow: UnitOfWork;
 	events: EventPublisher;
 	clock: Clock;
-	/** Free trial length in days (`TRIAL_DAYS`, 3 by default). */
+	/** Free trial length in days (`TRIAL_DAYS`, 30 by default). */
 	trialDays: number;
 };
 

@@ -16,6 +16,7 @@ const draft = (organizationId: string) => ({
 	storeId: null,
 	listId: null,
 	body: "Oi",
+	templateId: null,
 	status: "draft" as const,
 	aiGenerated: false,
 	scheduledAt: null,
@@ -50,6 +51,7 @@ describe("UnitOfWork (Postgres)", () => {
 					body: "Oi",
 					status: "sent",
 					aiGenerated: false,
+					externalId: null,
 					createdAt: at,
 				},
 			]);

@@ -2,6 +2,13 @@
 
 import { Button } from "@offer-hub/ui/components/button";
 import { Input } from "@offer-hub/ui/components/input";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@offer-hub/ui/components/select";
 import { Skeleton } from "@offer-hub/ui/components/skeleton";
 import { cn } from "@offer-hub/ui/lib/utils";
 import {
@@ -13,7 +20,17 @@ import {
 import { useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import {
+	useWhatsappStatus,
+	useWhatsappTemplates,
+} from "@/features/shell/whatsapp/api/hooks";
+import {
+	approvedTemplates,
+	isWhatsappConnected,
+	isWithinSession,
+} from "@/features/shell/whatsapp/model/whatsapp";
 import { Link } from "@/i18n/navigation";
+import { ApiError } from "@/lib/api/api-error";
 import { useApiErrorToast } from "@/lib/api/use-api-error-toast";
 import { useConversation, useSendMessage } from "../api/hooks";
 import { contactHref } from "../model/contact-filters";
@@ -77,8 +94,10 @@ function Bubble({ message }: { message: ConversationMessage }) {
 }
 
 /**
- * Simulated WhatsApp conversation of one contact (communication area):
- * thread with status labels and a composer that queues an outbound message.
+ * Conversation of one contact (communication area): thread with status labels
+ * and a composer. With WhatsApp connected, free text only goes within 24h of
+ * the contact's last message; outside it the composer asks for an approved
+ * template. Without WhatsApp the channel is simulated.
  */
 export function ConversationPanel({
 	contact,
@@ -97,9 +116,20 @@ export function ConversationPanel({
 	const showError = useApiErrorToast();
 	const messages = useConversation(contact.id);
 	const send = useSendMessage(contact.id);
+	const whatsapp = useWhatsappStatus(canSend);
+	const connected = isWhatsappConnected(whatsapp.data);
 	const [text, setText] = useState("");
+	const [templateId, setTemplateId] = useState("");
+	// the API answered `outside_window` although the thread looked open
+	const [windowClosed, setWindowClosed] = useState(false);
 	const bottom = useRef<HTMLDivElement>(null);
 	const count = messages.data?.length ?? 0;
+	const needsTemplate =
+		connected &&
+		(windowClosed ||
+			(!messages.isPending && !isWithinSession(messages.data, Date.now())));
+	const templates = useWhatsappTemplates(canSend && needsTemplate);
+	const approved = approvedTemplates(templates.data);
 
 	useEffect(() => {
 		if (count > 0) bottom.current?.scrollIntoView({ block: "end" });
@@ -110,8 +140,22 @@ export function ConversationPanel({
 		const body = text.trim();
 		if (!body || send.isPending) return;
 		try {
-			await send.mutateAsync(body);
+			await send.mutateAsync({ body });
 			setText("");
+			toast.success(t("sent"));
+		} catch (error) {
+			if (error instanceof ApiError && error.code === "outside_window")
+				setWindowClosed(true);
+			showError(error);
+		}
+	}
+
+	async function onSubmitTemplate(event: FormEvent) {
+		event.preventDefault();
+		if (!templateId || send.isPending) return;
+		try {
+			await send.mutateAsync({ templateId });
+			setTemplateId("");
 			toast.success(t("sent"));
 		} catch (error) {
 			showError(error);
@@ -178,7 +222,50 @@ export function ConversationPanel({
 				<div ref={bottom} />
 			</div>
 			<footer className="flex flex-col gap-2 border-t px-3 py-3">
-				{canSend ? (
+				{canSend && needsTemplate ? (
+					<form className="flex flex-col gap-2" onSubmit={onSubmitTemplate}>
+						<p className="px-1 text-muted-foreground text-xs">
+							{t("windowClosed")}
+						</p>
+						{approved.length === 0 && !templates.isPending ? (
+							<p className="px-1 text-xs">
+								{t("noTemplates")}{" "}
+								<Link
+									href="/settings?tab=integrations"
+									className="font-medium text-primary underline"
+								>
+									{t("manageTemplates")}
+								</Link>
+							</p>
+						) : (
+							<div className="flex items-center gap-2">
+								<Select value={templateId} onValueChange={setTemplateId}>
+									<SelectTrigger
+										className="h-9 flex-1"
+										aria-label={t("templatePlaceholder")}
+									>
+										<SelectValue placeholder={t("templatePlaceholder")} />
+									</SelectTrigger>
+									<SelectContent>
+										{approved.map((template) => (
+											<SelectItem key={template.id} value={template.id}>
+												{template.name}
+											</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+								<Button
+									type="submit"
+									size="icon-lg"
+									disabled={!templateId || send.isPending}
+									aria-label={t("sendTemplate")}
+								>
+									<SendHorizontal />
+								</Button>
+							</div>
+						)}
+					</form>
+				) : canSend ? (
 					<form className="flex items-center gap-2" onSubmit={onSubmit}>
 						<Input
 							value={text}
@@ -199,7 +286,7 @@ export function ConversationPanel({
 					</form>
 				) : null}
 				<p className="px-1 text-[0.7rem] text-muted-foreground">
-					{t("simulated")}
+					{connected ? t("whatsapp") : t("simulated")}
 				</p>
 			</footer>
 		</section>

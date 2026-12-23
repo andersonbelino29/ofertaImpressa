@@ -2,6 +2,7 @@
 #
 # Domínios públicos (ex.):
 #   WEB_URL=https://hml.ofertaimpressa.com.br        → platform :3001
+#   ADMIN_URL=https://admin-hml.ofertaimpressa.com.br → admin :3003
 #   API_URL=https://api-hml.ofertaimpressa.com.br    → api-platform :3000
 #   AUTH_URL=https://auth-hml.ofertaimpressa.com.br  → api-auth :3002
 #   GRAFANA_URL=https://grafana-hml.…               → otel :3000
@@ -156,6 +157,9 @@ services:
       <<: *api-runtime-env
       REDIS_URL: redis://redis:6379
       PUBLIC_API_URL: ${API_URL:?set API_URL}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:-}
       STORAGE_DIR: ${STORAGE_DIR:-/app/apps/api-platform/.storage}
       TRIAL_DAYS: ${TRIAL_DAYS:-3}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
@@ -249,6 +253,38 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  admin:
+    build:
+      context: ../..
+      dockerfile: apps/admin/Dockerfile
+      secrets:
+        - admin_env
+      args:
+        NEXT_PUBLIC_SERVER_URL: ${API_URL}
+    image: oferta-impressa-hml-admin
+    init: true
+    expose:
+      - "3003"
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3003"
+      NEXT_PUBLIC_SERVER_URL: ${API_URL}
+      SERVER_URL: http://api-platform:3000
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3003/').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      <<: *healthcheck-timing
+    depends_on:
+      api-platform:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   redis_data:
@@ -260,6 +296,8 @@ volumes:
 secrets:
   platform_env:
     file: ./secrets/platform.env
+  admin_env:
+    file: ./secrets/admin.env
   api_platform_env:
     file: ./secrets/api-platform.env
   api_auth_env:

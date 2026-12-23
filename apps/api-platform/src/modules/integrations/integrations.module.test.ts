@@ -1,10 +1,15 @@
 import { afterAll, describe, expect, it } from "bun:test";
 import { createUnavailableTextModel } from "@offer-hub/ai";
+import { createTestCommunicationOnDb } from "@offer-hub/communication/testing";
 import { createAreaFixture } from "../../testing/area-fixture";
 import { integrationsModule, integrationsTags } from "./integrations.module";
 
 const f = await createAreaFixture((t) =>
-	integrationsModule({ auth: t.auth, ai: createUnavailableTextModel() }),
+	integrationsModule({
+		auth: t.auth,
+		ai: createUnavailableTextModel(),
+		communication: createTestCommunicationOnDb(t.db),
+	}),
 );
 afterAll(() => f.close());
 

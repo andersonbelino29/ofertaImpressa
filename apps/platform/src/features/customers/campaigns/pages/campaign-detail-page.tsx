@@ -37,7 +37,7 @@ import {
 	CampaignActionDialogs,
 } from "../components/campaign-action-dialogs";
 import { CampaignForm } from "../components/campaign-form";
-import { SimulatorBanner } from "../components/simulator-banner";
+import { ChannelBanner } from "../components/channel-banner";
 import { CampaignStatusBadge } from "../components/status-badge";
 import { StatusTimeline } from "../components/status-timeline";
 import { WhatsappPreview } from "../components/whatsapp-preview";
@@ -171,7 +171,7 @@ export function CampaignDetailPage({ id }: { id: string }) {
 				current={data.name}
 				actions={actions}
 			/>
-			<SimulatorBanner />
+			<ChannelBanner />
 			<div className="grid min-w-0 @5xl/main:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)] gap-6">
 				<div className="flex min-w-0 flex-col gap-6">
 					<Panel>

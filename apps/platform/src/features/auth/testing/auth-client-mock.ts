@@ -35,6 +35,10 @@ export const authClientMock = {
 	changePassword: vi.fn(),
 	listSessions: vi.fn(),
 	revokeOtherSessions: vi.fn(),
+	emailOtp: {
+		verifyEmail: vi.fn(),
+		sendVerificationOtp: vi.fn(),
+	},
 	organization: {
 		list: vi.fn(),
 		create: vi.fn(),
@@ -60,6 +64,8 @@ export function resetAuthClientMock() {
 	m.signOut.mockResolvedValue(done({}));
 	m.requestPasswordReset.mockResolvedValue(done({ status: true }));
 	m.resetPassword.mockResolvedValue(done({ status: true }));
+	m.emailOtp.verifyEmail.mockResolvedValue(done({ status: true }));
+	m.emailOtp.sendVerificationOtp.mockResolvedValue(done({ success: true }));
 	m.getSession.mockResolvedValue(done(TEST_SESSION));
 	m.useSession.mockReturnValue({ data: TEST_SESSION, isPending: false });
 	m.updateUser.mockResolvedValue(done({ status: true }));

@@ -122,7 +122,10 @@
 				"bodyMax": "Use up to 4,096 characters in the message.",
 				"scheduleRequired": "Choose a date and time for the schedule.",
 				"schedulePast": "Choose a date and time in the future."
-			}
+			},
+			"template": "WhatsApp template",
+			"templateNone": "No template",
+			"templateHint": "Required to send through WhatsApp: only templates approved by Meta show up here."
 		},
 		"ai": {
 			"title": "Create campaign with AI",
@@ -167,6 +170,10 @@
 				"pending": "Sending pending"
 			},
 			"disclaimer": "Campaigns: internal status; it does not prove WhatsApp delivery, clicks or revenue."
+		},
+		"whatsapp": {
+			"title": "Sent through WhatsApp",
+			"description": "Sent through the connected WhatsApp: each contact receives the approved template chosen in the campaign."
 		}
 	}
 }

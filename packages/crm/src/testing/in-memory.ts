@@ -158,6 +158,16 @@ function contactRepository(state: InMemoryState): ContactRepository {
 			);
 			return c ? clone(c) : null;
 		},
+		async findAnyByWhatsapp(organizationId, whatsapp) {
+			const c = alive(organizationId)
+				.filter((c) => c.whatsapp === whatsapp)
+				.sort(
+					(a, b) =>
+						a.createdAt.getTime() - b.createdAt.getTime() ||
+						(a.id < b.id ? -1 : 1),
+				)[0];
+			return c ? clone(c) : null;
+		},
 		async findManyByWhatsapp(organizationId, storeId, whatsapps) {
 			return alive(organizationId)
 				.filter((c) => c.storeId === storeId && whatsapps.includes(c.whatsapp))

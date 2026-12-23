@@ -91,8 +91,12 @@ const count = (where?: SQL) =>
 		: sql<number>`count(*)::int`;
 
 export function createContactRepository(db: Database): ContactRepository {
-	const findOne = async (where: SQL | undefined) => {
-		const [row] = await db.select().from(contacts).where(where).limit(1);
+	const findOne = async (where: SQL | undefined, oldestFirst = false) => {
+		const query = db.select().from(contacts).where(where);
+		const [row] = await (oldestFirst
+			? query.orderBy(contacts.createdAt, contacts.id)
+			: query
+		).limit(1);
 		return row ? toContact(row) : null;
 	};
 
@@ -107,6 +111,12 @@ export function createContactRepository(db: Database): ContactRepository {
 					eq(contacts.storeId, storeId),
 					eq(contacts.whatsapp, whatsapp),
 				),
+			),
+
+		findAnyByWhatsapp: (organizationId, whatsapp) =>
+			findOne(
+				and(alive(organizationId), eq(contacts.whatsapp, whatsapp)),
+				true,
 			),
 
 		async findManyByWhatsapp(organizationId, storeId, whatsapps) {

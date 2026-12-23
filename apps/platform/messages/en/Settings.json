@@ -151,12 +151,6 @@
 				"description": "Offer import from PDF/spreadsheet or straight from Sysmo.",
 				"cta": "Import promotions"
 			},
-			"messaging": {
-				"title": "Messaging channels",
-				"pill": "External sending not connected",
-				"description": "Campaigns and welcome messages stay in the system. WhatsApp/Meta and e-mail need a sending integration before delivery can be proven.",
-				"cta": "Manage messages"
-			},
 			"sysmo": {
 				"title": "Sysmo (HubIntegrações)",
 				"pill": {
@@ -186,6 +180,94 @@
 				"loadError": "Could not load the Sysmo integration.",
 				"forbidden": "Only owners and admins configure the integration.",
 				"import": "Fetch promotions"
+			},
+			"whatsapp": {
+				"title": "WhatsApp (official API)",
+				"description": "Connect the store's number through D-API to send and receive customer messages from the Contacts and Campaigns screens.",
+				"pill": {
+					"loading": "Checking",
+					"not_connected": "External sending not connected",
+					"pending": "Waiting for connection",
+					"connected": "WhatsApp connected",
+					"disconnected": "Disconnected"
+				},
+				"forbidden": "You don't have permission to see this organization's WhatsApp.",
+				"manageForbidden": "Ask an administrator to connect the number.",
+				"notConfigured": "WhatsApp isn't enabled in this environment yet. Ask support to set up the D-API credentials.",
+				"loadError": "Couldn't load the WhatsApp status.",
+				"number": "Number:",
+				"modeLabel": "Mode:",
+				"modeLegend": "Connection mode",
+				"pendingHint": "The connection was started and D-API hasn't confirmed yet. Finish the sign-up window or refresh the status.",
+				"modes": {
+					"normal": {
+						"title": "Normal mode",
+						"description": "The number works only through the official API. Choose this for a new number or one that doesn't use the WhatsApp Business app."
+					},
+					"coexistence": {
+						"title": "Coexistence",
+						"description": "Keeps the WhatsApp Business app on the same number: you scan a QR code in the app and keep chatting there, while the platform sends through the API."
+					}
+				},
+				"connect": "Connect WhatsApp",
+				"connecting": "Connecting...",
+				"refresh": "Refresh status",
+				"disconnect": "Disconnect",
+				"campaigns": "Go to campaigns",
+				"opened": "Sign-up finished. Waiting for D-API to confirm.",
+				"waiting": "The window was closed. If you finished the sign-up, the status updates shortly.",
+				"disconnected": "WhatsApp disconnected. The conversation history was kept.",
+				"confirm": {
+					"title": "Disconnect WhatsApp?",
+					"description": "The number leaves D-API and messages stop going out through WhatsApp. The conversation history stays. To send again you must connect again.",
+					"confirm": "Disconnect",
+					"cancel": "Cancel"
+				},
+				"templates": {
+					"title": "Message templates",
+					"description": "Outside the 24-hour window, and in campaigns, WhatsApp only delivers templates Meta approved. Use [NOME] and [LOJA] in the text.",
+					"new": "New template",
+					"sync": "Refresh status",
+					"synced": "Template status updated.",
+					"created": "Template sent for Meta's review.",
+					"deleted": "Template deleted.",
+					"empty": "No templates yet. Create the first one to send campaigns.",
+					"loadError": "Couldn't load the templates.",
+					"delete": "Delete the template {name}",
+					"status": {
+						"pending": "In review",
+						"approved": "Approved",
+						"rejected": "Rejected",
+						"paused": "Paused",
+						"disabled": "Disabled"
+					},
+					"categories": {
+						"marketing": "Marketing",
+						"utility": "Utility"
+					},
+					"validation": {
+						"required": "Enter the template's name and text.",
+						"nameFormat": "Use only lowercase letters, numbers and _ (up to 60 characters).",
+						"tooLong": "Use up to 1,024 characters in the text."
+					},
+					"form": {
+						"name": "Template name",
+						"nameHint": "Lowercase letters, numbers and _.",
+						"category": "Category",
+						"categoryHint": "Marketing is for offers; utility is for notices about an order.",
+						"body": "Text",
+						"bodyHint": "{count}/{max} characters. [NOME] and [LOJA] become variables.",
+						"cancel": "Cancel",
+						"submit": "Send for review",
+						"saving": "Sending..."
+					},
+					"confirm": {
+						"title": "Delete the template {name}?",
+						"description": "The template is also removed at Meta. Campaigns that use it can no longer send.",
+						"confirm": "Delete",
+						"cancel": "Cancel"
+					}
+				}
 			}
 		},
 		"password": {

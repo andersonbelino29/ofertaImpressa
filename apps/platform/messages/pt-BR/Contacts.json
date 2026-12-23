@@ -161,7 +161,13 @@
 				"read": "lida",
 				"failed": "falhou",
 				"received": "recebida"
-			}
+			},
+			"whatsapp": "Enviado pelo WhatsApp da loja.",
+			"windowClosed": "Passaram mais de 24 horas desde a última mensagem do cliente. Escolha um modelo aprovado para retomar a conversa.",
+			"noTemplates": "Nenhum modelo aprovado ainda.",
+			"manageTemplates": "Gerenciar modelos",
+			"templatePlaceholder": "Escolha um modelo",
+			"sendTemplate": "Enviar modelo"
 		},
 		"welcome": {
 			"title": "Configurar mensagem de boas-vindas",

@@ -9,6 +9,7 @@ const LANDING_ROUTE = "/select-organization";
 const GUEST_ROUTES = [
 	"/login",
 	"/register",
+	"/activate",
 	"/forgot-password",
 	"/reset-password",
 ] as const;

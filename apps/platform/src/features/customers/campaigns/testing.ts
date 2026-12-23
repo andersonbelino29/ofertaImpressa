@@ -57,6 +57,7 @@ export function campaign(
 		scheduledAt: null,
 		sentAt: null,
 		recipientsCount: 0,
+		templateId: null,
 		createdAt: "2026-11-10T13:00:00.000Z",
 		updatedAt: "2026-11-10T13:00:00.000Z",
 		...overrides,

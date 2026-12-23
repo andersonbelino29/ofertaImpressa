@@ -3,6 +3,7 @@ import { createAnalyticsInfra } from "@offer-hub/analytics/infra";
 import { createAnalyticsModule } from "@offer-hub/analytics/module";
 import { createBillingInfra } from "@offer-hub/billing/infra";
 import { createBillingModule } from "@offer-hub/billing/module";
+import type { WhatsappGateway } from "@offer-hub/communication";
 import { createCommunicationInfra } from "@offer-hub/communication/infra";
 import { createCommunicationModule } from "@offer-hub/communication/module";
 import { createCrmInfra } from "@offer-hub/crm/infra";
@@ -27,6 +28,20 @@ export type AreasDeps = {
 	secret: string;
 	/** Replaces the Sysmo client (tests). */
 	erpClient?: ErpClient;
+	/** D-API (WhatsApp official API as a provider); unset = WhatsApp disabled. */
+	whatsapp?: WhatsappConfig;
+	/** Replaces the D-API client (tests). */
+	whatsappGateway?: WhatsappGateway;
+};
+
+export type WhatsappConfig = {
+	/** Server key that calls D-API (`DAPI_API_KEY`). */
+	apiKey?: string;
+	dapiBaseUrl?: string;
+	/** Public key that opens D-API's connect popup (`DAPI_PUBLISHABLE_KEY`). */
+	publishableKey?: string;
+	/** Public HTTPS base of this API, where D-API posts webhooks. */
+	webhookBaseUrl?: string;
 };
 
 /**
@@ -42,6 +57,8 @@ export function createAreas({
 	trialDays,
 	secret,
 	erpClient,
+	whatsapp,
+	whatsappGateway,
 }: AreasDeps) {
 	// filled below; the store-network only calls them at request time
 	const late: {
@@ -91,7 +108,16 @@ export function createAreas({
 	});
 
 	const communication = createCommunicationModule({
-		...createCommunicationInfra({ db }),
+		...createCommunicationInfra({
+			db,
+			dapiApiKey: whatsapp?.apiKey,
+			dapiBaseUrl: whatsapp?.dapiBaseUrl,
+			gateway: whatsappGateway,
+		}),
+		whatsapp: {
+			publishableKey: whatsapp?.publishableKey?.trim() || null,
+			webhookBaseUrl: whatsapp?.webhookBaseUrl?.trim() || null,
+		},
 		events,
 		contacts: crm.directory,
 		stores,

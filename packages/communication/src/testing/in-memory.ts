@@ -15,28 +15,40 @@ import type {
 	CampaignSort,
 	CommunicationRepositories,
 	ContactDirectory,
+	DeliveryResult,
 	DeliveryStatus,
 	MessageCampaignRepository,
 	MessageChannel,
 	MessageRepository,
+	NewRemoteTemplate,
 	OutgoingMessage,
+	RemoteTemplate,
 	StoreLookup,
 	StoreRef,
 	UnitOfWork,
 	WelcomeMessageRepository,
+	WhatsappConnectionRepository,
+	WhatsappGateway,
+	WhatsappTemplateRepository,
 } from "../core/ports";
 import type { WelcomeMessage } from "../core/welcome/welcome-message";
+import type { WhatsappConnection } from "../core/whatsapp/whatsapp-connection";
+import type { WhatsappTemplate } from "../core/whatsapp/whatsapp-template";
 
 export type InMemoryState = {
 	welcome: Map<string, WelcomeMessage>;
 	campaigns: Map<string, MessageCampaign>;
 	messages: Map<string, Message>;
+	whatsappConnections: Map<string, WhatsappConnection>;
+	whatsappTemplates: Map<string, WhatsappTemplate>;
 };
 
 export const emptyState = (): InMemoryState => ({
 	welcome: new Map(),
 	campaigns: new Map(),
 	messages: new Map(),
+	whatsappConnections: new Map(),
+	whatsappTemplates: new Map(),
 });
 
 const compare = (a: string, b: string) => (a === b ? 0 : a < b ? -1 : 1);
@@ -180,6 +192,15 @@ function campaignRepository(state: InMemoryState): MessageCampaignRepository {
 
 function messageRepository(state: InMemoryState): MessageRepository {
 	const add = (message: Omit<Message, "id">) => {
+		// Mirrors the partial unique index on (organization, externalId).
+		const duplicated =
+			message.externalId !== null &&
+			[...state.messages.values()].some(
+				(m) =>
+					m.organizationId === message.organizationId &&
+					m.externalId === message.externalId,
+			);
+		if (duplicated) throw new Error("duplicate message externalId");
 		const row = { ...message, id: randomUUIDv7() };
 		state.messages.set(row.id, row);
 		return row;
@@ -206,6 +227,114 @@ function messageRepository(state: InMemoryState): MessageRepository {
 				.slice(-limit)
 				.map((m) => ({ ...m }));
 		},
+		async findByExternalId(organizationId, externalId) {
+			const found = [...state.messages.values()].find(
+				(m) =>
+					m.organizationId === organizationId && m.externalId === externalId,
+			);
+			return found ? { ...found } : null;
+		},
+		async updateStatus(organizationId, id, status) {
+			const current = state.messages.get(id);
+			if (!current || current.organizationId !== organizationId) return null;
+			const next = { ...current, status };
+			state.messages.set(id, next);
+			return { ...next };
+		},
+		async lastInboundAt(organizationId, contactId) {
+			const times = [...state.messages.values()]
+				.filter(
+					(m) =>
+						m.organizationId === organizationId &&
+						m.contactId === contactId &&
+						m.direction === "inbound",
+				)
+				.map((m) => m.createdAt.getTime());
+			return times.length ? new Date(Math.max(...times)) : null;
+		},
+	};
+}
+
+function whatsappConnectionRepository(
+	state: InMemoryState,
+): WhatsappConnectionRepository {
+	return {
+		async find(organizationId) {
+			const found = state.whatsappConnections.get(organizationId);
+			return found ? { ...found } : null;
+		},
+		async findByTokenHash(tokenHash) {
+			const found = [...state.whatsappConnections.values()].find(
+				(c) => c.webhookTokenHash === tokenHash,
+			);
+			return found ? { ...found } : null;
+		},
+		async save(connection) {
+			const current = state.whatsappConnections.get(connection.organizationId);
+			const row = {
+				...connection,
+				createdAt: current?.createdAt ?? connection.createdAt,
+			};
+			state.whatsappConnections.set(connection.organizationId, row);
+			return { ...row };
+		},
+	};
+}
+
+function whatsappTemplateRepository(
+	state: InMemoryState,
+): WhatsappTemplateRepository {
+	const find = (organizationId: string, id: string) => {
+		const found = state.whatsappTemplates.get(id);
+		return found?.organizationId === organizationId ? found : null;
+	};
+	return {
+		async list(organizationId) {
+			return [...state.whatsappTemplates.values()]
+				.filter((t) => t.organizationId === organizationId)
+				.sort(
+					(a, b) =>
+						b.createdAt.getTime() - a.createdAt.getTime() ||
+						compare(b.id, a.id),
+				)
+				.map((t) => ({ ...t, variables: [...t.variables] }));
+		},
+		async findById(organizationId, id) {
+			const found = find(organizationId, id);
+			return found ? { ...found, variables: [...found.variables] } : null;
+		},
+		async findByName(organizationId, name, language) {
+			const found = [...state.whatsappTemplates.values()].find(
+				(t) =>
+					t.organizationId === organizationId &&
+					t.name === name &&
+					t.language === language,
+			);
+			return found ? { ...found, variables: [...found.variables] } : null;
+		},
+		async insert(template) {
+			// Mirrors the unique index on (organization, name, language).
+			const duplicated = [...state.whatsappTemplates.values()].some(
+				(t) =>
+					t.organizationId === template.organizationId &&
+					t.name === template.name &&
+					t.language === template.language,
+			);
+			if (duplicated) throw new Error("duplicate whatsapp template");
+			const row = { ...template, id: randomUUIDv7() };
+			state.whatsappTemplates.set(row.id, row);
+			return { ...row, variables: [...row.variables] };
+		},
+		async update(organizationId, id, patch) {
+			const current = find(organizationId, id);
+			if (!current) throw DomainError.notFound("whatsapp_template", id);
+			const next = { ...current, ...patch };
+			state.whatsappTemplates.set(id, next);
+			return { ...next, variables: [...next.variables] };
+		},
+		async delete(organizationId, id) {
+			if (find(organizationId, id)) state.whatsappTemplates.delete(id);
+		},
 	};
 }
 
@@ -216,6 +345,8 @@ export function createInMemoryRepositories(
 		welcome: welcomeRepository(state),
 		campaigns: campaignRepository(state),
 		messages: messageRepository(state),
+		whatsappConnections: whatsappConnectionRepository(state),
+		whatsappTemplates: whatsappTemplateRepository(state),
 	};
 }
 
@@ -304,6 +435,13 @@ export class FakeContactDirectory implements ContactDirectory {
 			.map(member);
 	}
 
+	async findByWhatsapp(organizationId: string, whatsapp: string) {
+		const found = this.contacts.find(
+			(c) => c.organizationId === organizationId && c.whatsapp === whatsapp,
+		);
+		return found ? member(found) : null;
+	}
+
 	async touchLastMessage(
 		organizationId: string,
 		contactIds: string[],
@@ -358,14 +496,87 @@ export class FakeMessageChannel implements MessageChannel {
 	}[] = [];
 	status: DeliveryStatus = "sent";
 	failWith: Error | null = null;
+	private sequence = 0;
 
-	async deliver(organizationId: string, messages: OutgoingMessage[]) {
+	async deliver(
+		organizationId: string,
+		messages: OutgoingMessage[],
+	): Promise<DeliveryResult[]> {
 		if (this.failWith) throw this.failWith;
 		this.deliveries.push({ organizationId, messages });
-		return messages.map(() => this.status);
+		return messages.map(() => ({
+			status: this.status,
+			externalId: `fake-${++this.sequence}`,
+		}));
 	}
 
 	sentBodies() {
 		return this.deliveries.flatMap((d) => d.messages.map((m) => m.body));
+	}
+}
+
+type SentTemplate = { connectionId: string; to: string } & NonNullable<
+	OutgoingMessage["template"]
+>;
+
+/** D-API as communication uses it: records calls, answers what the test sets. */
+export class FakeWhatsappGateway implements WhatsappGateway {
+	readonly texts: { connectionId: string; to: string; text: string }[] = [];
+	readonly templatesSent: SentTemplate[] = [];
+	readonly created: ({ connectionId: string } & NewRemoteTemplate)[] = [];
+	readonly deleted: { connectionId: string; name: string }[] = [];
+	readonly disconnected: string[] = [];
+	remoteTemplates: RemoteTemplate[] = [];
+	createStatus = "PENDING";
+	failWith: Error | null = null;
+	private sequence = 0;
+
+	private check() {
+		if (this.failWith) throw this.failWith;
+	}
+
+	async sendText(input: { connectionId: string; to: string; text: string }) {
+		this.check();
+		this.texts.push(input);
+		return { externalId: `wamid-${++this.sequence}` };
+	}
+
+	async sendTemplate(input: {
+		connectionId: string;
+		to: string;
+		name: string;
+		language: string;
+		variables: string[];
+	}) {
+		this.check();
+		this.templatesSent.push({
+			connectionId: input.connectionId,
+			to: input.to,
+			name: input.name,
+			language: input.language,
+			variables: input.variables,
+		});
+		return { externalId: `wamid-${++this.sequence}` };
+	}
+
+	async listTemplates() {
+		this.check();
+		return this.remoteTemplates;
+	}
+
+	async createTemplate(connectionId: string, template: NewRemoteTemplate) {
+		this.check();
+		this.created.push({ connectionId, ...template });
+		return { status: this.createStatus };
+	}
+
+	async deleteTemplate(connectionId: string, name: string) {
+		this.check();
+		this.deleted.push({ connectionId, name });
+	}
+
+	async disconnect(connectionId: string) {
+		this.check();
+		this.disconnected.push(connectionId);
 	}
 }

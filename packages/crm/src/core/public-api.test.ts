@@ -185,6 +185,18 @@ describe("ContactDirectory reads", () => {
 		expect(await t.directory.findContacts(ORG_B, [t.bia.id])).toEqual([]);
 	});
 
+	it("finds a contact by its national number in any store", async () => {
+		const t = await seeded();
+		expect(await t.directory.findByWhatsapp(ORG_A, whatsappFor(2))).toEqual({
+			contactId: t.bia.id,
+			storeId: STORE_A2,
+			name: t.bia.name,
+			whatsapp: whatsappFor(2),
+		});
+		expect(await t.directory.findByWhatsapp(ORG_A, whatsappFor(9))).toBeNull();
+		expect(await t.directory.findByWhatsapp(ORG_B, whatsappFor(2))).toBeNull();
+	});
+
 	it("touches lastMessageAt", async () => {
 		const t = await seeded();
 		const at = new Date("2026-11-10T15:00:00.000Z");

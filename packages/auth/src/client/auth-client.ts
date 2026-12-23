@@ -1,5 +1,6 @@
 import { apiKeyClient } from "@better-auth/api-key/client";
 import {
+	emailOTPClient,
 	magicLinkClient,
 	organizationClient,
 } from "better-auth/client/plugins";
@@ -12,6 +13,7 @@ export function createAppAuthClient(baseURL: string) {
 		baseURL,
 		plugins: [
 			magicLinkClient(),
+			emailOTPClient(),
 			organizationClient({ ac, roles }),
 			apiKeyClient(),
 		],

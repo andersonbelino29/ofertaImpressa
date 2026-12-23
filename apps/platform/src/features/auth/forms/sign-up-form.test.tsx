@@ -36,7 +36,7 @@ const submit = () =>
 describe("SignUpForm", () => {
 	it("shows the trial texts and keeps the button disabled until valid", async () => {
 		renderWithProviders(<SignUpForm />);
-		expect(screen.getByText("TESTE GRÁTIS POR 3 DIAS")).toBeInTheDocument();
+		expect(screen.getByText("TESTE GRÁTIS POR 30 DIAS")).toBeInTheDocument();
 		expect(
 			screen.getByRole("heading", { name: "Conheça o OfertaHub" }),
 		).toBeInTheDocument();
@@ -66,27 +66,25 @@ describe("SignUpForm", () => {
 		).toBeInTheDocument();
 	});
 
-	it("creates the user, the market organization and opens the dashboard", async () => {
+	it("creates the user and sends them to activate with the e-mail OTP", async () => {
 		renderWithProviders(<SignUpForm />);
 		const user = await fillValid();
 		await waitFor(() => expect(submit()).toBeEnabled());
 		await user.click(submit());
 		await waitFor(() =>
-			expect(routerSpy.push).toHaveBeenCalledWith("/dashboard"),
+			expect(routerSpy.push).toHaveBeenCalledWith(
+				"/activate?email=joao%40mercado.com.br",
+			),
 		);
 		expect(authClientMock.signUp.email).toHaveBeenCalledWith({
 			email: "joao@mercado.com.br",
 			password: "Mercado@2026",
 			name: "João da Silva",
 		});
-		expect(authClientMock.organization.create).toHaveBeenCalledWith({
-			name: "Mercado Central",
-			slug: "mercado-central",
-			metadata: { whatsapp: "48999999999" },
-		});
-		expect(authClientMock.organization.setActive).toHaveBeenCalledWith({
-			organizationId: "org-1",
-		});
+		expect(authClientMock.organization.create).not.toHaveBeenCalled();
+		expect(sessionStorage.getItem("ofertahub.pending-signup.v1")).toContain(
+			"Mercado Central",
+		);
 	});
 
 	it("puts the duplicated e-mail error on the e-mail field", async () => {
@@ -107,7 +105,7 @@ describe("SignUpForm", () => {
 		expect(authClientMock.organization.create).not.toHaveBeenCalled();
 	});
 
-	it("shows a generic failure and sends to /create-organization when the organization fails", async () => {
+	it("shows a generic failure when sign-up fails", async () => {
 		authClientMock.signUp.email.mockResolvedValueOnce(
 			authFailure("UNKNOWN", 500),
 		);
@@ -118,13 +116,6 @@ describe("SignUpForm", () => {
 		expect(await screen.findByRole("alert")).toHaveTextContent(
 			"Não foi possível criar sua conta.",
 		);
-
-		authClientMock.organization.create.mockResolvedValueOnce(
-			authFailure("FORBIDDEN", 403),
-		);
-		await user.click(submit());
-		await waitFor(() =>
-			expect(routerSpy.push).toHaveBeenCalledWith("/create-organization"),
-		);
+		expect(authClientMock.organization.create).not.toHaveBeenCalled();
 	});
 });

@@ -151,12 +151,6 @@
 				"description": "Importación de ofertas por PDF/planilla o directo de Sysmo.",
 				"cta": "Importar promociones"
 			},
-			"messaging": {
-				"title": "Canales de mensajes",
-				"pill": "Envío externo no conectado",
-				"description": "Las campañas y los mensajes de bienvenida quedan en el sistema. WhatsApp/Meta y e-mail necesitan una integración de envío antes de comprobar la entrega.",
-				"cta": "Gestionar mensajes"
-			},
 			"sysmo": {
 				"title": "Sysmo (HubIntegrações)",
 				"pill": {
@@ -186,6 +180,94 @@
 				"loadError": "No fue posible cargar la integración con Sysmo.",
 				"forbidden": "Solo propietarios y administradores configuran la integración.",
 				"import": "Buscar promociones"
+			},
+			"whatsapp": {
+				"title": "WhatsApp (API oficial)",
+				"description": "Conecta el número del mercado mediante D-API para enviar y recibir mensajes de los clientes desde las pantallas de Contactos y Campañas.",
+				"pill": {
+					"loading": "Verificando",
+					"not_connected": "Envío externo no conectado",
+					"pending": "Esperando conexión",
+					"connected": "WhatsApp conectado",
+					"disconnected": "Desconectado"
+				},
+				"forbidden": "No tienes permiso para ver el WhatsApp de esta organización.",
+				"manageForbidden": "Pide a un administrador que conecte el número.",
+				"notConfigured": "WhatsApp aún no está habilitado en este entorno. Pide al soporte que configure las credenciales de D-API.",
+				"loadError": "No se pudo cargar el estado de WhatsApp.",
+				"number": "Número:",
+				"modeLabel": "Modo:",
+				"modeLegend": "Modo de conexión",
+				"pendingHint": "La conexión se inició y D-API aún no la confirmó. Termina la ventana de registro o actualiza el estado.",
+				"modes": {
+					"normal": {
+						"title": "Modo normal",
+						"description": "El número funciona solo por la API oficial. Elige este modo para un número nuevo o que no usa la app WhatsApp Business."
+					},
+					"coexistence": {
+						"title": "Coexistencia",
+						"description": "Mantiene la app WhatsApp Business en el mismo número: escaneas un código QR en la app y sigues conversando allí, y la plataforma envía por la API."
+					}
+				},
+				"connect": "Conectar WhatsApp",
+				"connecting": "Conectando...",
+				"refresh": "Actualizar estado",
+				"disconnect": "Desconectar",
+				"campaigns": "Ir a campañas",
+				"opened": "Registro terminado. Esperando la confirmación de D-API.",
+				"waiting": "Se cerró la ventana. Si terminaste el registro, el estado se actualiza en instantes.",
+				"disconnected": "WhatsApp desconectado. Se mantuvo el historial de las conversaciones.",
+				"confirm": {
+					"title": "¿Desconectar WhatsApp?",
+					"description": "El número sale de D-API y los mensajes dejan de enviarse por WhatsApp. El historial de las conversaciones se mantiene. Para volver a enviar hay que conectar de nuevo.",
+					"confirm": "Desconectar",
+					"cancel": "Cancelar"
+				},
+				"templates": {
+					"title": "Plantillas de mensaje",
+					"description": "Fuera de la ventana de 24 horas, y en las campañas, WhatsApp solo entrega plantillas aprobadas por Meta. Usa [NOME] y [LOJA] en el texto.",
+					"new": "Nueva plantilla",
+					"sync": "Actualizar estado",
+					"synced": "Estado de las plantillas actualizado.",
+					"created": "Plantilla enviada a revisión de Meta.",
+					"deleted": "Plantilla eliminada.",
+					"empty": "Aún no hay plantillas. Crea la primera para poder enviar campañas.",
+					"loadError": "No se pudieron cargar las plantillas.",
+					"delete": "Eliminar la plantilla {name}",
+					"status": {
+						"pending": "En revisión",
+						"approved": "Aprobada",
+						"rejected": "Rechazada",
+						"paused": "Pausada",
+						"disabled": "Desactivada"
+					},
+					"categories": {
+						"marketing": "Marketing",
+						"utility": "Utilidad"
+					},
+					"validation": {
+						"required": "Indica el nombre y el texto de la plantilla.",
+						"nameFormat": "Usa solo letras minúsculas, números y _ (hasta 60 caracteres).",
+						"tooLong": "Usa hasta 1.024 caracteres en el texto."
+					},
+					"form": {
+						"name": "Nombre de la plantilla",
+						"nameHint": "Letras minúsculas, números y _.",
+						"category": "Categoría",
+						"categoryHint": "Marketing es para ofertas; utilidad, para avisos de un pedido.",
+						"body": "Texto",
+						"bodyHint": "{count}/{max} caracteres. [NOME] y [LOJA] se vuelven variables.",
+						"cancel": "Cancelar",
+						"submit": "Enviar a revisión",
+						"saving": "Enviando..."
+					},
+					"confirm": {
+						"title": "¿Eliminar la plantilla {name}?",
+						"description": "La plantilla también se elimina en Meta. Las campañas que la usan dejan de poder enviar.",
+						"confirm": "Eliminar",
+						"cancel": "Cancelar"
+					}
+				}
 			}
 		},
 		"password": {

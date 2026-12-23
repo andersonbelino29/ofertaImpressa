@@ -61,6 +61,11 @@ export interface ContactRepository {
 		storeId: string,
 		whatsapp: string,
 	): Promise<Contact | null>;
+	/** Not deleted contact with this number in any store (the oldest). */
+	findAnyByWhatsapp(
+		organizationId: string,
+		whatsapp: string,
+	): Promise<Contact | null>;
 	findManyByWhatsapp(
 		organizationId: string,
 		storeId: string,

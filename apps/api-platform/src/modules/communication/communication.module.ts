@@ -7,6 +7,9 @@ import { conversationsRoutes } from "./conversations/conversations.routes";
 import { conversationsTag } from "./conversations/conversations.tag";
 import { welcomeMessagesRoutes } from "./welcome/welcome-messages.routes";
 import { welcomeMessagesTag } from "./welcome/welcome-messages.tag";
+import { whatsappRoutes } from "./whatsapp/whatsapp.routes";
+import { whatsappTag, whatsappWebhookTag } from "./whatsapp/whatsapp.tag";
+import { whatsappWebhookRoutes } from "./whatsapp/whatsapp-webhook.routes";
 
 export {
 	DEFAULT_SCHEDULER_INTERVAL_MS,
@@ -18,6 +21,8 @@ export const communicationTags = [
 	messageCampaignsTag,
 	welcomeMessagesTag,
 	conversationsTag,
+	whatsappTag,
+	whatsappWebhookTag,
 ];
 
 export function communicationModule(deps: {
@@ -27,5 +32,7 @@ export function communicationModule(deps: {
 	return new Elysia({ name: "communication-module" })
 		.use(messageCampaignsRoutes(deps))
 		.use(welcomeMessagesRoutes(deps))
-		.use(conversationsRoutes(deps));
+		.use(conversationsRoutes(deps))
+		.use(whatsappRoutes(deps))
+		.use(whatsappWebhookRoutes(deps));
 }

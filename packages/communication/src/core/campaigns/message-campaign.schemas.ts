@@ -22,6 +22,10 @@ export const messageCampaignInputSchema = z
 		storeId: z.uuid().nullish().describe("null or absent = every store"),
 		listId: z.uuid().nullish().describe("crm list; null = every contact"),
 		body,
+		templateId: z
+			.uuid()
+			.nullish()
+			.describe("WhatsApp template (required to send on WhatsApp)"),
 		aiGenerated: z
 			.boolean()
 			.optional()
@@ -35,6 +39,7 @@ export const messageCampaignPatchSchema = z
 		storeId: z.uuid().nullish(),
 		listId: z.uuid().nullish(),
 		body: body.optional(),
+		templateId: z.uuid().nullish(),
 		aiGenerated: z.boolean().optional(),
 	})
 	.meta({ id: "MessageCampaignPatch" });

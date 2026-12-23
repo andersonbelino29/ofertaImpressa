@@ -4,7 +4,7 @@ import type { Database } from "@offer-hub/db";
 import * as schema from "@offer-hub/db/schema/auth";
 import { corsOriginList, primaryCorsOrigin } from "@offer-hub/http";
 import { betterAuth } from "better-auth";
-import { openAPI } from "better-auth/plugins";
+import { emailOTP, openAPI } from "better-auth/plugins";
 import { bearer } from "better-auth/plugins/bearer";
 import { organization } from "better-auth/plugins/organization";
 import { randomUUIDv7 } from "bun";
@@ -29,9 +29,10 @@ import type { SecondaryStorage } from "../storage/secondary-storage";
 import { uuidGuard } from "./uuid-guard";
 
 export type AuthEmail = {
-	kind: "reset_password" | "invitation";
+	kind: "reset_password" | "invitation" | "email_otp";
 	to: string;
 	subject: string;
+	/** Reset / invitation link, or the OTP code when `kind` is `email_otp`. */
 	url: string;
 };
 
@@ -78,6 +79,8 @@ export function createAuth(config: AuthConfig, deps: AuthDeps) {
 		emailAndPassword: {
 			enabled: true,
 			minPasswordLength: 10,
+			// Production requires a verified e-mail; tests run with `silent: true`.
+			requireEmailVerification: !(config.silent ?? false),
 			sendResetPassword: async ({ user, url }) =>
 				mailer({
 					kind: "reset_password",
@@ -121,6 +124,26 @@ export function createAuth(config: AuthConfig, deps: AuthDeps) {
 		},
 		plugins: [
 			bearer(),
+			emailOTP({
+				otpLength: 6,
+				expiresIn: 15 * 60,
+				storeOTP: "hashed",
+				// Must stay false: when override is true, Better Auth skips the
+				// sign-up after-hook that sends the OTP (`sendVerificationOnSignUp`).
+				sendVerificationOnSignUp: true,
+				overrideDefaultEmailVerification: false,
+				async sendVerificationOTP({ email, otp, type }) {
+					await mailer({
+						kind: "email_otp",
+						to: email,
+						subject:
+							type === "forget-password"
+								? "OfertaHub: código para redefinir a senha"
+								: "OfertaHub: código de ativação",
+						url: otp,
+					});
+				},
+			}),
 			organization({
 				ac,
 				roles,

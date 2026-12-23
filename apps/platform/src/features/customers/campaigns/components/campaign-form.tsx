@@ -33,6 +33,14 @@ import { Panel, Required } from "@/features/shell/forms/panel";
 import { useFormGuards } from "@/features/shell/forms/use-form-guards";
 import { StoreSelect } from "@/features/shell/stores/store-select";
 import { useStoreOptions } from "@/features/shell/stores/use-store-options";
+import {
+	useWhatsappStatus,
+	useWhatsappTemplates,
+} from "@/features/shell/whatsapp/api/hooks";
+import {
+	approvedTemplates,
+	isWhatsappConnected,
+} from "@/features/shell/whatsapp/model/whatsapp";
 import { ApiError } from "@/lib/api/api-error";
 import { useApiErrorToast } from "@/lib/api/use-api-error-toast";
 import {
@@ -45,6 +53,7 @@ import {
 	ALL_CONTACTS,
 	type CampaignFormValues,
 	campaignFormSchema,
+	NO_TEMPLATE,
 	scheduledAtOf,
 	toCampaignInput,
 } from "../model/campaign-form";
@@ -76,6 +85,10 @@ export function CampaignForm({
 	const send = useSendCampaign();
 	const stores = useStoreOptions();
 	const lists = useContactListOptions();
+	const whatsapp = useWhatsappStatus();
+	const connected = isWhatsappConnected(whatsapp.data);
+	const templates = useWhatsappTemplates(connected);
+	const approved = approvedTemplates(templates.data);
 	const savedId = useRef<string | undefined>(campaign?.id);
 	const [confirmSend, setConfirmSend] = useState(false);
 	const [discard, setDiscard] = useState(false);
@@ -318,6 +331,44 @@ export function CampaignForm({
 									</FormItem>
 								)}
 							/>
+							{connected ? (
+								<FormField
+									control={form.control}
+									name="templateId"
+									render={({ field }) => (
+										<FormItem>
+											<FormLabel>{t("form.template")}</FormLabel>
+											<Select
+												value={field.value}
+												onValueChange={field.onChange}
+											>
+												<FormControl>
+													<SelectTrigger
+														className="h-9 w-full min-w-0"
+														onBlur={field.onBlur}
+													>
+														<SelectValue />
+													</SelectTrigger>
+												</FormControl>
+												<SelectContent>
+													<SelectItem value={NO_TEMPLATE}>
+														{t("form.templateNone")}
+													</SelectItem>
+													{approved.map((template) => (
+														<SelectItem key={template.id} value={template.id}>
+															{template.name}
+														</SelectItem>
+													))}
+												</SelectContent>
+											</Select>
+											<FormDescription>
+												{t("form.templateHint")}
+											</FormDescription>
+											<FormMessage />
+										</FormItem>
+									)}
+								/>
+							) : null}
 							<FormField
 								control={form.control}
 								name="scheduledAt"

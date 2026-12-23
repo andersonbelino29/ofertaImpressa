@@ -51,9 +51,11 @@ describe("versioned migrations", () => {
 			"subscriptions",
 			"users",
 			"welcome_messages",
+			"whatsapp_connections",
+			"whatsapp_templates",
 		]);
 		await migrate(db, { migrationsFolder: DEFAULT_MIGRATIONS_FOLDER });
-		expect((await tables(client)).length).toBe(26);
+		expect((await tables(client)).length).toBe(28);
 		await client.close();
 	});
 

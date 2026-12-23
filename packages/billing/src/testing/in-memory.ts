@@ -15,11 +15,19 @@ export function createInMemorySubscriptionRepository(
 			const row = rows.get(organizationId);
 			return row ? { ...row } : null;
 		},
+		async list() {
+			return [...rows.values()].map((row) => ({ ...row }));
+		},
 		async insertIfAbsent(subscription) {
 			const stored = rows.get(subscription.organizationId);
 			if (stored) return { subscription: { ...stored }, created: false };
 			rows.set(subscription.organizationId, { ...subscription });
 			return { subscription: { ...subscription }, created: true };
+		},
+		async save(subscription) {
+			const next = { ...subscription };
+			rows.set(subscription.organizationId, next);
+			return { ...next };
 		},
 	};
 }

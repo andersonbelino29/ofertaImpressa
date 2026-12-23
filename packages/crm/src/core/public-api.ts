@@ -48,6 +48,11 @@ export interface ContactDirectory {
 		contactIds: string[],
 		at: Date,
 	): Promise<void>;
+	/** The contact with this national number (DDD + 9 digits) in any store. */
+	findByWhatsapp(
+		organizationId: string,
+		whatsapp: string,
+	): Promise<AudienceMember | null>;
 	/** Not deleted, created in [from, to]. */
 	newContacts(
 		organizationId: string,
@@ -150,6 +155,14 @@ export function createContactDirectory(deps: {
 		async findContacts(organizationId, ids) {
 			if (ids.length === 0) return [];
 			return (await contacts.findManyByIds(organizationId, ids)).map(toMember);
+		},
+
+		async findByWhatsapp(organizationId, whatsapp) {
+			const contact = await contacts.findAnyByWhatsapp(
+				organizationId,
+				whatsapp,
+			);
+			return contact ? toMember(contact) : null;
 		},
 
 		async touchLastMessage(organizationId, contactIds, at) {

@@ -24,6 +24,8 @@ describe("communication module", () => {
 			"Message campaigns",
 			"Welcome messages",
 			"Conversations",
+			"WhatsApp",
+			"WhatsApp webhooks",
 		]);
 	});
 

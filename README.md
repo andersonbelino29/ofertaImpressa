@@ -49,7 +49,7 @@ The front uses webpack (`next dev --webpack`, `next build --webpack`): Turbopack
 the Google fonts of the theme in this setup. `bun run dev:turbo` (in `apps/platform`) keeps the
 Turbopack option.
 
-Open http://localhost:3001, click **Teste grátis por 3 dias**, create the account (the
+Open http://localhost:3001, click **Teste grátis por 30 dias**, create the account (the
 organization is your market), register a company and a store, publish a promotion and open
 **Totens → Simular Totem**.
 
@@ -80,7 +80,10 @@ each built from the Dockerfile in its own folder.
 Each API reads its own `.env` (validated by `.env.schema`). Both APIs need the **same**
 `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`, plus `DATABASE_URL`, `CORS_ORIGIN` and
 `REDIS_URL`. api-platform also reads `PUBLIC_API_URL`, `STORAGE_DIR` (uploaded logos),
-`TRIAL_DAYS` (free trial, default 3) and, optionally, `GEMINI_API_KEY` / `GEMINI_MODEL`.
+`TRIAL_DAYS` (free trial, default 30) and, optionally, `GEMINI_API_KEY` / `GEMINI_MODEL`.
+WhatsApp goes through [D-API](https://d-api.cloud): set `DAPI_API_KEY` and `DAPI_PUBLISHABLE_KEY`
+(and `PUBLIC_WEBHOOK_BASE_URL`, a public HTTPS address — on a laptop use a tunnel, D-API cannot call
+`localhost`). Without them the messaging channel stays simulated.
 
 | URL | What |
 | --- | --- |

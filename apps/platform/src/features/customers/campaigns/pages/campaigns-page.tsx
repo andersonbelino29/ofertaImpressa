@@ -18,6 +18,8 @@ import {
 	ScreenError,
 } from "@/features/shell/states/screen-state";
 import { useStoreOptions } from "@/features/shell/stores/use-store-options";
+import { useWhatsappStatus } from "@/features/shell/whatsapp/api/hooks";
+import { isWhatsappConnected } from "@/features/shell/whatsapp/model/whatsapp";
 import { Link } from "@/i18n/navigation";
 import {
 	useCampaignsPage,
@@ -29,7 +31,7 @@ import {
 	CampaignActionDialogs,
 } from "../components/campaign-action-dialogs";
 import { CampaignsTable } from "../components/campaigns-table";
-import { SimulatorBanner } from "../components/simulator-banner";
+import { ChannelBanner } from "../components/channel-banner";
 import {
 	CAMPAIGN_SORT_DEFAULT,
 	type CampaignListParams,
@@ -42,6 +44,8 @@ import { namesById, shareOf } from "../model/names";
 export function CampaignsPage() {
 	const t = useTranslations("MessageCampaigns");
 	const access = usePermissions();
+	const whatsapp = useWhatsappStatus();
+	const connected = isWhatsappConnected(whatsapp.data);
 	const list = useListState<CampaignListParams>(
 		campaignListParams,
 		CAMPAIGN_SORT_DEFAULT,
@@ -118,14 +122,14 @@ export function CampaignsPage() {
 					label: t("stats.messages"),
 					value: value(s?.messagesSent),
 					delta: t("stats.messagesMeta"),
-					meta: t("simulator.title"),
+					meta: connected ? t("whatsapp.title") : t("simulator.title"),
 					bar: s?.messagesSent ? 100 : 0,
 					icon: MessagesSquare,
 					tone: "primary",
 				},
 			]}
 		>
-			<SimulatorBanner />
+			<ChannelBanner />
 			<CampaignsTable
 				list={list}
 				result={campaigns}

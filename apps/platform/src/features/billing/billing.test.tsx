@@ -23,14 +23,14 @@ const account = (patch: Partial<Account> = {}): Account => ({
 	trialEndsAt: "2026-11-13T15:00:00Z",
 	daysLeft: 3,
 	hasAccess: true,
-	trialDays: 3,
+	trialDays: 30,
 	...patch,
 });
 
 describe("account model", () => {
 	it("blocked messages", () => {
 		expect(blockedMessage(account({ status: "trial_expired" }))).toBe(
-			"Seu período gratuito de 3 dias terminou. Em breve você poderá ativar seu plano por esta tela.",
+			"Seu período gratuito de 30 dias terminou. Sua conta e seus dados permanecem salvos — fale com a equipe OfertaHub para reabrir o teste ou ativar um plano.",
 		);
 		expect(blockedMessage(account({ status: "suspended" }))).toBe(
 			"Esta conta está suspensa. Entre em contato com a equipe OfertaHub.",
@@ -74,7 +74,7 @@ describe("AccountGate", () => {
 			</AccountGate>,
 		);
 		expect(
-			await screen.findByText(/Seu período gratuito de 3 dias terminou/),
+			await screen.findByText(/dados permanecem salvos/),
 		).toBeInTheDocument();
 		expect(screen.queryByText("painel")).not.toBeInTheDocument();
 		await userEvent.click(

@@ -9,7 +9,10 @@
 			"import": "Import",
 			"manual": "Manual"
 		},
-		"status": { "active": "Active", "inactive": "Inactive" },
+		"status": {
+			"active": "Active",
+			"inactive": "Inactive"
+		},
 		"actions": {
 			"welcome": "Set up welcome message",
 			"import": "Import contacts",
@@ -158,7 +161,13 @@
 				"read": "read",
 				"failed": "failed",
 				"received": "received"
-			}
+			},
+			"whatsapp": "Sent through the store's WhatsApp.",
+			"windowClosed": "More than 24 hours have passed since the customer's last message. Pick an approved template to resume the conversation.",
+			"noTemplates": "No approved templates yet.",
+			"manageTemplates": "Manage templates",
+			"templatePlaceholder": "Pick a template",
+			"sendTemplate": "Send template"
 		},
 		"welcome": {
 			"title": "Set up welcome message",

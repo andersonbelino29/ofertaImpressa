@@ -64,7 +64,7 @@ export function StatusPill({
 	tone = "muted",
 	children,
 }: {
-	tone?: "success" | "warning" | "muted";
+	tone?: "success" | "warning" | "muted" | "destructive";
 	children: ReactNode;
 }) {
 	return (
@@ -74,6 +74,7 @@ export function StatusPill({
 				tone === "success" && "bg-primary/10 text-primary",
 				tone === "warning" && "bg-chart-4/15 text-foreground",
 				tone === "muted" && "bg-muted text-muted-foreground",
+				tone === "destructive" && "bg-destructive/10 text-destructive",
 			)}
 		>
 			<span
@@ -82,6 +83,7 @@ export function StatusPill({
 					tone === "success" && "bg-primary",
 					tone === "warning" && "bg-chart-4",
 					tone === "muted" && "bg-muted-foreground/60",
+					tone === "destructive" && "bg-destructive",
 				)}
 			/>
 			{children}

@@ -20,13 +20,22 @@ export const integrationsStatusSchema = z
 			.literal("files")
 			.describe("Offers come from PDF/spreadsheet files; no ERP sync yet"),
 		messaging: z
-			.literal("simulated")
-			.describe("Messages stay in the system; no external delivery channel"),
+			.enum(["simulated", "whatsapp"])
+			.describe(
+				"`whatsapp` once the organization's number is connected; `simulated` otherwise (messages stay in the system)",
+			),
 	})
 	.meta({ id: "IntegrationsStatus" });
 
 export type IntegrationsStatus = z.infer<typeof integrationsStatusSchema>;
 
-export function integrationsStatus(ai: TextModel): IntegrationsStatus {
-	return { ai: statusOf(ai), erpImport: "files", messaging: "simulated" };
+export function integrationsStatus(
+	ai: TextModel,
+	whatsappConnected: boolean,
+): IntegrationsStatus {
+	return {
+		ai: statusOf(ai),
+		erpImport: "files",
+		messaging: whatsappConnected ? "whatsapp" : "simulated",
+	};
 }

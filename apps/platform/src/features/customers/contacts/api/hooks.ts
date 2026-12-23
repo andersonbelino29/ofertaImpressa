@@ -13,6 +13,7 @@ import type {
 	Contact,
 	ContactInputBody,
 	ContactPatchBody,
+	SendMessageInput,
 } from "../model/types";
 import { contactsApi } from "./contacts-api";
 import { contactKeys } from "./query-keys";
@@ -137,7 +138,8 @@ export function useImportContacts() {
 export function useSendMessage(contactId: string) {
 	const client = useQueryClient();
 	return useMutation({
-		mutationFn: (body: string) => api.conversations.send(contactId, body),
+		mutationFn: (input: SendMessageInput) =>
+			api.conversations.send(contactId, input),
 		onSuccess: () =>
 			Promise.all([
 				client.invalidateQueries({

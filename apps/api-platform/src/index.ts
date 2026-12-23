@@ -3,7 +3,7 @@ import "./instrumentation";
 const { parseCorsOrigins } = await import("@offer-hub/http");
 const { createPlatformApi } = await import("./create-platform-api");
 const { ENV } = await import("./env.server");
-const { auth, areas, checks, geo, storage, textModel } = await import(
+const { auth, areas, checks, db, geo, storage, textModel } = await import(
 	"./services"
 );
 const { startCampaignScheduler } = await import(
@@ -19,6 +19,12 @@ const app = await createPlatformApi({
 	storage,
 	ai: textModel,
 	checks,
+	db,
+	ops: {
+		email: ENV.ADMIN_EMAIL ?? "",
+		password: ENV.ADMIN_PASSWORD ?? "",
+		sessionSecret: ENV.ADMIN_SESSION_SECRET || ENV.BETTER_AUTH_SECRET,
+	},
 	config: {
 		serviceName: ENV.OTEL_SERVICE_NAME,
 		version: ENV.OTEL_SERVICE_VERSION,

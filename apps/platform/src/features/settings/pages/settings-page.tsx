@@ -96,7 +96,11 @@ export function SettingsPage() {
 					<UsersTab role={me?.role} canReadMembers={can("member:read")} />
 				</TabsContent>
 				<TabsContent value="integrations">
-					<IntegrationsTab canEditErp={can("integration:update")} />
+					<IntegrationsTab
+						canEditErp={can("integration:update")}
+						canReadMessaging={can("messaging:read")}
+						canManageMessaging={can("messaging:manage")}
+					/>
 				</TabsContent>
 				<TabsContent value="security">
 					<SecurityTab />

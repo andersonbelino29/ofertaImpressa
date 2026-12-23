@@ -151,12 +151,6 @@
 				"description": "Importação de ofertas por PDF/planilha ou direto do Sysmo.",
 				"cta": "Importar promoções"
 			},
-			"messaging": {
-				"title": "Canais de mensagens",
-				"pill": "Envio externo não conectado",
-				"description": "As campanhas e mensagens de boas-vindas ficam no sistema. WhatsApp/Meta e e-mail precisam de uma integração de envio antes de comprovar entrega.",
-				"cta": "Gerenciar mensagens"
-			},
 			"sysmo": {
 				"title": "Sysmo (HubIntegrações)",
 				"pill": {
@@ -186,6 +180,94 @@
 				"loadError": "Não foi possível carregar a integração com o Sysmo.",
 				"forbidden": "Somente proprietários e administradores configuram a integração.",
 				"import": "Buscar promoções"
+			},
+			"whatsapp": {
+				"title": "WhatsApp (API oficial)",
+				"description": "Conecte o número do mercado pela D-API para enviar e receber mensagens dos clientes pelas telas de Contatos e Campanhas.",
+				"pill": {
+					"loading": "Verificando",
+					"not_connected": "Envio externo não conectado",
+					"pending": "Aguardando conexão",
+					"connected": "WhatsApp conectado",
+					"disconnected": "Desconectado"
+				},
+				"forbidden": "Você não tem permissão para ver o WhatsApp desta organização.",
+				"manageForbidden": "Peça a um administrador para conectar o número.",
+				"notConfigured": "O WhatsApp ainda não está habilitado neste ambiente. Peça ao suporte para configurar as credenciais da D-API.",
+				"loadError": "Não foi possível carregar o estado do WhatsApp.",
+				"number": "Número:",
+				"modeLabel": "Modo:",
+				"modeLegend": "Modo de conexão",
+				"pendingHint": "A conexão foi iniciada e a D-API ainda não confirmou. Conclua a janela de cadastro ou atualize o estado.",
+				"modes": {
+					"normal": {
+						"title": "Modo normal",
+						"description": "O número passa a funcionar só pela API oficial. Escolha este modo para um número novo ou que não usa o app WhatsApp Business."
+					},
+					"coexistence": {
+						"title": "Coexistência",
+						"description": "Mantém o app WhatsApp Business no mesmo número: você lê o QR code no app e continua conversando por ele, e a plataforma envia pela API."
+					}
+				},
+				"connect": "Conectar WhatsApp",
+				"connecting": "Conectando...",
+				"refresh": "Atualizar estado",
+				"disconnect": "Desconectar",
+				"campaigns": "Ir para campanhas",
+				"opened": "Cadastro concluído. Aguardando a confirmação da D-API.",
+				"waiting": "A janela foi fechada. Se você concluiu o cadastro, o estado atualiza em instantes.",
+				"disconnected": "WhatsApp desconectado. O histórico das conversas foi mantido.",
+				"confirm": {
+					"title": "Desconectar o WhatsApp?",
+					"description": "O número sai da D-API e as mensagens deixam de ser enviadas pelo WhatsApp. O histórico das conversas fica. Para voltar a enviar é preciso conectar de novo.",
+					"confirm": "Desconectar",
+					"cancel": "Cancelar"
+				},
+				"templates": {
+					"title": "Modelos de mensagem",
+					"description": "Fora da janela de 24 horas, e nas campanhas, o WhatsApp só entrega modelos aprovados pela Meta. Use [NOME] e [LOJA] no texto.",
+					"new": "Novo modelo",
+					"sync": "Atualizar status",
+					"synced": "Status dos modelos atualizado.",
+					"created": "Modelo enviado para análise da Meta.",
+					"deleted": "Modelo excluído.",
+					"empty": "Nenhum modelo ainda. Crie o primeiro para poder enviar campanhas.",
+					"loadError": "Não foi possível carregar os modelos.",
+					"delete": "Excluir o modelo {name}",
+					"status": {
+						"pending": "Em análise",
+						"approved": "Aprovado",
+						"rejected": "Rejeitado",
+						"paused": "Pausado",
+						"disabled": "Desativado"
+					},
+					"categories": {
+						"marketing": "Marketing",
+						"utility": "Utilidade"
+					},
+					"validation": {
+						"required": "Informe nome e texto do modelo.",
+						"nameFormat": "Use só letras minúsculas, números e _ (até 60 caracteres).",
+						"tooLong": "Use até 1.024 caracteres no texto."
+					},
+					"form": {
+						"name": "Nome do modelo",
+						"nameHint": "Letras minúsculas, números e _.",
+						"category": "Categoria",
+						"categoryHint": "Marketing é para ofertas; utilidade, para avisos de um pedido.",
+						"body": "Texto",
+						"bodyHint": "{count}/{max} caracteres. [NOME] e [LOJA] viram variáveis.",
+						"cancel": "Cancelar",
+						"submit": "Enviar para análise",
+						"saving": "Enviando..."
+					},
+					"confirm": {
+						"title": "Excluir o modelo {name}?",
+						"description": "O modelo também é removido na Meta. Campanhas que o usam deixam de poder enviar.",
+						"confirm": "Excluir",
+						"cancel": "Cancelar"
+					}
+				}
 			}
 		},
 		"password": {

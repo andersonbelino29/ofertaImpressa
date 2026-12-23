@@ -17,7 +17,7 @@ export const ACCOUNT_STATUSES = [
 export type AccountStatus = (typeof ACCOUNT_STATUSES)[number];
 
 /** Default length of the free trial (`TRIAL_DAYS`). */
-export const DEFAULT_TRIAL_DAYS = 3;
+export const DEFAULT_TRIAL_DAYS = 30;
 
 const DAY_MS = 86_400_000;
 
@@ -30,6 +30,10 @@ export type Subscription = {
 	createdAt: Date;
 	updatedAt: Date;
 };
+
+export type SubscriptionPatch = Partial<
+	Pick<Subscription, "plan" | "status" | "trialEndsAt">
+>;
 
 /** What the account gate and Planos show (`GET /v1/account`). */
 export type AccountView = {

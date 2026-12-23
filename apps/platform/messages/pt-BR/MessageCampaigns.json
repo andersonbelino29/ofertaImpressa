@@ -122,7 +122,10 @@
 				"bodyMax": "Use até 4.096 caracteres na mensagem.",
 				"scheduleRequired": "Escolha data e horário para o agendamento.",
 				"schedulePast": "Escolha uma data e horário no futuro."
-			}
+			},
+			"template": "Modelo do WhatsApp",
+			"templateNone": "Sem modelo",
+			"templateHint": "Obrigatório para enviar pelo WhatsApp: só modelos aprovados pela Meta aparecem aqui."
 		},
 		"ai": {
 			"title": "Fazer campanha com IA",
@@ -167,6 +170,10 @@
 				"pending": "Envio pendente"
 			},
 			"disclaimer": "Campanhas: status interno; não comprova entrega por WhatsApp, cliques ou receita."
+		},
+		"whatsapp": {
+			"title": "Enviado pelo WhatsApp",
+			"description": "Enviado pelo WhatsApp conectado: cada contato recebe o modelo aprovado escolhido na campanha."
 		}
 	}
 }

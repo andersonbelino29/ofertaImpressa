@@ -4,12 +4,16 @@ import type { CommunicationRepositories, UnitOfWork } from "../core/ports";
 import { createMessageRepository } from "./repositories/message.repository";
 import { createMessageCampaignRepository } from "./repositories/message-campaign.repository";
 import { createWelcomeMessageRepository } from "./repositories/welcome-message.repository";
+import { createWhatsappConnectionRepository } from "./repositories/whatsapp-connection.repository";
+import { createWhatsappTemplateRepository } from "./repositories/whatsapp-template.repository";
 
 export function createRepositories(db: Database): CommunicationRepositories {
 	return {
 		welcome: createWelcomeMessageRepository(db),
 		campaigns: createMessageCampaignRepository(db),
 		messages: createMessageRepository(db),
+		whatsappConnections: createWhatsappConnectionRepository(db),
+		whatsappTemplates: createWhatsappTemplateRepository(db),
 	};
 }
 

@@ -123,7 +123,7 @@ describe("contactsApi", () => {
 				}),
 		});
 		expect(await contactsApi.conversations.messages("c1")).toHaveLength(1);
-		await contactsApi.conversations.send("c1", "Olá");
+		await contactsApi.conversations.send("c1", { body: "Olá" });
 		expect(fetch.last("POST", /messages/)?.body).toEqual({ body: "Olá" });
 		expect((await contactsApi.welcome.get("s1")).isDefault).toBe(true);
 		expect((await contactsApi.welcome.save("s1", "Oi [NOME]")).body).toBe(

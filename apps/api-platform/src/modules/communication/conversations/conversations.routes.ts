@@ -86,11 +86,11 @@ export function conversationsRoutes(deps: {
 				response: {
 					201: dataEnvelope(messageSchema),
 					...inputErrorResponses,
-					...problemResponses(404),
+					...problemResponses(404, 409),
 				},
 				detail: docs(
 					"Send a manual message",
-					"Outbound `manual` message, `queued` while the channel is simulated; updates the contact's last message time.",
+					"Outbound `manual` message sent through the connected WhatsApp number (`sent`, or `failed` when the provider refuses); with no number it is only recorded. 409 `outside_window` when the customer has not written in 24h and no `templateId` is given. `templateId` sends an approved template instead of free text. Updates the contact's last message time.",
 				),
 			},
 		);

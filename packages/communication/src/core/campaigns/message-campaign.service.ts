@@ -8,12 +8,20 @@ import type {
 	ContactDirectory,
 	EventPublisher,
 	MessageChannel,
+	OutgoingMessage,
 	Page,
 	PageResult,
 	StoreLookup,
 	UnitOfWork,
 } from "../ports";
 import { renderMessage } from "../welcome/welcome-message";
+import { isActive } from "../whatsapp/whatsapp-connection";
+import {
+	isSendable,
+	renderTemplate,
+	templateVariableValues,
+	type WhatsappTemplate,
+} from "../whatsapp/whatsapp-template";
 import {
 	canTransition,
 	isDeletable,
@@ -59,6 +67,7 @@ const PATCH_FIELDS = [
 	"storeId",
 	"listId",
 	"body",
+	"templateId",
 	"aiGenerated",
 ] as const;
 
@@ -70,6 +79,7 @@ export class CampaignService {
 		const input = parse(messageCampaignInputSchema, raw);
 		const storeId = input.storeId ?? null;
 		await this.assertStore(organizationId, storeId);
+		await this.assertTemplate(organizationId, input.templateId ?? null);
 		const now = this.deps.clock.now();
 		const campaign = await this.deps.uow.run((repos) =>
 			repos.campaigns.insert({
@@ -78,6 +88,7 @@ export class CampaignService {
 				storeId,
 				listId: input.listId ?? null,
 				body: input.body,
+				templateId: input.templateId ?? null,
 				aiGenerated: input.aiGenerated ?? false,
 				status: "draft",
 				scheduledAt: null,
@@ -112,6 +123,8 @@ export class CampaignService {
 		const fields = Object.keys(patch);
 		if (fields.length === 0) return current;
 		if (patch.storeId) await this.assertStore(organizationId, patch.storeId);
+		if (patch.templateId)
+			await this.assertTemplate(organizationId, patch.templateId);
 		const campaign = await this.deps.uow.run((repos) =>
 			repos.campaigns.updateIfStatus(organizationId, id, EDITABLE, {
 				...patch,
@@ -282,6 +295,7 @@ export class CampaignService {
 		allowEmpty: boolean,
 	): Promise<MessageCampaign | null> {
 		const { organizationId, id } = campaign;
+		const template = await this.templateToSend(campaign);
 		const audience = await this.deps.contacts.audience(organizationId, {
 			storeId: campaign.storeId,
 			listId: campaign.listId,
@@ -292,11 +306,25 @@ export class CampaignService {
 				fix: "Confira a loja e a lista da campanha: só recebem contatos ativos que autorizaram o envio.",
 			});
 		}
-		const bodies = await this.personalize(
-			organizationId,
-			campaign.body,
-			audience,
-		);
+		const names = await this.storeNames(organizationId, audience);
+		const outgoing = audience.map((member): OutgoingMessage => {
+			const recipient = {
+				name: member.name,
+				storeName: names.get(member.storeId) ?? STORE_FALLBACK_NAME,
+			};
+			const base = { contactId: member.contactId, whatsapp: member.whatsapp };
+			if (!template)
+				return { ...base, body: renderMessage(campaign.body, recipient) };
+			return {
+				...base,
+				body: renderTemplate(template, recipient),
+				template: {
+					name: template.name,
+					language: template.language,
+					variables: templateVariableValues(template.variables, recipient),
+				},
+			};
+		});
 		const now = this.deps.clock.now();
 		const sent = await this.deps.uow.run(async (repos) => {
 			const claimed = await repos.campaigns.updateIfStatus(
@@ -311,14 +339,7 @@ export class CampaignService {
 				},
 			);
 			if (!claimed || audience.length === 0) return claimed;
-			const statuses = await this.deps.channel.deliver(
-				organizationId,
-				audience.map((member, i) => ({
-					contactId: member.contactId,
-					whatsapp: member.whatsapp,
-					body: bodies[i] ?? campaign.body,
-				})),
-			);
+			const results = await this.deps.channel.deliver(organizationId, outgoing);
 			await repos.messages.insertMany(
 				audience.map((member, i) => ({
 					organizationId,
@@ -327,9 +348,10 @@ export class CampaignService {
 					direction: "outbound" as const,
 					kind: "campaign" as const,
 					campaignId: id,
-					body: bodies[i] ?? campaign.body,
-					status: statuses[i] ?? "failed",
+					body: outgoing[i]?.body ?? campaign.body,
+					status: results[i]?.status ?? ("failed" as const),
 					aiGenerated: campaign.aiGenerated,
+					externalId: results[i]?.externalId ?? null,
 					createdAt: now,
 				})),
 			);
@@ -349,24 +371,72 @@ export class CampaignService {
 		return sent;
 	}
 
-	/** The body for each recipient, `[NOME]` and `[LOJA]` replaced. */
-	private async personalize(
+	/**
+	 * On WhatsApp every recipient gets an approved template (the free-text
+	 * window is per customer); on the simulator the body is sent as is (`null`).
+	 */
+	private async templateToSend(
+		campaign: MessageCampaign,
+	): Promise<WhatsappTemplate | null> {
+		const { repos } = this.deps.uow;
+		const connection = await repos.whatsappConnections.find(
+			campaign.organizationId,
+		);
+		if (!isActive(connection)) return null;
+		const template = campaign.templateId
+			? await repos.whatsappTemplates.findById(
+					campaign.organizationId,
+					campaign.templateId,
+				)
+			: null;
+		if (!template)
+			throw DomainError.conflict(
+				"Escolha um modelo aprovado para enviar pelo WhatsApp.",
+				{
+					reason: "template_required",
+					fix: "Edite a campanha e selecione um modelo de mensagem aprovado pela Meta.",
+				},
+			);
+		if (!isSendable(template))
+			throw DomainError.conflict("Este modelo ainda não foi aprovado.", {
+				reason: "template_not_approved",
+				fix: "Aguarde a aprovação da Meta ou escolha outro modelo aprovado.",
+				details: { status: template.status },
+			});
+		return template;
+	}
+
+	/** Store names for `[LOJA]` (a fallback when the store no longer exists). */
+	private async storeNames(
 		organizationId: string,
-		body: string,
 		audience: AudienceMember[],
-	): Promise<string[]> {
+	): Promise<Map<string, string>> {
 		const storeIds = [...new Set(audience.map((member) => member.storeId))];
 		const names = new Map<string, string>();
 		for (const storeId of storeIds) {
 			const store = await this.deps.stores.findStore(organizationId, storeId);
 			names.set(storeId, store?.name ?? STORE_FALLBACK_NAME);
 		}
-		return audience.map((member) =>
-			renderMessage(body, {
-				name: member.name,
-				storeName: names.get(member.storeId) ?? STORE_FALLBACK_NAME,
-			}),
+		return names;
+	}
+
+	private async assertTemplate(
+		organizationId: string,
+		templateId: string | null,
+	) {
+		if (!templateId) return;
+		const found = await this.deps.uow.repos.whatsappTemplates.findById(
+			organizationId,
+			templateId,
 		);
+		if (!found)
+			throw DomainError.invalidInput([
+				{
+					path: "templateId",
+					message: "Modelo não encontrado.",
+					code: "not_found",
+				},
+			]);
 	}
 
 	private async assertStore(organizationId: string, storeId: string | null) {

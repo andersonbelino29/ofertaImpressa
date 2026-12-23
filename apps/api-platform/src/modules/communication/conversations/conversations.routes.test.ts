@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import {
+	connectWhatsapp,
 	createTestCommunicationOnDb,
 	type TestCommunicationOnDb,
 } from "@offer-hub/communication/testing";
@@ -48,7 +49,7 @@ describe("/v1/conversations/:contactId/messages", () => {
 		expect((await json<Body<Message[]>>(res)).data).toEqual([]);
 	});
 
-	it("POST queues a manual message, then GET shows it", async () => {
+	it("POST sends a manual message, then GET shows it", async () => {
 		const res = await f.send("POST", path(), owner, { body: "Olá, Ana!" });
 		expect(res.status).toBe(201);
 		const message = (await json<Body<Message>>(res)).data;
@@ -56,7 +57,7 @@ describe("/v1/conversations/:contactId/messages", () => {
 			direction: "outbound",
 			kind: "manual",
 			body: "Olá, Ana!",
-			status: "queued",
+			status: "sent",
 			aiGenerated: false,
 		});
 		const list = await f.call(path(), { headers: owner });
@@ -77,6 +78,13 @@ describe("/v1/conversations/:contactId/messages", () => {
 		const empty = await f.send("POST", path(), owner, { body: "" });
 		expect(empty.status).toBe(400);
 		expect((await json<Problem>(empty)).errors?.[0]?.path).toBe("body");
+	});
+
+	it("409 outside the 24h window once WhatsApp is connected", async () => {
+		await connectWhatsapp(comm, f.owner.organizationId);
+		const res = await f.send("POST", path(), owner, { body: "Oi de novo" });
+		expect(res.status).toBe(409);
+		expect((await json<Problem>(res)).code).toBe("outside_window");
 	});
 
 	it("404 for an unknown contact", async () => {

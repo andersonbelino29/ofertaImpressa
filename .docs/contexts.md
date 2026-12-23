@@ -239,10 +239,10 @@ Never a bare `Campaign` type, table or route segment.
 
 ### billing
 
-- `Subscription` per organization, created on first access: plan `trial` (3 days by default,
+- `Subscription` per organization, created on first access: plan `trial` (30 days by default,
   `TRIAL_DAYS`), `monthly`, `annual`; status `trialing|active|suspended|canceled`; effective
   access `trial_expired` when trialing past `trialEndsAt`.
-  Login screen messages: "Seu período gratuito de 3 dias terminou. Em breve você poderá ativar
+  Login screen messages: "Seu período gratuito de 30 dias terminou. Em breve você poderá ativar
   seu plano por esta tela." / "Esta conta está suspensa. Entre em contato com a equipe OfertaHub."
 - Stations of an account without access stop operating (401).
 

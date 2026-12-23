@@ -43,6 +43,7 @@ describe("message campaign HTTP schemas", () => {
 			scheduledAt: null,
 			sentAt: at,
 			recipientsCount: 3,
+			templateId: null,
 			createdAt: at,
 			updatedAt: at,
 		};
@@ -57,6 +58,7 @@ describe("message campaign HTTP schemas", () => {
 			scheduledAt: null,
 			sentAt: at.toISOString(),
 			recipientsCount: 3,
+			templateId: null,
 			createdAt: at.toISOString(),
 			updatedAt: at.toISOString(),
 		});

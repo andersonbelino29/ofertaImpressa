@@ -9,6 +9,9 @@
 # Infra services have no profile, so they always start. Apps live in the
 # `apps` profile; each app's Dockerfile stays in its own folder.
 # Optional overrides go in a root `.env` (see `.env.example`).
+#
+# CORS (api-auth + api-platform): include every browser origin that calls the APIs,
+# e.g. `http://localhost:3001` (platform), `http://localhost:3003` (admin ops console).
 
 name: offer-hub
 
@@ -21,7 +24,7 @@ x-healthcheck-timing: &healthcheck-timing
 x-api-environment: &api-environment
   BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-local-dev-secret-change-me-0123456789abcdef}
   BETTER_AUTH_URL: http://localhost:3002
-  CORS_ORIGIN: http://localhost:3001
+  CORS_ORIGIN: http://localhost:3001,http://localhost:3003
   DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-password}@postgres:5432/offer-hub
   REDIS_URL: redis://redis:6379
   OTEL_EXPORTER_OTLP_ENDPOINT: http://otel:4318
@@ -206,6 +209,33 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  admin:
+    profiles: [apps]
+    build:
+      context: .
+      dockerfile: apps/admin/Dockerfile
+      secrets:
+        - admin_env
+      args:
+        NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+    container_name: offer-hub-admin
+    init: true
+    ports:
+      - "3003:3003"
+    env_file:
+      - path: apps/admin/.env
+        required: false
+    environment:
+      SERVER_URL: http://api-platform:3000
+      NEXT_PUBLIC_SERVER_URL: http://api-platform:3000
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3003/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      <<: *healthcheck-timing
+    depends_on:
+      api-platform:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   redis_data:
@@ -214,6 +244,8 @@ volumes:
 secrets:
   platform_env:
     file: apps/platform/.env
+  admin_env:
+    file: apps/admin/.env
   api_platform_env:
     file: apps/api-platform/.env
   api_auth_env:

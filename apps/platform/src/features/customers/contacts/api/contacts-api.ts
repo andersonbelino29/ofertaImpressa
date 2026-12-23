@@ -17,6 +17,7 @@ import type {
 	EngagementToday,
 	ImportResult,
 	Page,
+	SendMessageInput,
 	WelcomeMessage,
 } from "../model/types";
 
@@ -84,11 +85,11 @@ export function createContactsApi(platform: ApiClient = platformApi) {
 						`/v1/conversations/${contactId}/messages`,
 					)
 					.then(data),
-			send: (contactId: string, body: string) =>
+			send: (contactId: string, input: SendMessageInput) =>
 				platform
 					.post<Envelope<ConversationMessage>>(
 						`/v1/conversations/${contactId}/messages`,
-						{ body },
+						input,
 					)
 					.then(data),
 		},

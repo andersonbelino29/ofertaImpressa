@@ -9,7 +9,10 @@
 			"import": "Importación",
 			"manual": "Manual"
 		},
-		"status": { "active": "Activo", "inactive": "Inactivo" },
+		"status": {
+			"active": "Activo",
+			"inactive": "Inactivo"
+		},
 		"actions": {
 			"welcome": "Configurar bienvenida",
 			"import": "Importar contactos",
@@ -158,7 +161,13 @@
 				"read": "leído",
 				"failed": "falló",
 				"received": "recibido"
-			}
+			},
+			"whatsapp": "Enviado por el WhatsApp de la tienda.",
+			"windowClosed": "Pasaron más de 24 horas desde el último mensaje del cliente. Elige una plantilla aprobada para retomar la conversación.",
+			"noTemplates": "Aún no hay plantillas aprobadas.",
+			"manageTemplates": "Gestionar plantillas",
+			"templatePlaceholder": "Elige una plantilla",
+			"sendTemplate": "Enviar plantilla"
 		},
 		"welcome": {
 			"title": "Configurar mensaje de bienvenida",

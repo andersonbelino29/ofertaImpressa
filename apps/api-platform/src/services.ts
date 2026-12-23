@@ -40,6 +40,13 @@ export const areas = createAreas({
 	model: textModel,
 	trialDays: ENV.TRIAL_DAYS,
 	secret: ENV.BETTER_AUTH_SECRET,
+	whatsapp: {
+		apiKey: ENV.DAPI_API_KEY,
+		dapiBaseUrl: ENV.DAPI_BASE_URL,
+		publishableKey: ENV.DAPI_PUBLISHABLE_KEY,
+		// webhooks need a public HTTPS address; the API's own URL by default
+		webhookBaseUrl: ENV.PUBLIC_WEBHOOK_BASE_URL || ENV.PUBLIC_API_URL,
+	},
 });
 
 export const checks: HealthCheck[] = [

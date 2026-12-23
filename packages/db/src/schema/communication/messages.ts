@@ -1,10 +1,12 @@
 import { randomUUIDv7 } from "bun";
+import { sql } from "drizzle-orm";
 import {
 	boolean,
 	index,
 	pgTable,
 	text,
 	timestamp,
+	uniqueIndex,
 	uuid,
 } from "drizzle-orm/pg-core";
 import {
@@ -33,6 +35,8 @@ export const messages = pgTable(
 		body: text("body").notNull(),
 		status: messageStatusEnum("status").notNull(),
 		aiGenerated: boolean("ai_generated").notNull().default(false),
+		/** The provider's id of the message (WhatsApp), to match delivery receipts. */
+		externalId: text("external_id"),
 		createdAt: timestamp("created_at", { withTimezone: true })
 			.notNull()
 			.defaultNow(),
@@ -44,5 +48,8 @@ export const messages = pgTable(
 			table.createdAt,
 		),
 		index("messages_campaign_idx").on(table.campaignId),
+		uniqueIndex("messages_org_external_uidx")
+			.on(table.organizationId, table.externalId)
+			.where(sql`${table.externalId} is not null`),
 	],
 );

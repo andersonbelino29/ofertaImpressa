@@ -11,6 +11,8 @@ export type { Clock };
 
 export interface SubscriptionRepository {
 	find(organizationId: string): Promise<Subscription | null>;
+	/** Every subscription (ops / internal admin). */
+	list(): Promise<Subscription[]>;
 	/**
 	 * Inserts unless the organization already has one (concurrent first
 	 * accesses): returns the row that is stored and whether it was created.
@@ -18,6 +20,8 @@ export interface SubscriptionRepository {
 	insertIfAbsent(
 		subscription: Subscription,
 	): Promise<{ subscription: Subscription; created: boolean }>;
+	/** Replaces the row; creates it when the organization had none. */
+	save(subscription: Subscription): Promise<Subscription>;
 }
 
 export type BillingRepositories = { subscriptions: SubscriptionRepository };

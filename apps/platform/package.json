@@ -40,6 +40,7 @@
 		"@tanstack/react-table": "^9.2.4",
 		"@varlock/nextjs-integration": "1.2.2",
 		"babel-plugin-react-compiler": "^1.0.0",
+		"d-api-sdk": "1.6.0",
 		"date-fns": "^4.4.0",
 		"lucide-react": "catalog:",
 		"next": "^16.3.4",

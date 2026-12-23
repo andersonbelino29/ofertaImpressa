@@ -134,6 +134,20 @@ export function contactRepositoryContract(
 			).toBeNull();
 		});
 
+		it("finds the oldest contact with a number across stores", async () => {
+			const { org, other, ana } = await seed();
+			expect(
+				(await repos.contacts.findAnyByWhatsapp(org, whatsappFor(1)))?.id,
+			).toBe(ana.id);
+			expect(
+				await repos.contacts.findAnyByWhatsapp(org, whatsappFor(9)),
+			).toBeNull();
+			expect(
+				(await repos.contacts.findAnyByWhatsapp(other, whatsappFor(1)))
+					?.organizationId,
+			).toBe(other);
+		});
+
 		it("hides soft-deleted contacts from every read", async () => {
 			const { org, store, gone } = await seed();
 			expect(await repos.contacts.findById(org, gone.id)).toBeNull();
@@ -141,6 +155,9 @@ export function contactRepositoryContract(
 				await repos.contacts.findByWhatsapp(org, store, whatsappFor(4)),
 			).toBeNull();
 			expect(await repos.contacts.findManyByIds(org, [gone.id])).toEqual([]);
+			expect(
+				await repos.contacts.findAnyByWhatsapp(org, whatsappFor(4)),
+			).toBeNull();
 			expect(await names(org, {})).not.toContain("Fabio Excluido");
 			expect(
 				(await repos.contacts.counts(org, { newSince: NEW_SINCE })).total,

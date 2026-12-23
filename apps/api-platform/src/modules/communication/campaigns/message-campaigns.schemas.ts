@@ -44,6 +44,12 @@ export const campaignSchema = z
 			.nullable()
 			.describe("null = every contact of the store(s)"),
 		body: z.string(),
+		templateId: z
+			.uuid()
+			.nullable()
+			.describe(
+				"WhatsApp template sent to every recipient when a number is connected",
+			),
 		status: z.enum(MESSAGE_CAMPAIGN_STATUSES),
 		aiGenerated: z.boolean(),
 		scheduledAt: z.iso.datetime().nullable(),
@@ -79,6 +85,7 @@ export function toCampaignResponse(
 		storeId: campaign.storeId,
 		listId: campaign.listId,
 		body: campaign.body,
+		templateId: campaign.templateId,
 		status: campaign.status,
 		aiGenerated: campaign.aiGenerated,
 		scheduledAt: iso(campaign.scheduledAt),

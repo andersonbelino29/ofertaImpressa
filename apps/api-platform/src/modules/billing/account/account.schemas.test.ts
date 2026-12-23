@@ -12,7 +12,7 @@ describe("account response", () => {
 			trialEndsAt,
 			daysLeft: 3,
 			hasAccess: true,
-			trialDays: 3,
+			trialDays: 30,
 		});
 		expect(accountSchema.parse(response)).toEqual(response);
 		expect(response.trialEndsAt).toBe(expected);

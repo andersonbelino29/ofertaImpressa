@@ -12,7 +12,7 @@ const f = await createAreaFixture((t) => {
 	billing.current = createBillingModule({
 		...createBillingInfra({ db: t.db }),
 		events: new RecordingEventPublisher(),
-		trialDays: 3,
+		trialDays: 30,
 	});
 	return billingModule({ auth: t.auth, billing: billing.current });
 });

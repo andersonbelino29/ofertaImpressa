@@ -1,19 +1,17 @@
 "use client";
 
 import { Button } from "@offer-hub/ui/components/button";
-import {
-	ArrowRight,
-	FileSpreadsheet,
-	MessageCircle,
-	RefreshCw,
-	Sparkles,
-} from "lucide-react";
+import { ArrowRight, FileSpreadsheet, RefreshCw, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useWhatsappStatus } from "@/features/shell/whatsapp/api/hooks";
+import { isWhatsappConnected } from "@/features/shell/whatsapp/model/whatsapp";
 import { Link } from "@/i18n/navigation";
 import { useIntegrationsStatus } from "../api/hooks";
 import { aiModelLine, aiPill } from "../model/integrations";
 import { SettingsCard, StatusPill } from "./settings-card";
 import { SysmoCard } from "./sysmo-card";
+import { WhatsappCard } from "./whatsapp-card";
+import { WhatsappTemplatesCard } from "./whatsapp-templates-card";
 
 const PILL_TONE = {
 	configured: "success",
@@ -21,14 +19,19 @@ const PILL_TONE = {
 	loading: "muted",
 } as const;
 
-/** Integrações: AI key, ERP (Sysmo) connection and imports, messaging channels. */
+/** Integrações: AI key, ERP (Sysmo) connection and imports, WhatsApp (D-API) and its templates. */
 export function IntegrationsTab({
 	canEditErp = false,
+	canReadMessaging = false,
+	canManageMessaging = false,
 }: {
 	canEditErp?: boolean;
+	canReadMessaging?: boolean;
+	canManageMessaging?: boolean;
 }) {
 	const t = useTranslations("Settings.integrations");
 	const status = useIntegrationsStatus();
+	const whatsapp = useWhatsappStatus(canReadMessaging);
 	const pill = aiPill(status.data, status.isPending);
 
 	return (
@@ -89,19 +92,10 @@ export function IntegrationsTab({
 				</Button>
 			</SettingsCard>
 
-			<SettingsCard
-				icon={MessageCircle}
-				title={t("messaging.title")}
-				badge={<StatusPill>{t("messaging.pill")}</StatusPill>}
-				description={t("messaging.description")}
-			>
-				<Button asChild variant="outline" className="mt-auto self-start">
-					<Link href="/message-campaigns">
-						{t("messaging.cta")}
-						<ArrowRight data-icon="inline-end" />
-					</Link>
-				</Button>
-			</SettingsCard>
+			<WhatsappCard canRead={canReadMessaging} canManage={canManageMessaging} />
+			{isWhatsappConnected(whatsapp.data) ? (
+				<WhatsappTemplatesCard canManage={canManageMessaging} />
+			) : null}
 		</div>
 	);
 }

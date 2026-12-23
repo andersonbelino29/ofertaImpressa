@@ -56,6 +56,7 @@ describe("campaignsApi", () => {
 			storeId: null,
 			listId: null,
 			body: "Oi",
+			templateId: null,
 			aiGenerated: false,
 		};
 		await campaigns.create(input);

@@ -8,11 +8,11 @@
 			"submit": "ENTRAR",
 			"submitting": "ENTRANDO...",
 			"noAccount": "¿Aún no conoces OfertaHub?",
-			"trial": "Prueba gratis por 3 días"
+			"trial": "Prueba gratis por 30 días"
 		},
 		"signUp": {
 			"documentTitle": "Prueba gratis",
-			"badge": "PRUEBA GRATIS POR 3 DÍAS",
+			"badge": "PRUEBA GRATIS POR 30 DÍAS",
 			"title": "Conoce OfertaHub",
 			"description": "Crea tu cuenta en pocos segundos. Sin tarjeta y sin compromiso.",
 			"consent": "Acepto el uso de mis datos para la creación de la cuenta, el contacto comercial y el funcionamiento del período de prueba.",
@@ -20,7 +20,7 @@
 			"submitting": "CREANDO TU CUENTA...",
 			"hasAccount": "¿Ya tienes una cuenta?",
 			"signIn": "Entrar",
-			"toastSuccess": "¡Cuenta creada! Tu prueba gratis de 3 días comenzó."
+			"toastSuccess": "¡Cuenta creada! Introduce el código enviado a tu correo para activar la prueba."
 		},
 		"forgot": {
 			"documentTitle": "Recuperar contraseña",
@@ -88,7 +88,8 @@
 			"resetDisabled": "La recuperación de contraseña aún no está disponible. Habla con el equipo OfertaHub.",
 			"generic": "No fue posible concluir. Inténtalo de nuevo.",
 			"signUpFailed": "No fue posible crear tu cuenta.",
-			"organizationFailed": "Tu cuenta fue creada, pero no pudimos iniciar tu acceso automáticamente."
+			"organizationFailed": "Tu cuenta fue creada, pero no pudimos iniciar tu acceso automáticamente.",
+			"activationFailed": "No se pudo activar la cuenta con este código."
 		},
 		"passwordRules": {
 			"title": "Requisitos de la contraseña",
@@ -132,6 +133,21 @@
 			"acceptedTitle": "¡Invitación aceptada!",
 			"acceptedText": "Ya formas parte del equipo.",
 			"goToPanel": "IR AL PANEL"
+		},
+		"activate": {
+			"documentTitle": "Activar cuenta",
+			"badge": "ACTIVACIÓN",
+			"title": "Confirma tu correo",
+			"description": "Enviamos un código de 6 dígitos a {email}. Introdúcelo para liberar la prueba gratis.",
+			"code": "Código de activación",
+			"submit": "Activar y continuar",
+			"submitting": "Validando...",
+			"resend": "Reenviar código",
+			"resending": "Reenviando...",
+			"resent": "Nuevo código enviado.",
+			"toastSuccess": "¡Correo confirmado! Tu prueba gratis de 30 días ha empezado.",
+			"missingEmail": "Vuelve al registro e indica un correo válido.",
+			"invalidCode": "Código inválido o caducado. Solicita uno nuevo."
 		}
 	},
 	"AuthShell": {

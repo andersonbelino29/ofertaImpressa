@@ -31,7 +31,7 @@ describe("SubscriptionService.ensure", () => {
 	});
 
 	it("does not publish when a concurrent first access already created it", async () => {
-		const t = createTestBilling();
+		const t = createTestBilling(3);
 		const stored = startTrial(ORG_A, new Date("2026-11-01T00:00:00Z"), 3);
 		const realFind = t.uow.repos.subscriptions.find;
 		// The read misses (another request is inserting), the insert finds the row.
@@ -45,7 +45,7 @@ describe("SubscriptionService.ensure", () => {
 
 describe("SubscriptionService.account and hasAccess", () => {
 	it("trialing within the trial", async () => {
-		const t = createTestBilling();
+		const t = createTestBilling(3);
 		expect(await t.subscriptions.account(ORG_A)).toMatchObject({
 			status: "trialing",
 			daysLeft: 3,
@@ -56,7 +56,7 @@ describe("SubscriptionService.account and hasAccess", () => {
 	});
 
 	it("trial_expired after the trial; other organizations are independent", async () => {
-		const t = createTestBilling();
+		const t = createTestBilling(3);
 		await t.subscriptions.ensure(ORG_A);
 		t.clock.advance(3 * 86_400_000);
 		expect(await t.subscriptions.account(ORG_A)).toMatchObject({
@@ -69,11 +69,66 @@ describe("SubscriptionService.account and hasAccess", () => {
 	});
 
 	it("suspended accounts have no access", async () => {
-		const t = createTestBilling();
+		const t = createTestBilling(3);
 		t.uow.put({ ...startTrial(ORG_A, t.clock.now(), 3), status: "suspended" });
 		expect(await t.subscriptions.account(ORG_A)).toMatchObject({
 			status: "suspended",
 			hasAccess: false,
+		});
+	});
+});
+
+describe("SubscriptionService.patch and extendTrial", () => {
+	it("lists every subscription", async () => {
+		const t = createTestBilling(3);
+		await t.subscriptions.ensure(ORG_A);
+		await t.subscriptions.ensure(ORG_B);
+		const listed = await t.subscriptions.list();
+		expect(listed.map((s) => s.organizationId).toSorted()).toEqual(
+			[ORG_A, ORG_B].toSorted(),
+		);
+	});
+
+	it("reactivates an expired trial by extending days from now", async () => {
+		const t = createTestBilling(3);
+		await t.subscriptions.ensure(ORG_A);
+		t.clock.advance(10 * 86_400_000);
+		const extended = await t.subscriptions.extendTrial(ORG_A, 30);
+		expect(extended).toMatchObject({
+			plan: "trial",
+			status: "trialing",
+			trialEndsAt: new Date("2026-12-20T15:00:00.000Z"),
+		});
+		expect(await t.access.hasAccess(ORG_A)).toBe(true);
+	});
+
+	it("extends from the current end when the trial is still open", async () => {
+		const t = createTestBilling(3);
+		await t.subscriptions.ensure(ORG_A);
+		const extended = await t.subscriptions.extendTrial(ORG_A, 7);
+		expect(extended.trialEndsAt).toEqual(new Date("2026-11-20T15:00:00.000Z"));
+	});
+
+	it("patches plan and status", async () => {
+		const t = createTestBilling(3);
+		await t.subscriptions.ensure(ORG_A);
+		const patched = await t.subscriptions.patch(ORG_A, {
+			plan: "monthly",
+			status: "active",
+			trialEndsAt: null,
+		});
+		expect(patched).toMatchObject({
+			plan: "monthly",
+			status: "active",
+			trialEndsAt: null,
+		});
+		expect(await t.access.hasAccess(ORG_A)).toBe(true);
+	});
+
+	it("rejects a nonsense extend length", async () => {
+		const t = createTestBilling(3);
+		await expect(t.subscriptions.extendTrial(ORG_A, 0)).rejects.toMatchObject({
+			code: "invalid_input",
 		});
 	});
 });

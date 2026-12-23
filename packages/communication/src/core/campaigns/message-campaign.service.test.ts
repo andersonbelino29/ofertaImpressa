@@ -1,7 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import { randomUUIDv7 } from "bun";
 import {
+	addTemplate,
 	campaignInput,
+	connectWhatsapp,
 	createTestCommunication,
 	LIST_A,
 	ORG_A,
@@ -560,5 +562,127 @@ describe("CampaignService.delete, list and summary", () => {
 			canceled: 0,
 			messagesSent: 2,
 		});
+	});
+});
+
+describe("campaigns with WhatsApp templates", () => {
+	it("keeps the chosen template on create and update, only of the organization", async () => {
+		const { t } = withAudience();
+		const template = await addTemplate(t);
+		const foreign = await addTemplate(t, ORG_B);
+		const created = await t.campaigns.create(
+			ORG_A,
+			campaignInput({ templateId: template.id }),
+		);
+		expect(created.templateId).toBe(template.id);
+		const other = await addTemplate(t, ORG_A, { name: "outra" });
+		expect(
+			(await t.campaigns.update(ORG_A, created.id, { templateId: other.id }))
+				.templateId,
+		).toBe(other.id);
+		for (const templateId of [randomUUIDv7(), foreign.id]) {
+			await expect(
+				t.campaigns.create(ORG_A, campaignInput({ templateId })),
+			).rejects.toMatchObject({ errors: [{ path: "templateId" }] });
+			await expect(
+				t.campaigns.update(ORG_A, created.id, { templateId }),
+			).rejects.toMatchObject({ errors: [{ path: "templateId" }] });
+		}
+	});
+
+	it("sends each recipient the approved template with their own values", async () => {
+		const { t, ana, caio } = withAudience();
+		await connectWhatsapp(t);
+		const template = await addTemplate(t);
+		const campaign = await t.campaigns.create(
+			ORG_A,
+			campaignInput({ storeId: null, templateId: template.id }),
+		);
+		await t.campaigns.sendNow(ORG_A, campaign.id);
+		const sent = t.channel.deliveries[0]?.messages ?? [];
+		expect(sent).toHaveLength(3);
+		expect(sent.find((m) => m.contactId === ana.contactId)).toMatchObject({
+			body: "Olá Ana! Ofertas no Mercado Centro.",
+			template: {
+				name: "quinta_da_carne",
+				language: "pt_BR",
+				variables: ["Ana", "Mercado Centro"],
+			},
+		});
+		expect(sent.find((m) => m.contactId === caio.contactId)?.template).toEqual({
+			name: "quinta_da_carne",
+			language: "pt_BR",
+			variables: ["Caio", "Mercado Bairro"],
+		});
+		const stored = [...t.uow.state.messages.values()];
+		expect(stored.map((m) => m.externalId).sort()).toEqual([
+			"fake-1",
+			"fake-2",
+			"fake-3",
+		]);
+		expect(stored.every((m) => m.status === "sent")).toBe(true);
+	});
+
+	it("records a recipient the channel failed as failed", async () => {
+		const { t } = withAudience();
+		await connectWhatsapp(t);
+		const template = await addTemplate(t);
+		t.channel.status = "failed";
+		const campaign = await t.campaigns.create(
+			ORG_A,
+			campaignInput({ templateId: template.id }),
+		);
+		await t.campaigns.sendNow(ORG_A, campaign.id);
+		expect([...t.uow.state.messages.values()].map((m) => m.status)).toEqual([
+			"failed",
+			"failed",
+		]);
+	});
+
+	it("409 on WhatsApp without a template, delivering nothing", async () => {
+		const { t } = withAudience();
+		await connectWhatsapp(t);
+		const campaign = await t.campaigns.create(ORG_A, campaignInput());
+		await expect(t.campaigns.sendNow(ORG_A, campaign.id)).rejects.toMatchObject(
+			{ code: "conflict" },
+		);
+		expect(t.channel.deliveries).toEqual([]);
+		expect((await t.campaigns.get(ORG_A, campaign.id)).status).toBe("draft");
+	});
+
+	it("409 on WhatsApp when the template is gone or not approved", async () => {
+		const { t } = withAudience();
+		await connectWhatsapp(t);
+		const template = await addTemplate(t, ORG_A, { status: "rejected" });
+		const campaign = await t.campaigns.create(
+			ORG_A,
+			campaignInput({ templateId: template.id }),
+		);
+		await expect(t.campaigns.sendNow(ORG_A, campaign.id)).rejects.toMatchObject(
+			{
+				code: "conflict",
+				details: { status: "rejected" },
+			},
+		);
+		await t.whatsappTemplates.remove(ORG_A, template.id);
+		await expect(t.campaigns.sendNow(ORG_A, campaign.id)).rejects.toMatchObject(
+			{ code: "conflict" },
+		);
+		expect(t.channel.deliveries).toEqual([]);
+	});
+
+	it("simulator: sends the campaign body as is, whatever the template status", async () => {
+		const { t, ana } = withAudience();
+		const template = await addTemplate(t, ORG_A, { status: "pending" });
+		const campaign = await t.campaigns.create(
+			ORG_A,
+			campaignInput({ templateId: template.id }),
+		);
+		await t.campaigns.sendNow(ORG_A, campaign.id);
+		const sent = t.channel.deliveries[0]?.messages ?? [];
+		expect(sent.every((m) => m.template === undefined)).toBe(true);
+		expect(sent.find((m) => m.contactId === ana.contactId)?.body).toContain(
+			"Olá Ana!",
+		);
 	});
 });

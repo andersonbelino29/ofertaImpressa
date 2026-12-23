@@ -35,6 +35,7 @@ export function campaignRepositoryContract(
 				storeId: null,
 				listId: null,
 				body: `Mensagem ${campaignName}`,
+				templateId: null,
 				status: "draft",
 				aiGenerated: false,
 				scheduledAt: null,

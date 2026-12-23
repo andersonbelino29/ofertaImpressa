@@ -30,6 +30,7 @@ export function messageRepositoryContract(
 			body: `m${n}`,
 			status: "queued",
 			aiGenerated: false,
+			externalId: null,
 			createdAt: new Date(BASE + n * 1000),
 			...overrides,
 		});
@@ -71,6 +72,79 @@ export function messageRepositoryContract(
 			});
 			const last = await repos.messages.listByContact(org, contactId, 2);
 			expect(last.map((m) => m.body)).toEqual(["m2", "m3"]);
+		});
+
+		it("finds a message by the provider's id within the organization", async () => {
+			const org = randomUUIDv7();
+			const contactId = randomUUIDv7();
+			const saved = await repos.messages.insert(
+				message(org, contactId, 1, { externalId: "wamid-1", status: "sent" }),
+			);
+			expect(await repos.messages.findByExternalId(org, "wamid-1")).toEqual(
+				saved,
+			);
+			expect(await repos.messages.findByExternalId(org, "outro")).toBeNull();
+			expect(
+				await repos.messages.findByExternalId(randomUUIDv7(), "wamid-1"),
+			).toBeNull();
+		});
+
+		it("refuses two messages with the same provider id in one organization", async () => {
+			const org = randomUUIDv7();
+			const contactId = randomUUIDv7();
+			await repos.messages.insert(
+				message(org, contactId, 1, { externalId: "dup" }),
+			);
+			await expect(
+				repos.messages.insert(
+					message(org, contactId, 2, { externalId: "dup" }),
+				),
+			).rejects.toThrow();
+			await repos.messages.insert(
+				message(randomUUIDv7(), contactId, 3, { externalId: "dup" }),
+			);
+		});
+
+		it("updates the status of a message of the organization only", async () => {
+			const org = randomUUIDv7();
+			const saved = await repos.messages.insert(
+				message(org, randomUUIDv7(), 1),
+			);
+			expect(await repos.messages.updateStatus(org, saved.id, "read")).toEqual({
+				...saved,
+				status: "read",
+			});
+			expect(
+				await repos.messages.updateStatus(randomUUIDv7(), saved.id, "sent"),
+			).toBeNull();
+			expect(
+				(await repos.messages.listByContact(org, saved.contactId, 5))[0]
+					?.status,
+			).toBe("read");
+		});
+
+		it("answers when the contact last wrote to us", async () => {
+			const org = randomUUIDv7();
+			const contactId = randomUUIDv7();
+			expect(await repos.messages.lastInboundAt(org, contactId)).toBeNull();
+			await repos.messages.insertMany([
+				message(org, contactId, 1, {
+					direction: "inbound",
+					status: "received",
+				}),
+				message(org, contactId, 3, {
+					direction: "inbound",
+					status: "received",
+				}),
+				message(org, contactId, 5),
+				message(org, randomUUIDv7(), 7, {
+					direction: "inbound",
+					status: "received",
+				}),
+			]);
+			expect(await repos.messages.lastInboundAt(org, contactId)).toEqual(
+				new Date(BASE + 3000),
+			);
 		});
 	});
 }

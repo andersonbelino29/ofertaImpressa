@@ -86,6 +86,9 @@ export type ConversationMessage = {
 	createdAt: string;
 };
 
+/** Free text, or an approved WhatsApp template (outside the 24h window). */
+export type SendMessageInput = { body: string } | { templateId: string };
+
 /** communication › welcome message of a store. */
 export type WelcomeMessage = {
 	storeId: string;

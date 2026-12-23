@@ -42,4 +42,16 @@ describe("account e-mails", () => {
 		expect(info).toHaveBeenCalledWith("[auth e-mail] invitation → a@b.com: u");
 		info.mockRestore();
 	});
+
+	it("sends a 6-digit activation OTP on sign-up", async () => {
+		await t.signUp("otp@acme.com");
+		const email = t.emails.find(
+			(e) => e.kind === "email_otp" && e.to === "otp@acme.com",
+		);
+		expect(email).toMatchObject({
+			to: "otp@acme.com",
+			subject: "OfertaHub: código de ativação",
+		});
+		expect(email?.url).toMatch(/^\d{6}$/);
+	});
 });

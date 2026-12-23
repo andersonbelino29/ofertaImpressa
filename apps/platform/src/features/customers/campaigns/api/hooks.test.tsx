@@ -34,6 +34,7 @@ const input = {
 	storeId: null,
 	listId: null,
 	body: "Oi",
+	templateId: null,
 	aiGenerated: false,
 };
 

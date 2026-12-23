@@ -29,6 +29,10 @@ export function createSubscriptionRepository(
 	};
 	return {
 		find,
+		async list() {
+			const rows = await db.select().from(subscriptions);
+			return rows.map(toSubscription);
+		},
 		async insertIfAbsent(subscription) {
 			const [row] = await db
 				.insert(subscriptions)
@@ -38,6 +42,22 @@ export function createSubscriptionRepository(
 			if (row) return { subscription: toSubscription(row), created: true };
 			const stored = await find(subscription.organizationId);
 			return { subscription: stored as Subscription, created: false };
+		},
+		async save(subscription) {
+			const [row] = await db
+				.insert(subscriptions)
+				.values(subscription)
+				.onConflictDoUpdate({
+					target: subscriptions.organizationId,
+					set: {
+						plan: subscription.plan,
+						status: subscription.status,
+						trialEndsAt: subscription.trialEndsAt,
+						updatedAt: subscription.updatedAt,
+					},
+				})
+				.returning();
+			return toSubscription(row as Row);
 		},
 	};
 }

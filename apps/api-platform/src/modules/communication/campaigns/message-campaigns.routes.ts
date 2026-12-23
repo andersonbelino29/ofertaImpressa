@@ -265,7 +265,7 @@ export function messageCampaignsRoutes(deps: {
 				response: campaignResponse,
 				detail: docs(
 					"Send a campaign now",
-					"Sends to the active contacts with consent of the store/list through the (simulated) channel and records one message per contact. 409 `empty_audience` when nobody would receive it; 409 `invalid_transition` when already sent or canceled.",
+					"Sends to the active contacts with consent of the store/list through the organization's channel (WhatsApp template when a number is connected, else the simulator) and records one message per contact. 409 `empty_audience` when nobody would receive it; 409 `invalid_transition` when already sent or canceled.",
 				),
 			},
 		)

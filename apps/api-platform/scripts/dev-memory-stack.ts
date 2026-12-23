@@ -34,10 +34,19 @@ const env = {
 	BETTER_AUTH_SECRET:
 		process.env.BETTER_AUTH_SECRET ?? "local-dev-secret-local-dev-secret-0123",
 	CORS_ORIGIN:
-		process.env.CORS_ORIGIN ?? "http://localhost:3001,http://localhost:5173",
+		process.env.CORS_ORIGIN ??
+		"http://localhost:3001,http://localhost:3003,http://localhost:5173",
 	GEMINI_API_KEY: process.env.GEMINI_API_KEY,
 	GEMINI_MODEL: process.env.GEMINI_MODEL,
 	TRIAL_DAYS: Number(process.env.TRIAL_DAYS ?? 30),
+	DAPI_API_KEY: process.env.DAPI_API_KEY,
+	DAPI_BASE_URL: process.env.DAPI_BASE_URL,
+	DAPI_PUBLISHABLE_KEY: process.env.DAPI_PUBLISHABLE_KEY,
+	PUBLIC_WEBHOOK_BASE_URL:
+		process.env.PUBLIC_WEBHOOK_BASE_URL ?? "http://localhost:3000",
+	ADMIN_EMAIL: process.env.ADMIN_EMAIL ?? "ops@localhost",
+	ADMIN_PASSWORD: process.env.ADMIN_PASSWORD ?? "local-ops-password",
+	ADMIN_SESSION_SECRET: process.env.ADMIN_SESSION_SECRET,
 };
 
 const db = await createLocalDb(dataDir);
@@ -66,11 +75,23 @@ const platformApi = await createPlatformApi({
 		model: textModel,
 		trialDays: env.TRIAL_DAYS,
 		secret: env.BETTER_AUTH_SECRET,
+		whatsapp: {
+			apiKey: env.DAPI_API_KEY,
+			dapiBaseUrl: env.DAPI_BASE_URL,
+			publishableKey: env.DAPI_PUBLISHABLE_KEY,
+			webhookBaseUrl: env.PUBLIC_WEBHOOK_BASE_URL,
+		},
 	}),
 	geo: new GeoService(createGeo()),
 	storage: createLocalFileStorage(join(root, ".local", "storage")),
 	ai: textModel,
 	checks,
+	db,
+	ops: {
+		email: env.ADMIN_EMAIL ?? "ops@localhost",
+		password: env.ADMIN_PASSWORD ?? "local-ops-password",
+		sessionSecret: env.ADMIN_SESSION_SECRET || env.BETTER_AUTH_SECRET,
+	},
 	config: {
 		serviceName: "platform-api",
 		version: "dev",
